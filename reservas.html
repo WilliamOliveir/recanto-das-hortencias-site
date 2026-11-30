@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-50EWF7G83Y"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag("js", new Date());
+        gtag("config", "G-50EWF7G83Y");
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consulta de disponibilidade e valores | Sítio Recanto das Hortências</title>
+    <meta name="description" content="Escolha as datas, informe quantas pessoas vão e veja o valor da hospedagem na hora. Sítio Recanto das Hortências em Juquitiba, SP.">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#30452d">
+
+    <meta property="og:title" content="Consulta de disponibilidade e valores | Sítio Recanto das Hortências">
+    <meta property="og:description" content="Escolha as datas, informe quantas pessoas vão e veja o valor da hospedagem na hora.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="Sítio Recanto das Hortências">
+    <meta property="og:url" content="https://sitiorecantodashortencias.com.br/reservas.html">
+    <meta property="og:image" content="https://sitiorecantodashortencias.com.br/assets/images/piscina4.webp">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Consulta de disponibilidade e valores | Sítio Recanto das Hortências">
+    <meta name="twitter:image" content="https://sitiorecantodashortencias.com.br/assets/images/piscina4.webp">
+
+    <link rel="canonical" href="https://sitiorecantodashortencias.com.br/reservas.html">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="assets/icons/favicon.png">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Consulta de disponibilidade e valores",
+        "description": "Consulta de disponibilidade e valores da hospedagem no Sítio Recanto das Hortências, em Juquitiba, SP.",
+        "url": "https://sitiorecantodashortencias.com.br/reservas.html",
+        "isPartOf": {
+            "@type": "WebSite",
+            "name": "Sítio Recanto das Hortências",
+            "url": "https://sitiorecantodashortencias.com.br/"
+        }
+    }
+    </script>
+</head>
+
+<body>
+
+<div class="rsv-faixa" role="note">
+    Esta consulta não reserva a data. O período só fica reservado para o seu grupo
+    depois da confirmação do sinal pelo WhatsApp.
+</div>
+
+<header class="topo topo-interno">
+    <div class="logo">
+        <a href="index.html" aria-label="Ir para a página inicial">
+            <img src="assets/images/logo-recanto-hortencias.webp"
+                 alt="Sítio Recanto das Hortências" width="400" height="267">
+        </a>
+    </div>
+    <nav aria-label="Menu principal">
+        <a href="index.html">Início</a>
+        <a href="index.html#recanto">O Recanto</a>
+        <a href="index.html#estrutura">Espaços</a>
+        <a href="reservas.html" aria-current="page">Reservas</a>
+        <a href="perguntas-frequentes.html">Perguntas Frequentes</a>
+    </nav>
+</header>
+
+<main class="rsv">
+
+    <section class="rsv-hero" id="inicio">
+        <div class="rsv-hero-overlay" aria-hidden="true"></div>
+        <div class="rsv-hero-conteudo">
+            <span class="hero-tag">Juquitiba • SP</span>
+            <h1>Consulta de disponibilidade</h1>
+            <p>Escolha as datas, informe quantas pessoas vêm e o valor da hospedagem aparece na hora.</p>
+        </div>
+    </section>
+
+    <div class="rsv-corpo">
+        <div class="rsv-grid">
+
+            <form class="rsv-form" id="rsvForm" novalidate>
+                <h2>Dados da sua estadia</h2>
+
+                <div class="rsv-campo">
+                    <label for="rsvNome">Seu nome</label>
+                    <input type="text" id="rsvNome" name="nome"
+                           placeholder="Como podemos te chamar?"
+                           autocomplete="name" maxlength="60">
+                    <span class="rsv-dica">Opcional</span>
+                </div>
+
+                <div class="rsv-campo">
+                    <label for="rsvDataEspecial">Data especial</label>
+                    <select id="rsvDataEspecial" name="dataEspecial">
+                        <option value="">Escolher data especial</option>
+                    </select>
+                    <span class="rsv-dica">Preenche as datas automaticamente</span>
+                    <span class="rsv-selo" id="rsvSelo" hidden></span>
+                </div>
+
+                <div class="rsv-campo">
+                    <label for="rsvEntrada">Entrada</label>
+                    <input type="date" id="rsvEntrada" name="entrada" required>
+                    <span class="rsv-dica">Horário a combinar</span>
+                </div>
+
+                <div class="rsv-campo">
+                    <label for="rsvSaida">Saída</label>
+                    <input type="date" id="rsvSaida" name="saida" required>
+                    <span class="rsv-dica">Horário a combinar</span>
+                </div>
+
+                <div class="rsv-campo">
+                    <label for="rsvAdultos">Adultos</label>
+                    <select id="rsvAdultos" name="adultos">
+                        <option value="1">1</option>
+                        <option value="2" selected>2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                        <option value="7">7</option>
+                        <option value="8">8</option>
+                        <option value="9">9</option>
+                        <option value="10">10</option>
+                        <option value="11">11</option>
+                        <option value="12">12</option>
+                        <option value="13">13</option>
+                        <option value="14">14</option>
+                        <option value="15">15</option>
+                        <option value="16">16</option>
+                        <option value="17">17</option>
+                        <option value="18">18</option>
+                        <option value="19">19</option>
+                        <option value="20">20</option>
+                    </select>
+                </div>
+
+                <div class="rsv-campo">
+                    <label for="rsvCriancas">Crianças de 6 anos ou mais</label>
+                    <select id="rsvCriancas" name="criancas">
+                        <option value="0" selected>Nenhuma</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                        <option value="7">7</option>
+                        <option value="8">8</option>
+                        <option value="9">9</option>
+                        <option value="10">10</option>
+                    </select>
+                    <span class="rsv-dica">Crianças até 5 anos não contam</span>
+                </div>
+
+                <button type="submit" class="rsv-botao" id="rsvConsultar">
+                    Consultar disponibilidade
+                </button>
+
+                <p class="rsv-min">Estadia mínima de 2 diárias. Limpeza final inclusa no valor.</p>
+            </form>
+
+            <div class="rsv-resultado" id="rsvResultado" aria-live="polite">
+
+                <div class="rsv-vazio" id="rsvVazio">
+                    <h2>Seu resumo aparece aqui</h2>
+                    <p>Escolha as datas, informe quantas pessoas vêm e o valor da hospedagem aparece neste espaço.</p>
+                    <ul>
+                        <li>Estadia mínima de 2 diárias</li>
+                        <li>Crianças até 5 anos não contam</li>
+                        <li>Limpeza final inclusa no valor</li>
+                        <li>Datas especiais exigem mínimo de 10 pessoas. Crianças até 5 anos não contam.</li>
+                    </ul>
+                </div>
+
+                <p class="rsv-estado" id="rsvEstado" hidden></p>
+                <div class="rsv-resumo" id="rsvResumo" hidden></div>
+
+            </div>
+        </div>
+    </div>
+
+    <section class="rsv-secao" id="duvidas">
+        <div class="rsv-secao-titulo">
+            <span class="section-tag">Antes de reservar</span>
+            <h2>Como funciona a reserva</h2>
+        </div>
+
+        <div class="rsv-duas-colunas">
+            <div>
+                <h3>O valor</h3>
+                <ul class="rsv-lista">
+                    <li>O cálculo considera o tipo de cada noite e o tamanho do grupo.</li>
+                    <li>Dia útil, fim de semana, feriado e alta temporada têm valores diferentes por noite.</li>
+                    <li>A partir de 3 diárias há desconto, que cresce com o número de noites. O desconto vale para noites de dia útil e de fim de semana.</li>
+                    <li>Crianças até 5 anos não contam. A partir de 6 anos, entram normalmente.</li>
+                    <li>A limpeza final está incluída no valor da hospedagem.</li>
+                    <li>Natal, Ano Novo e Carnaval são alta temporada, com valor próprio.</li>
+                    <li>Datas especiais — Natal, Ano Novo, Carnaval e feriados — exigem mínimo de 10 pessoas. Nas demais datas, o mínimo é de 2 pessoas. Crianças até 5 anos não contam.</li>
+                </ul>
+            </div>
+            <div>
+                <h3>O pagamento</h3>
+                <ul class="rsv-lista">
+                    <li><strong>PIX</strong> — sem acréscimo.</li>
+                    <li><strong>Cartão de crédito</strong> — por link de pagamento seguro, com parcelamento e taxas a cargo do cliente, informadas antes da confirmação.</li>
+                    <li><strong>Sinal de 50%</strong> — a data só fica reservada depois do pagamento do sinal.</li>
+                    <li><strong>Caução de R$ 500</strong> — devolvida em até 7 dias úteis após a saída, por PIX, quando não há dano, avaria ou falta de itens.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="rsv-secao" id="cancelamento">
+        <div class="rsv-secao-titulo">
+            <span class="section-tag">Regras claras</span>
+            <h2>Política de cancelamento</h2>
+            <p>A regra depende do tipo de data e da antecedência da reserva. Somos mais flexíveis nas datas em que é mais fácil realocar o período, e mais firmes naquelas em que um cancelamento em cima da hora significa perda total para nós.</p>
+        </div>
+
+        <div class="rsv-duas-colunas">
+            <div>
+                <h3>Direito de arrependimento</h3>
+                <ul class="rsv-lista">
+                    <li>Até 7 dias corridos após a confirmação, com a entrada ainda não realizada: devolução de 100%.</li>
+                </ul>
+
+                <h3>Dias úteis, reservados com 7 a 28 dias de antecedência</h3>
+                <ul class="rsv-lista">
+                    <li>7 dias ou mais antes da entrada: devolução de 90%.</li>
+                    <li>Entre 6 e 3 dias antes: devolução de 70%.</li>
+                    <li>Menos de 72 horas ou não comparecimento: devolução de 50%.</li>
+                </ul>
+
+                <h3>Fins de semana e datas comuns, com mais de 28 dias</h3>
+                <ul class="rsv-lista">
+                    <li>Mais de 30 dias antes: devolução de 90%.</li>
+                    <li>Entre 30 e 8 dias antes: devolução de 50%.</li>
+                    <li>Menos de 7 dias ou não comparecimento: sem devolução.</li>
+                </ul>
+            </div>
+            <div>
+                <h3>Feriados, datas especiais, Natal, Ano Novo e Carnaval</h3>
+                <ul class="rsv-lista">
+                    <li>Mais de 45 dias antes: devolução de 90%.</li>
+                    <li>Entre 45 e 21 dias antes: devolução de 50%.</li>
+                    <li>Entre 20 e 10 dias antes: devolução de 25%.</li>
+                    <li>Menos de 10 dias antes ou não comparecimento: sem devolução.</li>
+                </ul>
+
+                <h3>Em qualquer situação</h3>
+                <ul class="rsv-lista">
+                    <li>Em toda devolução há uma retenção mínima de 10% de custo administrativo, exceto no direito de arrependimento de 7 dias.</li>
+                    <li>A caução de R$ 500 é sempre devolvida integralmente quando a estadia não acontece.</li>
+                    <li>Devoluções em até 10 dias úteis, por PIX, para o titular do pagamento.</li>
+                    <li>Reagendamento uma vez, sem custo, com 15 dias de antecedência (45 em feriados).</li>
+                    <li>Força maior: reagendamento sem custo ou devolução integral.</li>
+                    <li>Se o cancelamento partir do Recanto: devolução integral ou reagendamento, você escolhe.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="rsv-secao" id="convivencia">
+        <div class="rsv-secao-titulo">
+            <span class="section-tag">Combinados</span>
+            <h2>Compromisso de convivência</h2>
+        </div>
+
+        <div class="rsv-duas-colunas">
+            <div>
+                <h3>O espaço é só do seu grupo</h3>
+                <ul class="rsv-lista">
+                    <li>Não recebemos dois grupos ao mesmo tempo na propriedade.</li>
+                    <li>A casa, a piscina, a cozinha e o rio ficam à disposição apenas de vocês.</li>
+                    <li>A propriedade tem 73 mil m², com cerca de 10 mil m² de área de convivência.</li>
+                </ul>
+
+                <h3>O que o grupo leva</h3>
+                <ul class="rsv-lista">
+                    <li>Roupa de cama e toalhas não estão incluídas.</li>
+                    <li>Alimentação não está incluída.</li>
+                </ul>
+            </div>
+            <div>
+                <h3>Cuidados durante a estadia</h3>
+                <ul class="rsv-lista">
+                    <li>A organização e a limpeza do dia a dia ficam com o grupo.</li>
+                    <li>Devolver louças e utensílios ao lugar de origem.</li>
+                    <li>Ensacar o lixo e deixar no ponto de coleta indicado.</li>
+                    <li>Limpar a churrasqueira e o fogão a lenha após o uso.</li>
+                    <li>Crianças sempre acompanhadas na piscina e no rio.</li>
+                </ul>
+
+                <h3>Na saída</h3>
+                <ul class="rsv-lista">
+                    <li>Conferimos o espaço junto com o responsável do grupo.</li>
+                    <li>A caução de R$ 500 é devolvida integralmente quando não há dano, avaria ou falta de itens.</li>
+                    <li>A limpeza final está inclusa no valor da hospedagem, desde que as regras de convivência e limpeza tenham sido respeitadas.</li>
+                    <li>Caso o grupo deixe o espaço fora do padrão, poderá ser descontado até R$ 200 da caução para a contratação da faxina.</li>
+                    <li>Só há cobrança ou desconto com registro fotográfico e aviso ao responsável antes de qualquer retenção.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="rsv-cta">
+        <div class="rsv-cta-conteudo">
+            <span class="section-tag">Ainda com dúvida?</span>
+            <h2>Fale com a gente</h2>
+            <p>Se preferir, envie as datas direto no WhatsApp. Respondemos com disponibilidade, valores e orientações para a reserva.</p>
+            <a class="btn-whatsapp"
+               href="https://wa.me/5511910643715?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20a%20disponibilidade%20do%20S%C3%ADtio%20Recanto%20das%20Hort%C3%AAncias.%0A%0AData%20pretendida%3A%0AQuantidade%20aproximada%20de%20pessoas%3A"
+               target="_blank" rel="noopener noreferrer">
+                Consultar pelo WhatsApp
+            </a>
+        </div>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <div class="footer-conteudo">
+        <div class="footer-marca">
+            <img src="assets/images/logo-recanto-hortencias.webp" alt="Sítio Recanto das Hortências"
+                 class="footer-logo" loading="lazy" decoding="async">
+            <p>Um lugar para descansar, reunir quem você gosta e aproveitar a natureza em Juquitiba.</p>
+        </div>
+        <nav class="footer-links" aria-label="Links do rodapé">
+            <a href="index.html">Início</a>
+            <a href="index.html#recanto">O Recanto</a>
+            <a href="index.html#estrutura">Espaços</a>
+            <a href="reservas.html">Reservas</a>
+            <a href="perguntas-frequentes.html">Perguntas Frequentes</a>
+            <a href="index.html#localizacao">Localização</a>
+        </nav>
+        <div class="footer-contato">
+            <strong>Fale conosco</strong>
+            <a href="https://wa.me/5511910643715" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a href="https://www.instagram.com/sitio.recanto.das.hortencias/" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://www.tiktok.com/@recanto.das.hortencias" target="_blank" rel="noopener noreferrer">TikTok</a>
+            <span>Juquitiba • São Paulo</span>
+        </div>
+    </div>
+    <div class="footer-final">
+        <span>© 2026 Sítio Recanto das Hortências</span>
+        <a href="#inicio">Voltar ao topo ↑</a>
+    </div>
+</footer>
+
+<script>
+/* ============================================================
+   CONFIGURAÇÃO — edite apenas este bloco
+   ============================================================ */
+
+var RSV_URL = 'https://script.google.com/macros/s/AKfycbxASIYlb5mq6omoAN-J-ksjK6c6gijLPpvi5nZw-WkgtkbG_T1dngn74YN5F3KFc0Wk/exec';
+var RSV_TOKEN = 'reserva-recanto-2027';
+
+/* ------------------------------------------------------------
+   TARIFAS POR NOITE — valores em reais
+
+   Classificação da noite, pela data de entrada:
+     dom a qui, sem feriado ............ semana
+     sex e sab, sem feriado ............ fds
+     feriado em dom a qui .............. feriadoSemana
+     feriado em sex ou sab ............. feriadoFds
+     dentro de data especial ........... alta
+   ------------------------------------------------------------ */
+
+var RSV_TARIFAS = [
+    { max: 2,  semana: 260, feriadoSemana: 380, fds: 350, feriadoFds: 440,  alta: 560  },
+    { max: 5,  semana: 340, feriadoSemana: 490, fds: 450, feriadoFds: 560,  alta: 720  },
+    { max: 10, semana: 435, feriadoSemana: 630, fds: 580, feriadoFds: 730,  alta: 930  },
+    { max: 15, semana: 510, feriadoSemana: 740, fds: 680, feriadoFds: 850,  alta: 1090 },
+    { max: 20, semana: 600, feriadoSemana: 870, fds: 800, feriadoFds: 1000, alta: 1280 }
+];
+
+var RSV_DESCONTOS = [
+    { minimo: 7, desconto: 0.15 },
+    { minimo: 5, desconto: 0.10 },
+    { minimo: 3, desconto: 0.05 }
+];
+
+/* ------------------------------------------------------------
+   DATAS ESPECIAIS
+   "fim" é o dia da saída: a última noite é o dia anterior.
+   alta: true -> tarifa de alta temporada
+   alta: false -> tarifa de feriado
+   ------------------------------------------------------------ */
+
+var RSV_DATAS = [
+    { nome: 'Carnaval 2026',                 inicio: '2026-02-13', fim: '2026-02-18', alta: true  },
+    { nome: 'Páscoa 2026',                   inicio: '2026-04-03', fim: '2026-04-06', alta: false },
+    { nome: 'Tiradentes 2026',               inicio: '2026-04-17', fim: '2026-04-21', alta: false },
+    { nome: 'Corpus Christi 2026',           inicio: '2026-06-04', fim: '2026-06-07', alta: false },
+    { nome: 'Independência 2026',            inicio: '2026-09-04', fim: '2026-09-07', alta: false },
+    { nome: 'Nossa Senhora Aparecida 2026',  inicio: '2026-10-09', fim: '2026-10-12', alta: false },
+    { nome: 'Finados 2026',                  inicio: '2026-10-30', fim: '2026-11-02', alta: false },
+    { nome: 'Proclamação da República 2026', inicio: '2026-11-13', fim: '2026-11-15', alta: false },
+    { nome: 'Consciência Negra 2026',        inicio: '2026-11-20', fim: '2026-11-22', alta: false },
+    { nome: 'Natal 2026',                    inicio: '2026-12-22', fim: '2026-12-27', alta: true  },
+    { nome: 'Ano Novo 2026/2027',            inicio: '2026-12-29', fim: '2027-01-03', alta: true  },
+
+    { nome: 'Carnaval 2027',                 inicio: '2027-02-05', fim: '2027-02-10', alta: true  },
+    { nome: 'Páscoa 2027',                   inicio: '2027-03-26', fim: '2027-03-28', alta: false },
+    { nome: 'Tiradentes 2027',               inicio: '2027-04-16', fim: '2027-04-21', alta: false },
+    { nome: 'Dia do Trabalho 2027',          inicio: '2027-04-30', fim: '2027-05-02', alta: false },
+    { nome: 'Corpus Christi 2027',           inicio: '2027-05-27', fim: '2027-05-30', alta: false },
+    { nome: 'Independência 2027',            inicio: '2027-09-03', fim: '2027-09-07', alta: false },
+    { nome: 'Nossa Senhora Aparecida 2027',  inicio: '2027-10-08', fim: '2027-10-12', alta: false },
+    { nome: 'Finados 2027',                  inicio: '2027-10-29', fim: '2027-11-02', alta: false },
+    { nome: 'Proclamação da República 2027', inicio: '2027-11-12', fim: '2027-11-15', alta: false },
+    { nome: 'Consciência Negra 2027',        inicio: '2027-11-19', fim: '2027-11-21', alta: false },
+    { nome: 'Natal 2027',                    inicio: '2027-12-22', fim: '2027-12-27', alta: true  },
+    { nome: 'Ano Novo 2027/2028',            inicio: '2027-12-29', fim: '2028-01-03', alta: true  }
+];
+
+/* ------------------------------------------------------------
+   FERIADOS SOLTOS
+   Usados quando a data não pertence a uma data especial acima.
+   ------------------------------------------------------------ */
+
+var RSV_FERIADOS = {
+    '2026-01-01': 'Confraternização Universal',
+    '2026-04-21': 'Tiradentes',
+    '2026-05-01': 'Dia do Trabalho',
+    '2026-09-07': 'Independência',
+    '2026-10-12': 'Nossa Senhora Aparecida',
+    '2026-11-02': 'Finados',
+    '2026-11-15': 'Proclamação da República',
+    '2026-11-20': 'Consciência Negra',
+
+    '2027-01-01': 'Confraternização Universal',
+    '2027-04-21': 'Tiradentes',
+    '2027-05-01': 'Dia do Trabalho',
+    '2027-09-07': 'Independência',
+    '2027-10-12': 'Nossa Senhora Aparecida',
+    '2027-11-02': 'Finados',
+    '2027-11-15': 'Proclamação da República',
+    '2027-11-20': 'Consciência Negra',
+
+    '2028-01-01': 'Confraternização Universal'
+};
+
+/* ------------------------------------------------------------
+   PARÂMETROS GERAIS
+   ------------------------------------------------------------ */
+
+var RSV_CAUCAO       = 500;
+var RSV_MIN_DIARIAS  = 2;
+var RSV_MIN_PESSOAS  = 2;
+var RSV_MIN_ESPECIAL = 10;
+var RSV_MAX_PESSOAS  = 20;
+
+/* ============================================================
+   FIM DA CONFIGURAÇÃO
+   ============================================================ */
+
+(function () {
+
+    var form      = document.getElementById('rsvForm');
+    var campoNome = document.getElementById('rsvNome');
+    var campoData = document.getElementById('rsvDataEspecial');
+    var selo      = document.getElementById('rsvSelo');
+    var entrada   = document.getElementById('rsvEntrada');
+    var saida     = document.getElementById('rsvSaida');
+    var adultos   = document.getElementById('rsvAdultos');
+    var criancas  = document.getElementById('rsvCriancas');
+    var vazio     = document.getElementById('rsvVazio');
+    var estado    = document.getElementById('rsvEstado');
+    var resumo    = document.getElementById('rsvResumo');
+    var botao     = document.getElementById('rsvConsultar');
+
+    var requisicaoId = 0;
+
+    function pad(n) {
+        return ('0' + n).slice(-2);
+    }
+
+    function iso(d) {
+        return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+    }
+
+    function paraData(txt) {
+        var p = txt.split('-');
+        return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    }
+
+    function esc(t) {
+        return String(t).replace(/[&<>"']/g, function (c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+    }
+
+    function formatarReal(v) {
+        return 'R$ ' + v.toLocaleString('pt-BR', {
+            minimumFractionDigits: 0,
+            maximumFractionDigits: 0
+        });
+    }
+
+    function formatarDataLonga(d) {
+        var meses = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho',
+                     'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+        return d.getDate() + ' de ' + meses[d.getMonth()] + ' de ' + d.getFullYear();
+    }
+
+    function formatarDataCurta(d) {
+        return pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear();
+    }
+
+    function dataEspecialDe(chave) {
+        for (var i = 0; i < RSV_DATAS.length; i++) {
+            var d = RSV_DATAS[i];
+            if (chave >= d.inicio && chave < d.fim) {
+                return d;
+            }
+        }
+        return null;
+    }
+
+    function tipoDaNoite(d) {
+
+        var chave = iso(d);
+        var especial = dataEspecialDe(chave);
+
+        if (especial) {
+            return especial.alta ? 'alta' : 'feriadoFds';
+        }
+
+        if (RSV_FERIADOS[chave]) {
+            var diaF = d.getDay();
+            return (diaF === 5 || diaF === 6) ? 'feriadoFds' : 'feriadoSemana';
+        }
+
+        var dia = d.getDay();
+        return (dia === 5 || dia === 6) ? 'fds' : 'semana';
+    }
+
+    function ehEspecial(tipo) {
+        return tipo === 'alta' || tipo === 'feriadoFds' || tipo === 'feriadoSemana';
+    }
+
+    function tarifaPara(pessoas) {
+        for (var i = 0; i < RSV_TARIFAS.length; i++) {
+            if (pessoas <= RSV_TARIFAS[i].max) {
+                return RSV_TARIFAS[i];
+            }
+        }
+        return RSV_TARIFAS[RSV_TARIFAS.length - 1];
+    }
+
+    function composicaoTxt(c) {
+        var partes = [];
+        if (c.semana)        { partes.push(c.semana + ' em dia útil'); }
+        if (c.fds)           { partes.push(c.fds + ' em fim de semana'); }
+        if (c.feriadoSemana) { partes.push(c.feriadoSemana + ' em feriado'); }
+        if (c.feriadoFds)    { partes.push(c.feriadoFds + ' em feriado'); }
+        if (c.alta)          { partes.push(c.alta + ' em alta temporada'); }
+        return partes.join(' · ');
+    }
+
+    function periodoEhEspecial(deTxt, ateTxt) {
+
+        if (!deTxt || !ateTxt) {
+            return false;
+        }
+
+        var d = paraData(deTxt);
+        var fim = paraData(ateTxt);
+
+        while (d < fim) {
+            if (ehEspecial(tipoDaNoite(d))) {
+                return true;
+            }
+            d.setDate(d.getDate() + 1);
+        }
+
+        return false;
+    }
+
+    function atualizarSelo() {
+
+        if (periodoEhEspecial(entrada.value, saida.value)) {
+            selo.textContent = 'Data especial: mínimo de ' + RSV_MIN_ESPECIAL +
+                               ' pessoas. Crianças até 5 anos não contam.';
+            selo.hidden = false;
+        } else {
+            selo.hidden = true;
+        }
+    }
+
+    function consultar(de, ate, aoConcluir) {
+
+        if (RSV_URL.indexOf('http') !== 0) {
+            aoConcluir({ ok: false, erro: 'url_nao_configurada' });
+            return;
+        }
+
+        var id = ++requisicaoId;
+        var nome = 'rsvCallback' + id;
+
+        var script = document.createElement('script');
+        var limite = setTimeout(function () {
+            limpar();
+            aoConcluir({ ok: false, erro: 'tempo_esgotado' });
+        }, 12000);
+
+        window[nome] = function (dados) {
+            limpar();
+            aoConcluir(dados || { ok: false, erro: 'resposta_vazia' });
+        };
+
+        function limpar() {
+            clearTimeout(limite);
+            if (script.parentNode) {
+                script.parentNode.removeChild(script);
+            }
+            try { delete window[nome]; } catch (e) { window[nome] = undefined; }
+        }
+
+        script.src = RSV_URL +
+            '?from=' + encodeURIComponent(de) +
+            '&to=' + encodeURIComponent(ate) +
+            '&token=' + encodeURIComponent(RSV_TOKEN) +
+            '&callback=' + nome;
+
+        script.onerror = function () {
+            limpar();
+            aoConcluir({ ok: false, erro: 'falha_de_rede' });
+        };
+
+        document.body.appendChild(script);
+    }
+
+    function conflito(entradaData, saidaData, lista) {
+
+        if (!lista || !lista.length) {
+            return null;
+        }
+
+        for (var i = 0; i < lista.length; i++) {
+
+            var ini = paraData(lista[i].inicio);
+            var fim = paraData(lista[i].fim);
+            var d = new Date(entradaData.getTime());
+
+            while (d < saidaData) {
+                if (d >= ini && d < fim) {
+                    return lista[i];
+                }
+                d.setDate(d.getDate() + 1);
+            }
+        }
+
+        return null;
+    }
+
+    function mostrar(html) {
+        vazio.hidden = true;
+        estado.hidden = true;
+        resumo.hidden = false;
+        resumo.innerHTML = html;
+    }
+
+    function mostrarAviso(titulo, texto) {
+        vazio.hidden = true;
+        resumo.hidden = true;
+        estado.hidden = false;
+        estado.innerHTML = '<strong>' + esc(titulo) + '</strong>' +
+                           (texto ? '<span>' + esc(texto) + '</span>' : '');
+        estado.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function textoWhats(r) {
+
+        var linhas = [];
+
+        linhas.push('Olá! Fiz uma consulta no site e gostaria de reservar.');
+        linhas.push('');
+
+        if (r.nome) {
+            linhas.push('*Nome:* ' + r.nome);
+            linhas.push('');
+        }
+
+        linhas.push('*Período*');
+        linhas.push('Entrada: ' + formatarDataCurta(r.entrada) + ' (horário a combinar)');
+        linhas.push('Saída: ' + formatarDataCurta(r.saida) + ' (horário a combinar)');
+        linhas.push('Diárias: ' + r.noites + ' — ' + r.composicao);
+
+        if (r.especial) {
+            linhas.push('Data especial: sim');
+        }
+
+        linhas.push('');
+
+        linhas.push('*Hóspedes*');
+        linhas.push(r.pessoas + ' pessoas (' + r.adultos +
+                    (r.adultos === 1 ? ' adulto' : ' adultos') +
+                    (r.criancas > 0
+                        ? ' + ' + r.criancas +
+                          (r.criancas === 1 ? ' criança' : ' crianças') + ' de 6 anos ou mais'
+                        : '') + ')');
+        linhas.push('Crianças até 5 anos não contam.');
+        linhas.push('');
+
+        linhas.push('*Valor calculado no site*');
+        linhas.push('Subtotal: ' + formatarReal(r.subtotal));
+
+        if (r.desconto > 0) {
+            linhas.push('Desconto de ' + Math.round(r.desconto * 100) + '%: -' +
+                        formatarReal(r.descontoValor));
+        }
+
+        linhas.push('Limpeza final: inclusa');
+        linhas.push('*Total: ' + formatarReal(r.total) + '*');
+        linhas.push('Sinal de 50%: ' + formatarReal(r.sinal));
+        linhas.push('Saldo até a entrada: ' + formatarReal(r.saldo));
+        linhas.push('Caução: ' + formatarReal(RSV_CAUCAO) + ' (devolvida após a saída)');
+
+        return linhas.join('\n');
+    }
+
+    function linkWhats(r) {
+        return 'https://wa.me/5511910643715?text=' + encodeURIComponent(textoWhats(r));
+    }
+
+    RSV_DATAS.forEach(function (d, i) {
+        var opt = document.createElement('option');
+        opt.value = String(i);
+        opt.textContent = d.nome + ' — ' + formatarDataCurta(paraData(d.inicio)) +
+                          ' a ' + formatarDataCurta(paraData(d.fim));
+        campoData.appendChild(opt);
+    });
+
+    campoData.addEventListener('change', function () {
+
+        if (campoData.value === '') {
+            atualizarSelo();
+            return;
+        }
+
+        var d = RSV_DATAS[Number(campoData.value)];
+
+        entrada.value = d.inicio;
+        saida.value = d.fim;
+        entrada.dispatchEvent(new Event('change'));
+        atualizarSelo();
+    });
+
+    form.addEventListener('submit', function (evento) {
+
+        evento.preventDefault();
+
+        var nome   = (campoNome.value || '').trim().slice(0, 60);
+        var deTxt  = entrada.value;
+        var ateTxt = saida.value;
+
+        if (!deTxt || !ateTxt) {
+            mostrarAviso('Escolha as datas', 'Informe a data de entrada e a de saída.');
+            return;
+        }
+
+        var dEntrada = paraData(deTxt);
+        var dSaida   = paraData(ateTxt);
+
+        var hoje = new Date();
+        hoje.setHours(0, 0, 0, 0);
+
+        if (dEntrada < hoje) {
+            mostrarAviso('Data no passado', 'Escolha uma data de entrada a partir de hoje.');
+            return;
+        }
+
+        if (dSaida <= dEntrada) {
+            mostrarAviso('Período inválido', 'A saída precisa ser pelo menos um dia depois da entrada.');
+            return;
+        }
+
+        var noites = Math.round((dSaida - dEntrada) / 86400000);
+
+        if (noites < RSV_MIN_DIARIAS) {
+            mostrarAviso('Estadia mínima', 'A reserva mínima é de ' + RSV_MIN_DIARIAS + ' diárias.');
+            return;
+        }
+
+        if (dSaida.getFullYear() > 2028) {
+            mostrarAviso('Consulte pelo WhatsApp', 'Para datas de 2029 em diante, fale com a gente.');
+            return;
+        }
+
+        var qtdAdultos  = Number(adultos.value);
+        var qtdCriancas = Number(criancas.value);
+        var pessoas     = qtdAdultos + qtdCriancas;
+
+        if (pessoas > RSV_MAX_PESSOAS) {
+            mostrarAviso('Grupo acima de ' + RSV_MAX_PESSOAS + ' pessoas',
+                'Para grupos maiores, consulte valores e condições da área de acampamento.');
+            return;
+        }
+
+        var temEspecial = periodoEhEspecial(deTxt, ateTxt);
+        var minPessoas  = temEspecial ? RSV_MIN_ESPECIAL : RSV_MIN_PESSOAS;
+
+        if (pessoas < minPessoas) {
+
+            if (temEspecial) {
+                mostrarAviso('Mínimo de ' + RSV_MIN_ESPECIAL + ' pessoas',
+                    'Para Natal, Ano Novo, Carnaval e feriados, a reserva mínima é de ' +
+                    RSV_MIN_ESPECIAL + ' pessoas. Crianças até 5 anos não contam. ' +
+                    'Ajuste a quantidade de hóspedes ou escolha outra data.');
+            } else {
+                mostrarAviso('Mínimo de ' + RSV_MIN_PESSOAS + ' pessoas',
+                    'Para reservar, informe pelo menos ' + RSV_MIN_PESSOAS +
+                    ' pessoas. Crianças até 5 anos não contam.');
+            }
+
+            return;
+        }
+
+        botao.disabled = true;
+        botao.textContent = 'Consultando…';
+        mostrarAviso('Consultando a agenda…', 'Só um instante.');
+
+        consultar(iso(dEntrada), iso(dSaida), function (dados) {
+
+            botao.disabled = false;
+            botao.textContent = 'Consultar disponibilidade';
+
+            if (!dados.ok) {
+
+                var msg = 'Não foi possível consultar a agenda agora. Fale com a gente pelo WhatsApp.';
+
+                if (dados.erro === 'url_nao_configurada') {
+                    msg = 'A consulta ainda não está configurada. Fale pelo WhatsApp.';
+                } else if (dados.erro === 'token_invalido') {
+                    msg = 'A consulta não está autorizada. Fale pelo WhatsApp.';
+                } else if (dados.erro === 'tempo_esgotado') {
+                    msg = 'A consulta demorou demais para responder. Tente de novo ou fale pelo WhatsApp.';
+                }
+
+                mostrarAviso('Consulta indisponível', msg);
+                return;
+            }
+
+            var choque = conflito(dEntrada, dSaida, dados.ocupados);
+
+            if (choque) {
+                mostrarAviso(
+                    'As datas escolhidas não estão disponíveis',
+                    'Escolha outro período ou fale com a gente pelo WhatsApp para ver as datas livres.'
+                );
+                return;
+            }
+
+            var tarifa = tarifaPara(pessoas);
+            var noitesDetalhe = [];
+            var contagem = { semana: 0, fds: 0, feriadoSemana: 0, feriadoFds: 0, alta: 0 };
+            var subtotal = 0;
+            var baseDesconto = 0;
+            var d = new Date(dEntrada.getTime());
+
+            while (d < dSaida) {
+
+                var tipo  = tipoDaNoite(d);
+                var valor = tarifa[tipo];
+
+                subtotal += valor;
+                contagem[tipo]++;
+
+                if (tipo === 'semana' || tipo === 'fds') {
+                    baseDesconto += valor;
+                }
+
+                noitesDetalhe.push({ data: new Date(d.getTime()), tipo: tipo, valor: valor });
+                d.setDate(d.getDate() + 1);
+            }
+
+            var desconto = 0;
+            for (var k = 0; k < RSV_DESCONTOS.length; k++) {
+                if (noites >= RSV_DESCONTOS[k].minimo) {
+                    desconto = RSV_DESCONTOS[k].desconto;
+                    break;
+                }
+            }
+
+            var descontoValor = Math.round(baseDesconto * desconto);
+            var total = subtotal - descontoValor;
+            var sinal = Math.round(total * 0.5);
+            var saldo = total - sinal;
+
+            var dadosReserva = {
+                nome: nome,
+                entrada: dEntrada,
+                saida: dSaida,
+                noites: noites,
+                composicao: composicaoTxt(contagem),
+                pessoas: pessoas,
+                adultos: qtdAdultos,
+                criancas: qtdCriancas,
+                subtotal: subtotal,
+                desconto: desconto,
+                descontoValor: descontoValor,
+                total: total,
+                sinal: sinal,
+                saldo: saldo,
+                especial: temEspecial
+            };
+
+            var rotulos = {
+                semana: 'dia útil',
+                fds: 'fim de semana',
+                feriadoSemana: 'feriado',
+                feriadoFds: 'feriado',
+                alta: 'alta temporada'
+            };
+
+            var linhas = '';
+            for (var j = 0; j < noitesDetalhe.length; j++) {
+                linhas += '<li><span>' + formatarDataLonga(noitesDetalhe[j].data) +
+                          ' <em>' + rotulos[noitesDetalhe[j].tipo] + '</em></span>' +
+                          '<strong>' + formatarReal(noitesDetalhe[j].valor) + '</strong></li>';
+            }
+
+            var primeiroNome = nome ? esc(nome.split(' ')[0]) : '';
+
+            var html = '';
+
+            html += '<h2>' + (primeiroNome ? primeiroNome + ', aqui está seu resumo' : 'Seu resumo') + '</h2>';
+
+            html += '<p class="rsv-periodo">' + formatarDataLonga(dEntrada) + ' a ' +
+                    formatarDataLonga(dSaida) + ' · ' + noites + ' diárias · ' +
+                    pessoas + ' pessoas · ' + formatarReal(Math.round(total / noites)) +
+                    ' por diária</p>';
+
+            html += '<ul class="rsv-noites">' + linhas + '</ul>';
+
+            html += '<div class="rsv-totais">';
+            html += '<div><span>Subtotal</span><strong>' + formatarReal(subtotal) + '</strong></div>';
+
+            if (desconto > 0) {
+                html += '<div class="rsv-desconto"><span>Desconto de ' +
+                        Math.round(desconto * 100) + '%</span><strong>- ' +
+                        formatarReal(descontoValor) + '</strong></div>';
+            }
+
+            html += '<div><span>Limpeza final</span><strong>Inclusa</strong></div>';
+            html += '<div class="rsv-total"><span>Total</span><strong>' + formatarReal(total) + '</strong></div>';
+            html += '<div class="rsv-sinal"><span>Sinal de 50%</span><strong>' + formatarReal(sinal) + '</strong></div>';
+            html += '<div><span>Saldo até a entrada</span><strong>' + formatarReal(saldo) + '</strong></div>';
+            html += '</div>';
+
+            if (temEspecial) {
+                html += '<p class="rsv-especial">Período com data especial — mínimo de ' +
+                        RSV_MIN_ESPECIAL + ' pessoas atendido.</p>';
+            }
+
+            html += '<p class="rsv-nota">A caução de ' + formatarReal(RSV_CAUCAO) +
+                    ' é paga junto com o sinal e devolvida em até 7 dias úteis após a saída, ' +
+                    'quando não há dano, avaria ou falta de itens. A limpeza final está inclusa, ' +
+                    'desde que as regras de convivência tenham sido respeitadas.</p>';
+
+            html += '<a class="rsv-whats" target="_blank" rel="noopener noreferrer" href="' +
+                    linkWhats(dadosReserva) + '">Reservar este período no WhatsApp</a>';
+
+            html += '<p class="rsv-nota">A data só fica reservada depois da confirmação do sinal.</p>';
+
+            html += '<details class="rsv-previa">';
+            html += '<summary>Ver mensagem que será enviada no WhatsApp</summary>';
+            html += '<pre>' + esc(textoWhats(dadosReserva)) + '</pre>';
+            html += '</details>';
+
+            mostrar(html);
+
+            if (typeof window.registrarEvento === 'function') {
+                window.registrarEvento('consulta_reserva', {
+                    noites: noites,
+                    pessoas: pessoas,
+                    valor_total: total,
+                    page_location: window.location.href
+                });
+            }
+        });
+    });
+
+    var hojeISO = iso(new Date());
+    entrada.min = hojeISO;
+    saida.min   = hojeISO;
+
+    entrada.addEventListener('change', function () {
+
+        if (entrada.value) {
+            var d = paraData(entrada.value);
+            d.setDate(d.getDate() + RSV_MIN_DIARIAS);
+            saida.min = iso(d);
+
+            if (saida.value && saida.value < saida.min) {
+                saida.value = saida.min;
+            }
+        }
+
+        atualizarSelo();
+    });
+
+    saida.addEventListener('change', atualizarSelo);
+
+    atualizarSelo();
+
+})();
+</script>
+
+<script src="script.js" defer></script>
+</body>
+</html>

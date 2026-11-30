@@ -57,6 +57,10 @@ a {
     padding: 22px 7%;
 }
 
+.topo-interno {
+    position: absolute;
+}
+
 .logo {
     display: flex;
     align-items: center;
@@ -104,6 +108,10 @@ a {
     opacity: 0.72;
 }
 
+.topo nav a[aria-current="page"] {
+    color: var(--dourado);
+}
+
 /* =========================================================
    HERO
    ========================================================= */
@@ -114,8 +122,6 @@ a {
     display: flex;
     align-items: center;
     padding: 135px 7% 85px;
-
-    /* A imagem antiga casa-piscina.jpg não existe mais no conjunto atual. */
     background-image: url("assets/images/casa-piscina.webp");
     background-size: cover;
     background-position: center;
@@ -254,123 +260,82 @@ a {
 
 .sobre-recanto {
     position: relative;
-
     width: min(1500px, calc(100% - 48px));
     min-height: 680px;
-
     margin: 100px auto;
     overflow: hidden;
-
     border-radius: 18px;
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
 }
 
-
-/* Imagem principal */
-
 .sobre-recanto-imagem {
     position: absolute;
     inset: 0;
-
     display: block;
     width: 100%;
     height: 100%;
-
     object-fit: cover;
     object-position: center;
 }
-
-
-/* Degradê para leitura do texto */
 
 .sobre-recanto-overlay {
     position: absolute;
     inset: 0;
     z-index: 1;
-
-    background:
-        linear-gradient(
-            90deg,
-            rgba(17, 31, 20, 0.18) 0%,
-            rgba(17, 31, 20, 0.30) 42%,
-            rgba(17, 31, 20, 0.78) 100%
-        );
+    background: linear-gradient(
+        90deg,
+        rgba(17, 31, 20, 0.18) 0%,
+        rgba(17, 31, 20, 0.30) 42%,
+        rgba(17, 31, 20, 0.78) 100%
+    );
 }
-
-
-/* Conteúdo sobre a imagem */
 
 .sobre-recanto-conteudo {
     position: relative;
     z-index: 2;
-
     width: min(520px, 42%);
     margin-left: auto;
-
     padding: 90px 70px;
-
     color: var(--branco);
 }
-
-
-/* Tag */
 
 .sobre-recanto .section-tag {
     color: var(--dourado);
 }
 
-
-/* Título */
-
 .sobre-recanto-conteudo h2 {
     margin-bottom: 26px;
-
     font-family: Georgia, "Times New Roman", serif;
     font-size: clamp(42px, 4vw, 58px);
     line-height: 1.05;
-
     color: var(--branco);
 }
 
-
-/* Textos */
-
 .sobre-recanto-conteudo p {
     margin-bottom: 18px;
-
     font-size: 16px;
     line-height: 1.75;
-
     color: rgba(255, 255, 255, 0.88);
 }
-
 
 .sobre-recanto-conteudo .sobre-recanto-destaque {
     font-size: 19px;
     line-height: 1.65;
-
     color: var(--branco);
 }
-
-
-/* Frase final */
 
 .sobre-recanto-frase {
     margin-top: 30px;
     padding-left: 20px;
-
     border-left: 3px solid var(--dourado);
-
     font-family: Georgia, "Times New Roman", serif;
     font-size: 25px;
     font-style: italic;
-
     color: var(--branco);
 }
 
 /* =========================================================
    ESPAÇOS E ESTRUTURA
-   Seção única que substitui os blocos antigos de Estrutura/Galeria
    ========================================================= */
 
 .espacos {
@@ -399,7 +364,6 @@ a {
     color: var(--texto-suave);
 }
 
-/* Desktop: fotos ocupam cerca de 75% e texto cerca de 25%. */
 .espaco-item {
     width: 100%;
     display: grid;
@@ -420,7 +384,6 @@ a {
     min-width: 0;
 }
 
-/* Alternância sem depender de order. */
 .espaco-item.espaco-invertido {
     grid-template-columns: minmax(240px, 1fr) minmax(0, 3fr);
     grid-template-areas: "texto imagem";
@@ -432,7 +395,6 @@ a {
     border-radius: 18px;
 }
 
-/* Imagem única, para blocos que ainda não usam cartas. */
 .espaco-imagem:not(.espaco-cartas) {
     overflow: hidden;
 }
@@ -496,7 +458,6 @@ a {
     will-change: transform;
 }
 
-/* Posição normal das quatro cartas. */
 .espaco-cartas .carta-esquerda {
     z-index: 1;
     transform: translate(-58%, -50%) rotate(-6deg);
@@ -517,7 +478,6 @@ a {
     transform: translate(-50%, -50%);
 }
 
-/* Abre discretamente sem invadir a coluna de texto. */
 @media (hover: hover) and (pointer: fine) {
     .espaco-cartas:hover .carta-esquerda {
         transform: translate(-64%, -50%) rotate(-7deg);
@@ -542,7 +502,337 @@ a {
 }
 
 /* =========================================================
-   RESERVAS / CONTATO
+   INFORMAÇÕES DE ACOMODAÇÃO
+   ========================================================= */
+
+.acomodacao-destaques {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 18px;
+    margin: 22px 0 24px;
+}
+
+.acomodacao-destaques span {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    padding-right: 18px;
+    font-size: 13px;
+    line-height: 1.3;
+    color: #5f5a50;
+    border-right: 1px solid rgba(48, 69, 45, 0.20);
+}
+
+.acomodacao-destaques span:last-child {
+    padding-right: 0;
+    border-right: none;
+}
+
+.acomodacao-destaques strong {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1;
+    color: #30452d;
+}
+
+/* =========================================================
+   COMODIDADES
+   ========================================================= */
+
+.comodidades {
+    width: min(1200px, calc(100% - 48px));
+    margin: 0 auto;
+    padding: 90px 0 110px;
+}
+
+.comodidades-header {
+    max-width: 720px;
+    margin: 0 auto 55px;
+    text-align: center;
+}
+
+.comodidades-header h2 {
+    margin: 12px 0 18px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 48px;
+    line-height: 1.1;
+    color: var(--verde-700);
+}
+
+.comodidades-header p {
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--texto-suave);
+}
+
+.comodidades-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+}
+
+.comodidade-card {
+    min-height: 145px;
+    padding: 24px 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid rgba(48, 69, 45, 0.10);
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+}
+
+.comodidade-card strong {
+    display: block;
+    margin-bottom: 8px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--verde-700);
+}
+
+.comodidade-card span {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--texto-suave);
+}
+
+/* =========================================================
+   CHAMADA PARA RESERVAS — HOME
+   ========================================================= */
+
+.reserva-chamada {
+    padding: 100px 7%;
+    background: var(--verde-700);
+    color: var(--branco);
+}
+
+.reserva-chamada-conteudo {
+    width: min(1120px, 100%);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+    align-items: center;
+}
+
+.reserva-chamada .section-tag {
+    color: var(--dourado);
+}
+
+.reserva-chamada h2 {
+    margin: 12px 0 22px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(42px, 4vw, 58px);
+    line-height: 1.05;
+    color: var(--branco);
+}
+
+.reserva-chamada-descricao {
+    max-width: 560px;
+    margin-bottom: 26px;
+    font-size: 17px;
+    line-height: 1.75;
+    color: rgba(255, 255, 255, 0.86);
+}
+
+.reserva-chamada-periodo {
+    display: inline-block;
+    margin-bottom: 32px;
+    padding: 14px 20px;
+    border: 1px solid rgba(231, 201, 133, 0.35);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--dourado);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.reserva-chamada-beneficios {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 28px;
+}
+
+.reserva-beneficio {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.reserva-beneficio strong {
+    font-size: 16px;
+    color: var(--branco);
+}
+
+.reserva-beneficio span {
+    font-size: 14px;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.reserva-cartao {
+    padding: 40px 36px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.97);
+    box-shadow: 0 20px 46px rgba(0, 0, 0, 0.18);
+    color: var(--texto);
+}
+
+.reserva-cartao h3 {
+    margin-bottom: 10px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 30px;
+    line-height: 1.15;
+    color: var(--verde-700);
+}
+
+.reserva-cartao > p {
+    margin-bottom: 26px;
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--texto-suave);
+}
+
+.reserva-passos {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.reserva-passo {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.reserva-passo-numero {
+    flex: 0 0 auto;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--bege-2);
+    color: var(--verde-700);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.reserva-passo-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.reserva-passo-texto strong {
+    font-size: 15px;
+    color: var(--verde-700);
+}
+
+.reserva-passo-texto span {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--texto-suave);
+}
+
+.reserva-cartao .btn-reserva {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 54px;
+    padding: 15px 24px;
+    border-radius: 8px;
+    background: var(--verde-700);
+    color: var(--branco);
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.reserva-cartao .btn-reserva:hover {
+    background: var(--verde-800);
+    transform: translateY(-2px);
+}
+
+.reserva-cartao-observacao {
+    margin: 16px 0 0;
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--texto-suave);
+    text-align: center;
+}
+
+/* =========================================================
+   CHAMADA PARA PERGUNTAS FREQUENTES — HOME
+   ========================================================= */
+
+.faq-chamada {
+    padding: 80px 7%;
+    background: var(--bege);
+}
+
+.faq-chamada-conteudo {
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 58px 70px;
+    text-align: center;
+    background: linear-gradient(
+        135deg,
+        rgba(48, 69, 45, 0.07),
+        rgba(231, 201, 133, 0.10)
+    );
+    border: 1px solid rgba(48, 69, 45, 0.14);
+    border-radius: 14px;
+}
+
+.faq-chamada h2 {
+    margin: 10px 0 18px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(38px, 4vw, 50px);
+    line-height: 1.1;
+    color: var(--verde-700);
+}
+
+.faq-chamada p {
+    max-width: 720px;
+    margin: 0 auto 30px;
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--texto-suave);
+}
+
+.faq-chamada .btn-secundario {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 13px 24px;
+    border: 1px solid var(--verde-700);
+    border-radius: 8px;
+    color: var(--verde-700);
+    background: transparent;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.faq-chamada .btn-secundario:hover {
+    background: var(--verde-700);
+    color: var(--branco);
+    transform: translateY(-2px);
+}
+
+/* =========================================================
+   RESERVAS E CONTATO
    ========================================================= */
 
 .contato {
@@ -620,683 +910,28 @@ a {
     color: rgba(255, 255, 255, 0.75);
 }
 
-/* =========================================================
-   TABLET / MOBILE
-   ========================================================= */
-
-@media (max-width: 900px) {
-    .topo nav {
-        display: none;
-    }
-
-    .hero {
-        min-height: 82vh;
-        padding: 110px 22px 65px;
-        background-position: center;
-    }
-
-    .hero-content {
-        max-width: 100%;
-    }
-
-    .hero h1 {
-        font-size: clamp(44px, 13vw, 58px);
-        margin-bottom: 22px;
-    }
-
-    .hero p {
-        max-width: 95%;
-        font-size: 17px;
-        line-height: 1.55;
-    }
-
-    .hero-buttons {
-        width: 100%;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 12px;
-    }
-
-    .hero-buttons a {
-        width: 100%;
-        max-width: 330px;
-        text-align: center;
-    }
-
-    .destaques {
-        margin: 0;
-        grid-template-columns: repeat(2, 1fr);
-        border-radius: 0;
-        box-shadow: none;
-    }
-
-    .destaques div {
-        min-height: 125px;
-        padding: 24px 18px;
-        border-right: 1px solid #eeeeee;
-        border-bottom: 1px solid #eeeeee;
-    }
-
-    /* O Recanto - tablet/mobile */
-
-.sobre-recanto {
-    width: calc(100% - 32px);
-    min-height: 620px;
-
-    margin: 65px auto;
-    border-radius: 14px;
-}
-
-
-.sobre-recanto-imagem {
-    object-position: center;
-}
-
-
-.sobre-recanto-overlay {
-    background:
-        linear-gradient(
-            180deg,
-            rgba(17, 31, 20, 0.12) 0%,
-            rgba(17, 31, 20, 0.28) 35%,
-            rgba(17, 31, 20, 0.88) 100%
-        );
-}
-
-
-.sobre-recanto-conteudo {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-
-    width: 100%;
-    max-width: none;
-
-    padding: 45px 32px;
-}
-
-
-.sobre-recanto-conteudo h2 {
-    font-size: 40px;
-}
-
-    /* A partir daqui, os espaços passam para uma única coluna. */
-    .espacos {
-        width: min(100% - 36px, 760px);
-        padding: 75px 0 20px;
-    }
-
-    .espacos-header {
-        margin-bottom: 55px;
-    }
-
-    .espacos-header h2 {
-        font-size: 38px;
-    }
-
-    .espacos-header p {
-        font-size: 16px;
-    }
-
-    .espaco-item,
-    .espaco-item.espaco-invertido {
-        grid-template-columns: 1fr;
-        grid-template-areas:
-            "imagem"
-            "texto";
-        row-gap: 28px;
-        margin-bottom: 85px;
-    }
-
-    .espaco-texto,
-    .espaco-invertido .espaco-texto {
-        max-width: 620px;
-        justify-self: start;
-    }
-
-    .espaco-texto h3 {
-        font-size: 31px;
-    }
-
-    .espaco-texto p {
-        font-size: 16px;
-        line-height: 1.7;
-    }
-
-    .espaco-cartas {
-        height: clamp(390px, 66vw, 520px);
-    }
-
-    .espaco-cartas .carta {
-        left: 50%;
-        width: 88%;
-        height: 82%;
-        border-radius: 16px;
-    }
-
-    .espaco-cartas .carta-esquerda {
-        transform: translate(-58%, -50%) rotate(-5deg);
-    }
-
-    .espaco-cartas .carta-esquerda-centro {
-        transform: translate(-53%, -52%) rotate(-2deg);
-    }
-
-    .espaco-cartas .carta-direita {
-        transform: translate(-42%, -50%) rotate(5deg);
-    }
-
-    .espaco-cartas .carta-principal {
-        transform: translate(-50%, -50%);
-    }
-
-    .contato {
-        padding: 75px 22px 60px;
-    }
-
-    .contato-conteudo h2 {
-        font-size: 39px;
-    }
-
-    .contato-conteudo p {
-        font-size: 16px;
-    }
-
-    .btn-whatsapp {
-        width: 100%;
-        max-width: 380px;
-        padding: 17px 20px;
-        text-align: center;
-    }
-
-    .contato-info {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-}
-
-@media (max-width: 480px) {
-    .logo a {
-        padding: 5px 8px;
-    }
-
-    .logo img {
-        width: 135px;
-        max-height: 42px;
-    }
-
-    .hero h1 {
-        font-size: 43px;
-    }
-
-    .destaques {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .destaques div {
-        padding: 20px 14px;
-    }
-
-    .sobre-recanto {
-    width: calc(100% - 20px);
-    min-height: 660px;
-}
-
-
-.sobre-recanto-conteudo {
-    padding: 36px 24px;
-}
-
-
-.sobre-recanto-conteudo h2 {
-    font-size: 34px;
-}
-
-
-.sobre-recanto-conteudo p {
-    font-size: 15px;
-    line-height: 1.65;
-}
-
-
-.sobre-recanto-conteudo .sobre-recanto-destaque {
-    font-size: 17px;
-}
-
-
-.sobre-recanto-frase {
-    font-size: 21px;
-}
-
-    .espacos {
-        width: calc(100% - 24px);
-    }
-
-    .espacos-header h2 {
-        font-size: 34px;
-    }
-
-    .espaco-item,
-    .espaco-item.espaco-invertido {
-        margin-bottom: 68px;
-    }
-
-    .espaco-cartas {
-        height: 330px;
-    }
-
-    .espaco-cartas .carta {
-        width: 86%;
-        height: 275px;
-        border-radius: 14px;
-    }
-
-    .espaco-texto h3 {
-        font-size: 28px;
-    }
-
-    .contato-info {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* =====================================================
-   INFORMAÇÕES DE ACOMODAÇÃO
-   ===================================================== */
-
-.acomodacao-destaques {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 12px 18px;
-
-    margin: 22px 0 24px;
-}
-
-.acomodacao-destaques span {
-    display: flex;
-    align-items: baseline;
-    gap: 5px;
-
-    padding-right: 18px;
-
-    font-size: 13px;
-    line-height: 1.3;
-    color: #5f5a50;
-
-    border-right: 1px solid rgba(48, 69, 45, 0.20);
-}
-
-.acomodacao-destaques span:last-child {
-    padding-right: 0;
-    border-right: none;
-}
-
-.acomodacao-destaques strong {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 24px;
-    font-weight: 600;
-    line-height: 1;
-
-    color: #30452d;
-}
-
-
-/* =====================================================
-   ACOMODAÇÃO - MOBILE
-   ===================================================== */
-
-@media (max-width: 768px) {
-
-    .acomodacao-destaques {
-        gap: 10px 14px;
-        margin: 18px 0 20px;
-    }
-
-    .acomodacao-destaques span {
-        padding-right: 14px;
-        font-size: 12px;
-    }
-
-    .acomodacao-destaques strong {
-        font-size: 21px;
-    }
-
-}
-/* =====================================================
-   LIGHTBOX DAS FOTOS
-   ===================================================== */
-
-.lightbox {
-    position: fixed;
-    inset: 0;
-    z-index: 1000;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    padding: 40px;
-
-    background: rgba(10, 15, 10, 0.94);
-
-    opacity: 0;
-    visibility: hidden;
-
-    transition:
-        opacity 0.25s ease,
-        visibility 0.25s ease;
-}
-
-
-/* Lightbox aberto */
-
-.lightbox.ativo {
-    opacity: 1;
-    visibility: visible;
-}
-
-
-/* Imagem ampliada */
-
-.lightbox-imagem {
-    display: block;
-
-    max-width: 92vw;
-    max-height: 88vh;
-
-    width: auto;
-    height: auto;
-
-    object-fit: contain;
-
-    border-radius: 10px;
-
-    box-shadow:
-        0 25px 70px rgba(0, 0, 0, 0.45);
-
-    transform: scale(0.97);
-
-    transition: transform 0.25s ease;
-}
-
-
-.lightbox.ativo .lightbox-imagem {
-    transform: scale(1);
-}
-
-
-/* Botão fechar */
-
-.lightbox-fechar {
-    position: absolute;
-
-    top: 22px;
-    right: 30px;
-
-    z-index: 2;
-
-    width: 48px;
-    height: 48px;
-
-    border: 0;
-    padding: 0;
-
-    background: transparent;
-
-    color: #ffffff;
-
-    font-family: Arial, sans-serif;
-    font-size: 44px;
-    font-weight: 300;
-    line-height: 1;
-
-    cursor: pointer;
-
-    opacity: 0.85;
-
-    transition:
-        opacity 0.2s ease,
-        transform 0.2s ease;
-}
-
-
-.lightbox-fechar:hover {
-    opacity: 1;
-    transform: scale(1.08);
-}
-
-
-/* Impede a página de rolar atrás da foto */
-
-body.lightbox-aberto {
-    overflow: hidden;
-}
-
-
-/* =====================================================
-   LIGHTBOX - MOBILE
-   ===================================================== */
-
-@media (max-width: 768px) {
-
-    .lightbox {
-        padding: 18px;
-    }
-
-    .lightbox-imagem {
-        max-width: 96vw;
-        max-height: 84vh;
-
-        border-radius: 7px;
-    }
-
-    .lightbox-fechar {
-        top: 12px;
-        right: 14px;
-
-        width: 44px;
-        height: 44px;
-
-        font-size: 40px;
-    }
-
-}
-/* =====================================================
-   SETAS DO LIGHTBOX
-   ===================================================== */
-
-.lightbox-anterior,
-.lightbox-proxima {
-    position: absolute;
-    top: 50%;
-    z-index: 3;
-
-    width: 55px;
-    height: 70px;
-
-    transform: translateY(-50%);
-
-    border: 0;
-    border-radius: 8px;
-
-    background: rgba(0, 0, 0, 0.28);
-    color: #ffffff;
-
-    font-size: 38px;
-    line-height: 1;
-
-    cursor: pointer;
-
-    opacity: 0.8;
-
-    transition:
-        opacity 0.2s ease,
-        background 0.2s ease;
-}
-
-
-.lightbox-anterior {
-    left: 25px;
-}
-
-
-.lightbox-proxima {
-    right: 25px;
-}
-
-
-.lightbox-anterior:hover,
-.lightbox-proxima:hover {
-    opacity: 1;
-    background: rgba(0, 0, 0, 0.48);
-}
-
-
-/* Mobile */
-
-@media (max-width: 768px) {
-
-    .lightbox-anterior,
-    .lightbox-proxima {
-        width: 44px;
-        height: 60px;
-
-        font-size: 30px;
-
-        background: rgba(0, 0, 0, 0.38);
-    }
-
-    .lightbox-anterior {
-        left: 5px;
-    }
-
-    .lightbox-proxima {
-        right: 5px;
-    }
-
-}
-/* =========================================================
-   COMODIDADES
-   ========================================================= */
-
-.comodidades {
-    width: min(1200px, calc(100% - 48px));
-    margin: 0 auto;
-    padding: 90px 0 110px;
-}
-
-.comodidades-header {
-    max-width: 720px;
-    margin: 0 auto 55px;
-    text-align: center;
-}
-
-.comodidades-header h2 {
-    margin: 12px 0 18px;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 48px;
-    line-height: 1.1;
-    color: var(--verde-700);
-}
-
-.comodidades-header p {
-    font-size: 17px;
-    line-height: 1.7;
-    color: var(--texto-suave);
-}
-
-.comodidades-grid {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 16px;
-}
-
-.comodidade-card {
-    min-height: 145px;
-    padding: 24px 22px;
-
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-
-    background: rgba(255, 255, 255, 0.65);
-    border: 1px solid rgba(48, 69, 45, 0.10);
-    border-radius: 14px;
-
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
-}
-
-.comodidade-card strong {
-    display: block;
-    margin-bottom: 8px;
-
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 20px;
-    font-weight: 600;
-
-    color: var(--verde-700);
-}
-
-.comodidade-card span {
+.contato-faq {
+    margin-top: 14px;
     font-size: 14px;
-    line-height: 1.5;
-    color: var(--texto-suave);
+    color: rgba(255, 255, 255, 0.78);
 }
 
-
-/* Tablet */
-
-@media (max-width: 900px) {
-
-    .comodidades {
-        width: calc(100% - 36px);
-        padding: 70px 0 85px;
-    }
-
-    .comodidades-header h2 {
-        font-size: 38px;
-    }
-
-    .comodidades-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
+.contato-faq a {
+    color: var(--dourado);
+    font-weight: 600;
+    text-decoration: none;
+    margin-left: 4px;
+    transition: color 0.2s ease, opacity 0.2s ease;
 }
 
-
-/* Mobile */
-
-@media (max-width: 480px) {
-
-    .comodidades {
-        width: calc(100% - 24px);
-        padding: 60px 0 70px;
-    }
-
-    .comodidades-header {
-        margin-bottom: 38px;
-    }
-
-    .comodidades-header h2 {
-        font-size: 34px;
-    }
-
-    .comodidades-grid {
-        grid-template-columns: 1fr;
-        gap: 12px;
-    }
-
-    .comodidade-card {
-        min-height: auto;
-        padding: 20px;
-    }
-
+.contato-faq a:hover {
+    color: var(--branco);
+    text-decoration: underline;
 }
-/* =====================================================
+
+/* =========================================================
    LOCALIZAÇÃO
-   ===================================================== */
+   ========================================================= */
 
 .localizacao {
     max-width: 1400px;
@@ -1310,62 +945,40 @@ body.lightbox-aberto {
     text-align: center;
 }
 
-.localizacao-cabecalho .section-tag {
-    display: block;
-    margin-bottom: 16px;
-}
-
 .localizacao-cabecalho h2 {
     margin: 0 0 20px;
-
     font-family: Georgia, "Times New Roman", serif;
     font-size: clamp(38px, 4vw, 58px);
     line-height: 1.05;
-
     color: #30452d;
 }
 
 .localizacao-cabecalho p {
     margin: 0;
-
     font-size: 17px;
     line-height: 1.7;
-
     color: #5d5d55;
 }
-
-
-/* MAPA */
 
 .localizacao-mapa {
     width: 100%;
     height: 560px;
-
     overflow: hidden;
-
     border-radius: 22px;
-
-    box-shadow:
-        0 20px 50px rgba(0, 0, 0, 0.10);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.10);
 }
 
 .localizacao-mapa iframe {
     display: block;
-
     width: 100%;
     height: 100%;
 }
-
-
-/* INFORMAÇÕES ABAIXO DO MAPA */
 
 .localizacao-rodape {
     display: flex;
     justify-content: space-between;
     align-items: center;
-
     gap: 30px;
-
     padding: 28px 5px 0;
 }
 
@@ -1378,7 +991,6 @@ body.lightbox-aberto {
 .localizacao-rodape strong {
     font-family: Georgia, "Times New Roman", serif;
     font-size: 21px;
-
     color: #30452d;
 }
 
@@ -1387,27 +999,17 @@ body.lightbox-aberto {
     color: #77756d;
 }
 
-
-/* BOTÃO GOOGLE MAPS */
-
 .btn-mapa {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-
     padding: 15px 24px;
-
     border-radius: 8px;
-
     background: #30452d;
     color: #ffffff;
-
     font-weight: 600;
     text-decoration: none;
-
-    transition:
-        transform 0.25s ease,
-        background 0.25s ease;
+    transition: transform 0.25s ease, background 0.25s ease;
 }
 
 .btn-mapa:hover {
@@ -1415,45 +1017,10 @@ body.lightbox-aberto {
     transform: translateY(-2px);
 }
 
+/* =========================================================
+   RODAPÉ
+   ========================================================= */
 
-/* =====================================================
-   LOCALIZAÇÃO - MOBILE
-   ===================================================== */
-
-@media (max-width: 768px) {
-
-    .localizacao {
-        padding: 75px 20px;
-    }
-
-    .localizacao-cabecalho {
-        margin-bottom: 30px;
-    }
-
-    .localizacao-cabecalho h2 {
-        font-size: 38px;
-    }
-
-    .localizacao-cabecalho p {
-        font-size: 16px;
-    }
-
-    .localizacao-mapa {
-        height: 430px;
-        border-radius: 16px;
-    }
-
-    .localizacao-rodape {
-        flex-direction: column;
-        align-items: flex-start;
-
-        padding-top: 22px;
-    }
-
-    .btn-mapa {
-        width: 100%;
-    }
-}
 .footer {
     padding: 70px 6% 30px;
     background: var(--verde-900);
@@ -1463,16 +1030,11 @@ body.lightbox-aberto {
 .footer-conteudo {
     max-width: var(--largura);
     margin: 0 auto 50px;
-
     display: grid;
     grid-template-columns: 1.5fr 1fr 1fr;
     gap: 60px;
-
     align-items: start;
 }
-
-
-/* Marca */
 
 .footer-marca {
     max-width: 360px;
@@ -1480,22 +1042,16 @@ body.lightbox-aberto {
 
 .footer-logo {
     display: block;
-
     width: 180px;
     height: auto;
-
     margin-bottom: 22px;
 }
 
 .footer-marca p {
     font-size: 15px;
     line-height: 1.7;
-
     color: rgba(255, 255, 255, 0.68);
 }
-
-
-/* Links */
 
 .footer-links {
     display: flex;
@@ -1505,19 +1061,14 @@ body.lightbox-aberto {
 
 .footer-links a {
     color: rgba(255, 255, 255, 0.76);
-
     text-decoration: none;
     font-size: 14px;
-
     transition: color 0.2s ease;
 }
 
 .footer-links a:hover {
     color: var(--dourado);
 }
-
-
-/* Contato */
 
 .footer-contato {
     display: flex;
@@ -1527,56 +1078,40 @@ body.lightbox-aberto {
 
 .footer-contato strong {
     margin-bottom: 6px;
-
     font-family: Georgia, "Times New Roman", serif;
     font-size: 20px;
     font-weight: 500;
-
     color: var(--branco);
 }
 
 .footer-contato a {
     color: var(--dourado);
-
     font-size: 15px;
     font-weight: 600;
-
     text-decoration: none;
 }
 
 .footer-contato span {
     font-size: 14px;
-
     color: rgba(255, 255, 255, 0.62);
 }
-
-
-/* Linha final */
 
 .footer-final {
     max-width: var(--largura);
     margin: 0 auto;
-
     padding-top: 25px;
-
     display: flex;
     align-items: center;
     justify-content: space-between;
-
     gap: 20px;
-
     border-top: 1px solid rgba(255, 255, 255, 0.12);
-
     font-size: 12px;
-
     color: rgba(255, 255, 255, 0.45);
 }
 
 .footer-final a {
     color: rgba(255, 255, 255, 0.60);
-
     text-decoration: none;
-
     transition: color 0.2s ease;
 }
 
@@ -1584,47 +1119,111 @@ body.lightbox-aberto {
     color: var(--dourado);
 }
 
-
 /* =========================================================
-   RODAPÉ - MOBILE
+   LIGHTBOX DAS FOTOS
    ========================================================= */
 
-@media (max-width: 768px) {
-
-    .footer {
-        padding: 55px 22px 28px;
-    }
-
-    .footer-conteudo {
-        grid-template-columns: 1fr;
-
-        gap: 38px;
-        margin-bottom: 40px;
-    }
-
-    .footer-marca {
-        max-width: 100%;
-    }
-
-    .footer-logo {
-        width: 160px;
-    }
-
-    .footer-final {
-        flex-direction: column;
-        align-items: flex-start;
-
-        gap: 10px;
-    }
-
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    background: rgba(10, 15, 10, 0.94);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
 }
+
+.lightbox.ativo {
+    opacity: 1;
+    visibility: visible;
+}
+
+.lightbox-imagem {
+    display: block;
+    max-width: 92vw;
+    max-height: 88vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 10px;
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.45);
+    transform: scale(0.97);
+    transition: transform 0.25s ease;
+}
+
+.lightbox.ativo .lightbox-imagem {
+    transform: scale(1);
+}
+
+.lightbox-fechar {
+    position: absolute;
+    top: 22px;
+    right: 30px;
+    z-index: 2;
+    width: 48px;
+    height: 48px;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    font-size: 44px;
+    font-weight: 300;
+    line-height: 1;
+    cursor: pointer;
+    opacity: 0.85;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.lightbox-fechar:hover {
+    opacity: 1;
+    transform: scale(1.08);
+}
+
+body.lightbox-aberto {
+    overflow: hidden;
+}
+
+.lightbox-anterior,
+.lightbox-proxima {
+    position: absolute;
+    top: 50%;
+    z-index: 3;
+    width: 55px;
+    height: 70px;
+    transform: translateY(-50%);
+    border: 0;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.28);
+    color: #ffffff;
+    font-size: 38px;
+    line-height: 1;
+    cursor: pointer;
+    opacity: 0.8;
+    transition: opacity 0.2s ease, background 0.2s ease;
+}
+
+.lightbox-anterior {
+    left: 25px;
+}
+
+.lightbox-proxima {
+    right: 25px;
+}
+
+.lightbox-anterior:hover,
+.lightbox-proxima:hover {
+    opacity: 1;
+    background: rgba(0, 0, 0, 0.48);
+}
+
 /* =========================================================
    PÁGINA DE PERGUNTAS FREQUENTES
    ========================================================= */
-
-.topo-interno {
-    position: absolute;
-}
 
 .faq-hero {
     position: relative;
@@ -1695,6 +1294,20 @@ body.lightbox-aberto {
     color: var(--texto-suave);
 }
 
+.faq-grupo-titulo {
+    margin: 48px 0 18px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 15px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--dourado-escuro);
+}
+
+.faq-grupo-titulo:first-of-type {
+    margin-top: 0;
+}
+
 .faq-lista {
     display: grid;
     gap: 14px;
@@ -1762,6 +1375,11 @@ body.lightbox-aberto {
     color: var(--verde-700);
 }
 
+.faq-resposta a {
+    color: var(--verde-700);
+    font-weight: 600;
+}
+
 .faq-cta {
     padding: 90px 24px;
     background: var(--verde-700);
@@ -1793,489 +1411,487 @@ body.lightbox-aberto {
     color: rgba(255, 255, 255, 0.84);
 }
 
-
 /* =========================================================
-   PERGUNTAS FREQUENTES - TABLET / MOBILE
+   PÁGINA DE RESERVAS
    ========================================================= */
 
-@media (max-width: 900px) {
-
-    .faq-hero {
-        min-height: 470px;
-        padding: 125px 22px 60px;
-    }
-
-    .faq-hero-conteudo h1 {
-        font-size: clamp(44px, 11vw, 60px);
-    }
-
-    .faq-hero-conteudo p {
-        font-size: 17px;
-    }
-
-    .faq {
-        width: calc(100% - 36px);
-        padding: 75px 0 85px;
-    }
-
-    .faq-intro {
-        margin-bottom: 40px;
-    }
-
-    .faq-item summary {
-        font-size: 18px;
-    }
-}
-
-@media (max-width: 480px) {
-
-    .faq-hero {
-        min-height: 430px;
-        padding: 115px 20px 48px;
-    }
-
-    .faq-hero-conteudo h1 {
-        font-size: 42px;
-    }
-
-    .faq-hero-conteudo p {
-        font-size: 16px;
-    }
-
-    .faq {
-        width: calc(100% - 24px);
-        padding: 60px 0 70px;
-    }
-
-    .faq-intro h2 {
-        font-size: 34px;
-    }
-
-    .faq-item summary {
-        padding: 20px 56px 20px 20px;
-        font-size: 17px;
-    }
-
-    .faq-item summary::after {
-        right: 20px;
-        font-size: 27px;
-    }
-
-    .faq-resposta {
-        padding: 0 20px 22px;
-    }
-
-    .faq-resposta p {
-        font-size: 15px;
-        line-height: 1.7;
-    }
-
-    .faq-cta {
-        padding: 70px 20px;
-    }
-}
-/* =========================================================
-   CHAMADA PARA PERGUNTAS FREQUENTES - HOME
-   ========================================================= */
-
-.faq-chamada {
-    padding: 80px 7%;
-    background: var(--bege);
-}
-
-.faq-chamada-conteudo {
-    max-width: 950px;
-    margin: 0 auto;
-    padding: 58px 70px;
-
+.rsv-faixa {
+    padding: 10px 18px;
+    background: var(--dourado);
+    color: var(--verde-900);
+    font-size: 13px;
+    line-height: 1.5;
     text-align: center;
-
-    background:
-        linear-gradient(
-            135deg,
-            rgba(48, 69, 45, 0.07),
-            rgba(231, 201, 133, 0.10)
-        );
-
-    border: 1px solid rgba(48, 69, 45, 0.14);
-    border-radius: 14px;
 }
 
-.faq-chamada h2 {
-    margin: 10px 0 18px;
+.rsv-hero {
+    position: relative;
+    min-height: 340px;
+    display: flex;
+    align-items: flex-end;
+    padding: 150px 7% 55px;
+    background-image: url("assets/images/casa-piscina.webp");
+    background-size: cover;
+    background-position: center;
+}
 
+.rsv-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(18, 36, 22, 0.88) 0%,
+        rgba(18, 36, 22, 0.62) 50%,
+        rgba(18, 36, 22, 0.26) 100%
+    );
+}
+
+.rsv-hero-conteudo {
+    position: relative;
+    z-index: 2;
+    width: min(720px, 100%);
+    color: var(--branco);
+}
+
+.rsv-hero-conteudo h1 {
+    margin-bottom: 16px;
     font-family: Georgia, "Times New Roman", serif;
-    font-size: clamp(38px, 4vw, 50px);
-    line-height: 1.1;
+    font-size: clamp(40px, 5.5vw, 64px);
+    line-height: 1.02;
+}
 
+.rsv-hero-conteudo p {
+    max-width: 560px;
+    font-size: 18px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.rsv-corpo {
+    width: min(1120px, calc(100% - 40px));
+    margin: -40px auto 0;
+    position: relative;
+    z-index: 5;
+}
+
+.rsv-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 22px;
+    align-items: start;
+}
+
+.rsv-form,
+.rsv-resultado {
+    padding: 26px 22px;
+    background: var(--branco);
+    border: 1px solid rgba(48, 69, 45, 0.12);
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(23, 38, 25, 0.08);
+}
+
+.rsv-form h2 {
+    margin-bottom: 20px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 24px;
     color: var(--verde-700);
 }
 
-.faq-chamada p {
-    max-width: 720px;
-    margin: 0 auto 30px;
+.rsv-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+}
 
-    font-size: 17px;
-    line-height: 1.7;
+.rsv-campo label {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--verde-700);
+}
 
+.rsv-campo input,
+.rsv-campo select {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid rgba(48, 69, 45, 0.25);
+    border-radius: 8px;
+    background: var(--branco);
+    color: var(--texto);
+    font-family: inherit;
+    font-size: 16px;
+}
+
+.rsv-campo input:focus,
+.rsv-campo select:focus {
+    outline: 3px solid rgba(48, 69, 45, 0.18);
+    outline-offset: 1px;
+    border-color: var(--verde-700);
+}
+
+.rsv-dica {
+    font-size: 12px;
     color: var(--texto-suave);
 }
 
-.faq-chamada .btn-secundario {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    min-height: 48px;
-    padding: 13px 24px;
-
-    border: 1px solid var(--verde-700);
+.rsv-selo {
+    display: block;
+    margin-top: 2px;
+    padding: 9px 12px;
     border-radius: 8px;
-
-    color: var(--verde-700);
-    background: transparent;
-
-    font-size: 14px;
-    font-weight: 700;
-    text-decoration: none;
-
-    transition:
-        background 0.2s ease,
-        color 0.2s ease,
-        transform 0.2s ease;
+    background: #fbf3e0;
+    border: 1px solid var(--dourado);
+    font-size: 13px;
+    line-height: 1.45;
+    color: #6b5416;
 }
 
-.faq-chamada .btn-secundario:hover {
+.rsv-botao {
+    width: 100%;
+    min-height: 52px;
+    margin-top: 6px;
+    padding: 14px 22px;
+    border: 0;
+    border-radius: 8px;
     background: var(--verde-700);
     color: var(--branco);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.rsv-botao:hover:not(:disabled) {
+    background: var(--verde-800);
     transform: translateY(-2px);
 }
 
-
-/* =========================================================
-   CHAMADA FAQ - MOBILE
-   ========================================================= */
-
-@media (max-width: 768px) {
-
-    .faq-chamada {
-        padding: 55px 20px;
-    }
-
-    .faq-chamada-conteudo {
-        padding: 42px 24px;
-    }
-
-    .faq-chamada h2 {
-        font-size: 36px;
-    }
-
-    .faq-chamada p {
-        font-size: 16px;
-    }
-
+.rsv-botao:disabled {
+    opacity: 0.65;
+    cursor: wait;
 }
 
-
-@media (max-width: 480px) {
-
-    .faq-chamada {
-        padding: 45px 14px;
-    }
-
-    .faq-chamada-conteudo {
-        padding: 38px 20px;
-    }
-
-    .faq-chamada h2 {
-        font-size: 32px;
-    }
-
-    .faq-chamada .btn-secundario {
-        width: 100%;
-    }
-
-}
-/* =========================================================
-   LINK PARA FAQ NA ÁREA DE RESERVAS
-   ========================================================= */
-
-.contato-faq {
+.rsv-min {
     margin-top: 14px;
-    font-size: 14px;
-    color: rgba(255, 255, 255, 0.78);
-}
-
-.contato-faq a {
-    color: var(--dourado);
-    font-weight: 600;
-    text-decoration: none;
-    margin-left: 4px;
-
-    transition: color 0.2s ease, opacity 0.2s ease;
-}
-
-.contato-faq a:hover {
-    color: var(--branco);
-    text-decoration: underline;
-}
-/* =========================================================
-   VALORES DA HOSPEDAGEM
-   ========================================================= */
-
-.valores {
-    padding: 90px 7%;
-    background: var(--verde-700);
-    color: var(--branco);
-}
-
-.valores-conteudo {
-    width: min(1180px, 100%);
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 70px;
-    align-items: center;
-}
-
-/* COLUNA ESQUERDA */
-
-.valores-coluna-texto {
-    text-align: left;
-}
-
-.valores .section-tag {
-    color: var(--dourado);
-}
-
-.valores h2 {
-    margin: 12px 0 22px;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: clamp(44px, 4vw, 60px);
-    line-height: 1.05;
-    color: var(--branco);
-}
-
-.valores-descricao {
-    max-width: 560px;
-    margin-bottom: 26px;
-    font-size: 17px;
-    line-height: 1.75;
-    color: rgba(255, 255, 255, 0.86);
-}
-
-.valores-periodo {
-    display: inline-block;
-    margin-bottom: 34px;
-    padding: 14px 20px;
-    border: 1px solid rgba(231, 201, 133, 0.35);
-    border-radius: 8px;
-    background: rgba(255, 255, 255, 0.06);
-    color: var(--dourado);
-    font-size: 15px;
-    font-weight: 700;
-}
-
-/* BENEFÍCIOS */
-
-.valores-beneficios {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px 28px;
-}
-
-.valor-beneficio {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-}
-
-.valor-beneficio strong {
-    font-size: 16px;
-    color: var(--branco);
-}
-
-.valor-beneficio span {
-    font-size: 14px;
-    line-height: 1.55;
-    color: rgba(255, 255, 255, 0.72);
-}
-
-/* COLUNA DIREITA */
-
-.valores-coluna-precos {
-    width: 100%;
-}
-
-.valores-tabela {
-    width: 100%;
-    margin: 0 0 22px;
-    background: rgba(255, 255, 255, 0.97);
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: var(--sombra);
-}
-
-.valor-cabecalho {
-    display: flex;
-    justify-content: space-between;
-    gap: 20px;
-    padding: 18px 26px;
-    border-bottom: 1px solid rgba(48, 69, 45, 0.18);
-    color: var(--verde-700);
-    font-size: 14px;
-    font-weight: 700;
-}
-
-.valor-linha {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    padding: 20px 26px;
-    border-bottom: 1px solid rgba(48, 69, 45, 0.12);
-    color: var(--texto);
-}
-
-.valor-linha:last-child {
-    border-bottom: none;
-}
-
-.valor-linha span {
-    font-size: 16px;
-    font-weight: 600;
-}
-
-.valor-linha strong {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 24px;
-    color: var(--verde-700);
-}
-
-.taxa-limpeza {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    margin: 0 0 22px;
-    padding: 17px 20px;
-    border: 1px solid rgba(231, 201, 133, 0.45);
-    border-radius: 10px;
-    background: rgba(255, 255, 255, 0.08);
-}
-
-.taxa-limpeza-icone {
-    flex: 0 0 auto;
-    font-size: 24px;
-    line-height: 1;
-}
-
-.taxa-limpeza-texto {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-}
-
-.taxa-limpeza-texto strong {
-    color: var(--dourado);
-    font-size: 16px;
-}
-
-.taxa-limpeza-texto span {
-    color: rgba(255, 255, 255, 0.82);
-    font-size: 14px;
+    font-size: 12px;
     line-height: 1.5;
+    color: var(--texto-suave);
+    text-align: center;
 }
 
-.valores-observacao {
-    margin: 0 0 22px;
-    font-size: 14px;
+.rsv-vazio {
+    padding: 30px 22px;
+    border: 2px dashed var(--bege-2);
+    border-radius: 12px;
+    background: var(--bege);
+}
+
+.rsv-vazio h2 {
+    margin-bottom: 10px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 22px;
+    color: var(--verde-700);
+}
+
+.rsv-vazio p {
+    margin-bottom: 18px;
+    font-size: 15px;
     line-height: 1.6;
-    color: rgba(255, 255, 255, 0.72);
+    color: var(--texto-suave);
 }
 
-.valores .btn-primary {
-    width: 100%;
-    display: inline-flex;
+.rsv-vazio ul {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    list-style: none;
+}
+
+.rsv-vazio li {
+    position: relative;
+    padding-left: 18px;
+    font-size: 14px;
+    color: var(--texto-suave);
+}
+
+.rsv-vazio li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--dourado-escuro);
+}
+
+.rsv-estado {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 22px;
+    border-radius: 10px;
+    background: var(--bege);
+    border-left: 4px solid var(--dourado-escuro);
+}
+
+.rsv-estado strong {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 19px;
+    color: var(--verde-700);
+}
+
+.rsv-estado span {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--texto-suave);
+}
+
+.rsv-resumo h2 {
+    margin-bottom: 8px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 24px;
+    color: var(--verde-700);
+}
+
+.rsv-periodo {
+    margin-bottom: 20px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--texto-suave);
+}
+
+.rsv-noites {
+    margin-bottom: 18px;
+    list-style: none;
+    border-top: 1px solid var(--bege-2);
+}
+
+.rsv-noites li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--bege-2);
+    font-size: 14px;
+}
+
+.rsv-noites em {
+    color: var(--texto-suave);
+    font-style: normal;
+    font-size: 12px;
+}
+
+.rsv-totais {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px;
+    border-radius: 10px;
+    background: var(--bege);
+}
+
+.rsv-totais div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 14px;
+    font-size: 15px;
+    color: var(--texto-suave);
+}
+
+.rsv-desconto strong {
+    color: var(--verde-600);
+}
+
+.rsv-total {
+    padding-top: 12px;
+    border-top: 1px solid rgba(48, 69, 45, 0.18);
+    font-size: 17px !important;
+    color: var(--verde-700) !important;
+}
+
+.rsv-total strong {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 27px;
+}
+
+.rsv-sinal strong {
+    color: var(--verde-700);
+}
+
+.rsv-especial {
+    margin-top: 14px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: #fbf3e0;
+    border-left: 3px solid var(--dourado);
+    font-size: 13px;
+    line-height: 1.5;
+    color: #6b5416;
+}
+
+.rsv-nota {
+    margin-top: 14px;
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--texto-suave);
+}
+
+.rsv-whats {
+    display: flex;
     align-items: center;
     justify-content: center;
     min-height: 52px;
-    padding: 14px 24px;
+    margin-top: 18px;
+    padding: 14px 20px;
     border-radius: 8px;
     background: var(--dourado);
     color: var(--verde-900);
     font-weight: 700;
+    text-align: center;
     text-decoration: none;
-    transition:
-        transform 0.2s ease,
-        filter 0.2s ease;
+    transition: transform 0.2s ease, filter 0.2s ease;
 }
 
-.valores .btn-primary:hover {
+.rsv-whats:hover {
     transform: translateY(-2px);
-    filter: brightness(1.05);
+    filter: brightness(1.04);
 }
 
-/* RESPONSIVO */
-
-@media (max-width: 900px) {
-
-    .valores {
-        padding: 70px 22px;
-    }
-
-    .valores-conteudo {
-        grid-template-columns: 1fr;
-        gap: 45px;
-    }
-
-    .valores-coluna-texto {
-        text-align: center;
-    }
-
-    .valores-descricao {
-        margin-left: auto;
-        margin-right: auto;
-    }
-
-    .valores-beneficios {
-        max-width: 620px;
-        margin: 0 auto;
-        text-align: left;
-    }
-
+.rsv-previa {
+    margin-top: 18px;
+    border: 1px solid var(--bege-2);
+    border-radius: 10px;
+    background: var(--bege);
+    overflow: hidden;
 }
 
-@media (max-width: 560px) {
-
-    .valores {
-        padding: 55px 16px;
-    }
-
-    .valores h2 {
-        font-size: 36px;
-    }
-
-    .valores-beneficios {
-        grid-template-columns: 1fr;
-        gap: 18px;
-    }
-
-    .valor-cabecalho,
-    .valor-linha {
-        padding-left: 18px;
-        padding-right: 18px;
-    }
-
-    .valor-linha strong {
-        font-size: 21px;
-    }
-
-    .taxa-limpeza {
-        align-items: flex-start;
-        padding: 16px;
-    }
-
+.rsv-previa summary {
+    padding: 14px 16px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--verde-700);
 }
+
+.rsv-previa pre {
+    margin: 0;
+    padding: 0 16px 16px;
+    font-family: "Courier New", monospace;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: #4a4f45;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.rsv-secao {
+    width: min(1120px, calc(100% - 40px));
+    margin: 0 auto;
+    padding: 68px 0 0;
+}
+
+.rsv-secao-titulo {
+    max-width: 760px;
+    margin-bottom: 32px;
+}
+
+.rsv-secao-titulo h2 {
+    margin: 10px 0 14px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(32px, 3.4vw, 42px);
+    line-height: 1.1;
+    color: var(--verde-700);
+}
+
+.rsv-secao-titulo p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--texto-suave);
+}
+
+.rsv-duas-colunas {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+}
+
+.rsv-duas-colunas h3 {
+    margin: 0 0 12px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 21px;
+    color: var(--verde-700);
+}
+
+.rsv-duas-colunas h3 + .rsv-lista {
+    margin-bottom: 26px;
+}
+
+.rsv-lista {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.rsv-lista li {
+    position: relative;
+    padding-left: 18px;
+    font-size: 15px;
+    line-height: 1.65;
+    color: #5d5d55;
+}
+
+.rsv-lista li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 9px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--dourado-escuro);
+}
+
+.rsv-lista strong {
+    color: var(--verde-700);
+}
+
+.rsv-cta {
+    margin-top: 70px;
+    padding: 70px 22px;
+    background: var(--verde-700);
+    color: var(--branco);
+    text-align: center;
+}
+
+.rsv-cta-conteudo {
+    max-width: 660px;
+    margin: 0 auto;
+}
+
+.rsv-cta .section-tag {
+    color: var(--dourado);
+}
+
+.rsv-cta h2 {
+    margin: 10px 0 16px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(34px, 4vw, 46px);
+    line-height: 1.1;
+}
+
+.rsv-cta p {
+    margin-bottom: 28px;
+    font-size: 16px;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.84);
+}
+
 /* =========================================================
    MANUAL DE BOAS-VINDAS
    ========================================================= */
@@ -2285,21 +1901,13 @@ body.lightbox-aberto {
     background: var(--bege);
 }
 
-
-/* CAPA */
-
 .manual-capa {
     position: relative;
-
     min-height: 640px;
-
     display: flex;
     align-items: center;
-
     padding: 70px 7%;
-
     background-color: var(--verde-900);
-
     background-image:
         linear-gradient(
             90deg,
@@ -2310,17 +1918,9 @@ body.lightbox-aberto {
             rgba(20, 38, 24, 0) 72%
         ),
         url("assets/images/casa-piscina.webp");
-
-    background-size:
-        100% 100%,
-        auto 100%;
-
-    background-position:
-        center,
-        right center;
-
+    background-size: 100% 100%, auto 100%;
+    background-position: center, right center;
     background-repeat: no-repeat;
-
     color: var(--branco);
 }
 
@@ -2349,9 +1949,6 @@ body.lightbox-aberto {
     line-height: 1.65;
     color: rgba(255, 255, 255, 0.88);
 }
-
-
-/* BLOCOS DO MANUAL */
 
 .manual-bloco {
     padding: 80px 7%;
@@ -2384,9 +1981,6 @@ body.lightbox-aberto {
     color: var(--texto-suave);
 }
 
-
-/* LOCALIZAÇÃO */
-
 .manual-localizacao {
     background: var(--bege);
 }
@@ -2402,76 +1996,13 @@ body.lightbox-aberto {
     color: var(--branco);
     font-weight: 700;
     text-decoration: none;
-    transition:
-        transform 0.2s ease,
-        background 0.2s ease;
+    transition: transform 0.2s ease, background 0.2s ease;
 }
 
 .manual-localizacao .btn-primary:hover {
     transform: translateY(-2px);
     background: var(--verde-800);
 }
-
-
-/* RESPONSIVO */
-
-@media (max-width: 768px) {
-
-    .manual-capa {
-    min-height: auto;
-
-    display: flex;
-    align-items: flex-start;
-
-    padding: 330px 22px 46px;
-
-    background-color: var(--verde-900);
-
-    background-image:
-        linear-gradient(
-            180deg,
-            rgba(20, 38, 24, 0) 0%,
-            rgba(20, 38, 24, 0.04) 28%,
-            rgba(20, 38, 24, 0.75) 45%,
-            rgba(20, 38, 24, 0.98) 58%,
-            rgba(20, 38, 24, 1) 100%
-        ),
-        url("assets/images/casa-piscina.webp");
-
-    background-size:
-        100% 100%,
-        100% auto;
-
-    background-position:
-        center,
-        center top;
-
-    background-repeat: no-repeat;
-}
-.manual-capa-conteudo {
-    width: 100%;
-}
-
-    .manual-capa h1 {
-        font-size: 44px;
-    }
-
-    .manual-capa p {
-        font-size: 16px;    
-    }
-
-    .manual-bloco {
-        padding: 60px 22px;
-    }
-
-    .manual-localizacao .btn-primary {
-        width: 100%;
-    }
-
-}
-/* =========================================================
-   MANUAL - WI-FI
-   ========================================================= */
 
 .manual-wifi {
     background: var(--verde-700);
@@ -2526,7 +2057,6 @@ body.lightbox-aberto {
     word-break: break-word;
     text-align: right;
 }
-/* QR CODE DO WI-FI */
 
 .wifi-qrcode {
     padding: 24px;
@@ -2563,47 +2093,12 @@ body.lightbox-aberto {
     font-size: 14px;
     line-height: 1.5;
 }
+
 .manual-wifi .wifi-observacao {
     margin-bottom: 0;
     font-size: 13px;
     color: rgba(255, 255, 255, 0.62);
 }
-
-
-/* WI-FI - CELULAR */
-
-@media (max-width: 560px) {
-
-    .wifi-dado {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 5px;
-    }
-
-    .wifi-dado strong {
-        text-align: left;
-    }
-.wifi-qrcode {
-    flex-direction: column;
-    gap: 16px;
-    padding: 22px 18px;
-    text-align: center;
-}
-
-.wifi-qrcode img {
-    width: 170px;
-    height: 170px;
-}
-
-.wifi-qrcode-texto {
-    align-items: center;
-    text-align: center;
-    max-width: 280px;
-}
-}
-/* =========================================================
-   MANUAL - TV E STREAMING
-   ========================================================= */
 
 .manual-streaming {
     background: var(--bege);
@@ -2615,35 +2110,41 @@ body.lightbox-aberto {
     color: var(--dourado-escuro);
 }
 
-.streaming-aviso {
+.streaming-aviso,
+.lenha-aviso,
+.agua-aviso,
+.natureza-aviso,
+.refeicoes-aviso {
     width: min(560px, 100%);
-    margin: 30px auto 0;
+    margin: 30px auto 22px;
     padding: 24px 28px;
-
     display: flex;
     flex-direction: column;
     gap: 8px;
-
     border-radius: 12px;
     background: var(--branco);
     box-shadow: var(--sombra);
-
     text-align: left;
 }
 
-.streaming-aviso strong {
+.streaming-aviso strong,
+.lenha-aviso strong,
+.agua-aviso strong,
+.natureza-aviso strong,
+.refeicoes-aviso strong {
     color: var(--verde-700);
     font-size: 17px;
 }
 
-.streaming-aviso span {
+.streaming-aviso span,
+.lenha-aviso span,
+.agua-aviso span,
+.natureza-aviso span,
+.refeicoes-aviso span {
     color: var(--texto-suave);
     font-size: 15px;
     line-height: 1.65;
 }
-/* =========================================================
-   MANUAL - FOGÃO A LENHA E FOGUEIRAS
-   ========================================================= */
 
 .manual-lenha {
     background: var(--verde-700);
@@ -2665,30 +2166,7 @@ body.lightbox-aberto {
 }
 
 .lenha-aviso {
-    width: min(560px, 100%);
-    margin: 30px auto 22px;
-    padding: 24px 28px;
-
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-
-    border-radius: 12px;
     background: rgba(255, 255, 255, 0.97);
-    box-shadow: var(--sombra);
-
-    text-align: left;
-}
-
-.lenha-aviso strong {
-    color: var(--verde-700);
-    font-size: 17px;
-}
-
-.lenha-aviso span {
-    color: var(--texto-suave);
-    font-size: 15px;
-    line-height: 1.65;
 }
 
 .manual-lenha .lenha-seguranca {
@@ -2696,9 +2174,6 @@ body.lightbox-aberto {
     font-size: 14px;
     color: rgba(255, 255, 255, 0.72);
 }
-/* =========================================================
-   MANUAL - PISCINA, LAGO E RIO
-   ========================================================= */
 
 .manual-agua {
     background: var(--bege);
@@ -2708,33 +2183,6 @@ body.lightbox-aberto {
     display: block;
     margin-bottom: 8px;
     color: var(--dourado-escuro);
-}
-
-.agua-aviso {
-    width: min(560px, 100%);
-    margin: 30px auto 22px;
-    padding: 24px 28px;
-
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-
-    border-radius: 12px;
-    background: var(--branco);
-    box-shadow: var(--sombra);
-
-    text-align: left;
-}
-
-.agua-aviso strong {
-    color: var(--verde-700);
-    font-size: 17px;
-}
-
-.agua-aviso span {
-    color: var(--texto-suave);
-    font-size: 15px;
-    line-height: 1.65;
 }
 
 .manual-agua .agua-seguranca {
@@ -2748,9 +2196,6 @@ body.lightbox-aberto {
     font-weight: 700;
     color: var(--verde-700);
 }
-/* =========================================================
-   MANUAL - NATUREZA E ANIMAIS
-   ========================================================= */
 
 .manual-natureza {
     background: var(--verde-700);
@@ -2772,30 +2217,7 @@ body.lightbox-aberto {
 }
 
 .natureza-aviso {
-    width: min(560px, 100%);
-    margin: 30px auto 22px;
-    padding: 24px 28px;
-
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-
-    border-radius: 12px;
     background: rgba(255, 255, 255, 0.97);
-    box-shadow: var(--sombra);
-
-    text-align: left;
-}
-
-.natureza-aviso strong {
-    color: var(--verde-700);
-    font-size: 17px;
-}
-
-.natureza-aviso span {
-    color: var(--texto-suave);
-    font-size: 15px;
-    line-height: 1.65;
 }
 
 .manual-natureza .natureza-cuidado {
@@ -2803,9 +2225,6 @@ body.lightbox-aberto {
     font-size: 14px;
     color: rgba(255, 255, 255, 0.72);
 }
-/* =========================================================
-   MANUAL - REFEIÇÕES
-   ========================================================= */
 
 .manual-refeicoes {
     background: var(--bege);
@@ -2817,41 +2236,11 @@ body.lightbox-aberto {
     color: var(--dourado-escuro);
 }
 
-.refeicoes-aviso {
-    width: min(560px, 100%);
-    margin: 30px auto 22px;
-    padding: 24px 28px;
-
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-
-    border-radius: 12px;
-    background: var(--branco);
-    box-shadow: var(--sombra);
-
-    text-align: left;
-}
-
-.refeicoes-aviso strong {
-    color: var(--verde-700);
-    font-size: 17px;
-}
-
-.refeicoes-aviso span {
-    color: var(--texto-suave);
-    font-size: 15px;
-    line-height: 1.65;
-}
-
 .manual-refeicoes .refeicoes-observacao {
     margin-bottom: 0;
     font-size: 14px;
     color: var(--texto-suave);
 }
-/* =========================================================
-   MANUAL - ANTES DE IR EMBORA
-   ========================================================= */
 
 .manual-saida {
     background: var(--verde-700);
@@ -2876,11 +2265,9 @@ body.lightbox-aberto {
     width: min(620px, 100%);
     margin: 32px auto 24px;
     overflow: hidden;
-
     border-radius: 12px;
     background: rgba(255, 255, 255, 0.97);
     box-shadow: var(--sombra);
-
     text-align: left;
 }
 
@@ -2888,7 +2275,6 @@ body.lightbox-aberto {
     display: flex;
     flex-direction: column;
     gap: 5px;
-
     padding: 18px 24px;
     border-bottom: 1px solid rgba(48, 69, 45, 0.12);
 }
@@ -2914,9 +2300,6 @@ body.lightbox-aberto {
     font-weight: 700;
     color: var(--dourado);
 }
-/* =========================================================
-   MANUAL - CONTATO E ENCERRAMENTO
-   ========================================================= */
 
 .manual-contato {
     padding: 90px 7%;
@@ -2954,21 +2337,15 @@ body.lightbox-aberto {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-
     min-height: 52px;
     margin-top: 28px;
     padding: 14px 28px;
-
     border-radius: 8px;
     background: var(--verde-700);
     color: var(--branco);
-
     font-weight: 700;
     text-decoration: none;
-
-    transition:
-        transform 0.2s ease,
-        background 0.2s ease;
+    transition: transform 0.2s ease, background 0.2s ease;
 }
 
 .manual-contato-botao:hover {
@@ -2979,11 +2356,9 @@ body.lightbox-aberto {
 .manual-despedida {
     margin-top: 48px;
     padding-top: 28px;
-
     display: flex;
     flex-direction: column;
     gap: 5px;
-
     border-top: 1px solid rgba(48, 69, 45, 0.15);
 }
 
@@ -3000,24 +2375,432 @@ body.lightbox-aberto {
     color: var(--verde-700);
 }
 
-@media (max-width: 560px) {
+/* =========================================================
+   TABLET — até 900px
+   ========================================================= */
 
-    .manual-contato {
-        padding: 65px 22px;
+@media (max-width: 900px) {
+
+    .topo nav {
+        display: none;
     }
 
-    .manual-contato-botao {
+    .hero {
+        min-height: 82vh;
+        padding: 110px 22px 65px;
+        background-position: center;
+    }
+
+    .hero-content {
+        max-width: 100%;
+    }
+
+    .hero h1 {
+        font-size: clamp(44px, 13vw, 58px);
+        margin-bottom: 22px;
+    }
+
+    .hero p {
+        max-width: 95%;
+        font-size: 17px;
+        line-height: 1.55;
+    }
+
+    .hero-buttons {
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .hero-buttons a {
+        width: 100%;
+        max-width: 330px;
+        text-align: center;
+    }
+
+    .destaques {
+        margin: 0;
+        grid-template-columns: repeat(2, 1fr);
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .destaques div {
+        min-height: 125px;
+        padding: 24px 18px;
+        border-right: 1px solid #eeeeee;
+        border-bottom: 1px solid #eeeeee;
+    }
+
+    .sobre-recanto {
+        width: calc(100% - 32px);
+        min-height: 620px;
+        margin: 65px auto;
+        border-radius: 14px;
+    }
+
+    .sobre-recanto-imagem {
+        object-position: center;
+    }
+
+    .sobre-recanto-overlay {
+        background: linear-gradient(
+            180deg,
+            rgba(17, 31, 20, 0.12) 0%,
+            rgba(17, 31, 20, 0.28) 35%,
+            rgba(17, 31, 20, 0.88) 100%
+        );
+    }
+
+    .sobre-recanto-conteudo {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        max-width: none;
+        padding: 45px 32px;
+    }
+
+    .sobre-recanto-conteudo h2 {
+        font-size: 40px;
+    }
+
+    .espacos {
+        width: min(100% - 36px, 760px);
+        padding: 75px 0 20px;
+    }
+
+    .espacos-header {
+        margin-bottom: 55px;
+    }
+
+    .espacos-header h2 {
+        font-size: 38px;
+    }
+
+    .espacos-header p {
+        font-size: 16px;
+    }
+
+    .espaco-item,
+    .espaco-item.espaco-invertido {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "imagem"
+            "texto";
+        row-gap: 28px;
+        margin-bottom: 85px;
+    }
+
+    .espaco-texto,
+    .espaco-invertido .espaco-texto {
+        max-width: 620px;
+        justify-self: start;
+    }
+
+    .espaco-texto h3 {
+        font-size: 31px;
+    }
+
+    .espaco-texto p {
+        font-size: 16px;
+        line-height: 1.7;
+    }
+
+    .espaco-cartas {
+        height: clamp(390px, 66vw, 520px);
+    }
+
+    .espaco-cartas .carta {
+        left: 50%;
+        width: 88%;
+        height: 82%;
+        border-radius: 16px;
+    }
+
+    .espaco-cartas .carta-esquerda {
+        transform: translate(-58%, -50%) rotate(-5deg);
+    }
+
+    .espaco-cartas .carta-esquerda-centro {
+        transform: translate(-53%, -52%) rotate(-2deg);
+    }
+
+    .espaco-cartas .carta-direita {
+        transform: translate(-42%, -50%) rotate(5deg);
+    }
+
+    .espaco-cartas .carta-principal {
+        transform: translate(-50%, -50%);
+    }
+
+    .comodidades {
+        width: calc(100% - 36px);
+        padding: 70px 0 85px;
+    }
+
+    .comodidades-header h2 {
+        font-size: 38px;
+    }
+
+    .comodidades-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .reserva-chamada {
+        padding: 70px 22px;
+    }
+
+    .reserva-chamada-conteudo {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .reserva-chamada h2 {
+        font-size: 40px;
+    }
+
+    .reserva-chamada-beneficios {
+        max-width: 620px;
+    }
+
+    .contato {
+        padding: 75px 22px 60px;
+    }
+
+    .contato-conteudo h2 {
+        font-size: 39px;
+    }
+
+    .contato-conteudo p {
+        font-size: 16px;
+    }
+
+    .btn-whatsapp {
+        width: 100%;
+        max-width: 380px;
+        padding: 17px 20px;
+        text-align: center;
+    }
+
+    .contato-info {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .faq-chamada {
+        padding: 55px 20px;
+    }
+
+    .faq-chamada-conteudo {
+        padding: 42px 24px;
+    }
+
+    .faq-chamada h2 {
+        font-size: 36px;
+    }
+
+    .faq-chamada p {
+        font-size: 16px;
+    }
+
+    .faq-hero {
+        min-height: 470px;
+        padding: 125px 22px 60px;
+    }
+
+    .faq-hero-conteudo h1 {
+        font-size: clamp(44px, 11vw, 60px);
+    }
+
+    .faq-hero-conteudo p {
+        font-size: 17px;
+    }
+
+    .faq {
+        width: calc(100% - 36px);
+        padding: 75px 0 85px;
+    }
+
+    .faq-intro {
+        margin-bottom: 40px;
+    }
+
+    .faq-item summary {
+        font-size: 18px;
+    }
+
+    .rsv-corpo {
+        width: min(1120px, calc(100% - 64px));
+    }
+
+    .rsv-form,
+    .rsv-resultado {
+        padding: 32px 30px;
+    }
+
+    .rsv-vazio {
+        padding: 40px 34px;
+    }
+
+    .rsv-secao {
+        width: min(1120px, calc(100% - 64px));
+    }
+
+    .rsv-duas-colunas {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+    }
+
+    .manual-bloco {
+        padding: 60px 22px;
+    }
+
+    .manual-capa {
+        min-height: auto;
+        align-items: flex-start;
+        padding: 330px 22px 46px;
+        background-image:
+            linear-gradient(
+                180deg,
+                rgba(20, 38, 24, 0) 0%,
+                rgba(20, 38, 24, 0.04) 28%,
+                rgba(20, 38, 24, 0.75) 45%,
+                rgba(20, 38, 24, 0.98) 58%,
+                rgba(20, 38, 24, 1) 100%
+            ),
+            url("assets/images/casa-piscina.webp");
+        background-size: 100% 100%, 100% auto;
+        background-position: center, center top;
+        background-repeat: no-repeat;
+    }
+
+    .manual-capa-conteudo {
         width: 100%;
     }
 
+    .manual-capa h1 {
+        font-size: 44px;
+    }
+
+    .manual-capa p {
+        font-size: 16px;
+    }
+
+    .manual-localizacao .btn-primary {
+        width: 100%;
+    }
+
+    .footer {
+        padding: 55px 22px 28px;
+    }
+
+    .footer-conteudo {
+        grid-template-columns: 1fr;
+        gap: 38px;
+        margin-bottom: 40px;
+    }
+
+    .footer-marca {
+        max-width: 100%;
+    }
+
+    .footer-logo {
+        width: 160px;
+    }
+
+    .footer-final {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .localizacao {
+        padding: 75px 20px;
+    }
+
+    .localizacao-cabecalho {
+        margin-bottom: 30px;
+    }
+
+    .localizacao-cabecalho h2 {
+        font-size: 38px;
+    }
+
+    .localizacao-cabecalho p {
+        font-size: 16px;
+    }
+
+    .localizacao-mapa {
+        height: 430px;
+        border-radius: 16px;
+    }
+
+    .localizacao-rodape {
+        flex-direction: column;
+        align-items: flex-start;
+        padding-top: 22px;
+    }
+
+    .btn-mapa {
+        width: 100%;
+    }
+
+    .lightbox {
+        padding: 18px;
+    }
+
+    .lightbox-imagem {
+        max-width: 96vw;
+        max-height: 84vh;
+        border-radius: 7px;
+    }
+
+    .lightbox-fechar {
+        top: 12px;
+        right: 14px;
+        width: 44px;
+        height: 44px;
+        font-size: 40px;
+    }
+
+    .lightbox-anterior,
+    .lightbox-proxima {
+        width: 44px;
+        height: 60px;
+        font-size: 30px;
+        background: rgba(0, 0, 0, 0.38);
+    }
+
+    .lightbox-anterior {
+        left: 5px;
+    }
+
+    .lightbox-proxima {
+        right: 5px;
+    }
+
+    .acomodacao-destaques {
+        gap: 10px 14px;
+        margin: 18px 0 20px;
+    }
+
+    .acomodacao-destaques span {
+        padding-right: 14px;
+        font-size: 12px;
+    }
+
+    .acomodacao-destaques strong {
+        font-size: 21px;
+    }
 }
+
 /* =========================================================
-   MANUAL - LAYOUT DESKTOP HORIZONTAL
+   DESKTOP — a partir de 901px
    ========================================================= */
 
 @media (min-width: 901px) {
-
-    /* Área principal de cada seção */
 
     .manual-bloco-conteudo {
         width: min(1120px, 100%);
@@ -3025,17 +2808,10 @@ body.lightbox-aberto {
         grid-template-columns:
             minmax(0, 0.9fr)
             minmax(420px, 1.1fr);
-
         column-gap: clamp(60px, 7vw, 100px);
         align-items: center;
-
         text-align: left;
     }
-
-
-    /* =====================================================
-       COLUNA ESQUERDA
-       ===================================================== */
 
     .manual-bloco-conteudo > .manual-icone,
     .manual-bloco-conteudo > .section-tag,
@@ -3051,24 +2827,20 @@ body.lightbox-aberto {
         grid-column: 1;
     }
 
-
     .manual-bloco-conteudo > .manual-icone {
         grid-row: 1;
         margin-bottom: 12px;
     }
-
 
     .manual-bloco-conteudo > .section-tag {
         grid-row: 2;
         margin-bottom: 10px;
     }
 
-
     .manual-bloco-conteudo > h2 {
         grid-row: 3;
         margin-bottom: 18px;
     }
-
 
     .manual-bloco-conteudo > p:not(
         .lenha-seguranca,
@@ -3083,11 +2855,6 @@ body.lightbox-aberto {
         margin: 0;
     }
 
-
-    /* =====================================================
-       COLUNA DIREITA
-       ===================================================== */
-
     .wifi-dados,
     .streaming-aviso,
     .lenha-aviso,
@@ -3095,51 +2862,33 @@ body.lightbox-aberto {
     .natureza-aviso,
     .refeicoes-aviso,
     .saida-lista {
-
         grid-column: 2;
         grid-row: 1 / span 4;
-
         width: 100%;
         max-width: none;
         margin: 0;
-
         align-self: center;
     }
-
-
-    /* Textos complementares abaixo dos cards */
 
     .manual-lenha .lenha-seguranca,
     .manual-agua .agua-seguranca,
     .manual-natureza .natureza-cuidado,
     .manual-refeicoes .refeicoes-observacao,
     .manual-saida .saida-despedida {
-
         grid-column: 2;
         grid-row: 5;
-
         max-width: none;
         margin: 18px 0 0;
-
         text-align: left;
     }
-
 
     .manual-agua .agua-destaque {
         grid-column: 2;
         grid-row: 6;
-
         max-width: none;
         margin: 12px 0 0;
-
         text-align: left;
     }
-
-
-    /* =====================================================
-       LOCALIZAÇÃO
-       Não possui section-tag
-       ===================================================== */
 
     .manual-localizacao .manual-icone {
         grid-column: 1;
@@ -3154,7 +2903,6 @@ body.lightbox-aberto {
     .manual-localizacao p {
         grid-column: 1;
         grid-row: 3;
-
         max-width: 500px;
         margin: 0;
     }
@@ -3162,40 +2910,262 @@ body.lightbox-aberto {
     .manual-localizacao .btn-primary {
         grid-column: 2;
         grid-row: 1 / span 3;
-
         width: 100%;
         max-width: 430px;
         min-height: 58px;
-
         justify-self: center;
         align-self: center;
     }
-
-
-    /* =====================================================
-       SAÍDA
-       ===================================================== */
 
     .manual-saida .saida-lista {
         grid-row: 1 / span 4;
     }
 
-
-    /* Um pouco mais de presença no desktop */
-
     .manual-bloco {
-    padding-top: 75px;
-    padding-bottom: 75px;
+        padding-top: 75px;
+        padding-bottom: 75px;
+    }
+
+    .rsv-grid {
+        grid-template-columns: 5fr 7fr;
+        gap: 32px;
+    }
+
+    .rsv-form {
+        position: sticky;
+        top: 24px;
+    }
+
+    .rsv-secao {
+        padding-top: 84px;
+    }
 }
 
-}
 /* =========================================================
-   MANUAL - REFINAMENTO MOBILE
+   CELULAR — até 560px
    ========================================================= */
 
 @media (max-width: 560px) {
 
-    /* Mantém a capa como está e compacta apenas o conteúdo */
+    .logo a {
+        padding: 5px 8px;
+    }
+
+    .logo img {
+        width: 135px;
+        max-height: 42px;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+    }
+
+    .destaques {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .destaques div {
+        padding: 20px 14px;
+    }
+
+    .sobre-recanto {
+        width: calc(100% - 20px);
+        min-height: 660px;
+    }
+
+    .sobre-recanto-conteudo {
+        padding: 36px 24px;
+    }
+
+    .sobre-recanto-conteudo h2 {
+        font-size: 34px;
+    }
+
+    .sobre-recanto-conteudo p {
+        font-size: 15px;
+        line-height: 1.65;
+    }
+
+    .sobre-recanto-conteudo .sobre-recanto-destaque {
+        font-size: 17px;
+    }
+
+    .sobre-recanto-frase {
+        font-size: 21px;
+    }
+
+    .espacos {
+        width: calc(100% - 24px);
+    }
+
+    .espacos-header h2 {
+        font-size: 34px;
+    }
+
+    .espaco-item,
+    .espaco-item.espaco-invertido {
+        margin-bottom: 68px;
+    }
+
+    .espaco-cartas {
+        height: 330px;
+    }
+
+    .espaco-cartas .carta {
+        width: 86%;
+        height: 275px;
+        border-radius: 14px;
+    }
+
+    .espaco-texto h3 {
+        font-size: 28px;
+    }
+
+    .comodidades {
+        width: calc(100% - 24px);
+        padding: 60px 0 70px;
+    }
+
+    .comodidades-header {
+        margin-bottom: 38px;
+    }
+
+    .comodidades-header h2 {
+        font-size: 34px;
+    }
+
+    .comodidades-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .comodidade-card {
+        min-height: auto;
+        padding: 20px;
+    }
+
+    .reserva-chamada {
+        padding: 55px 16px;
+    }
+
+    .reserva-chamada h2 {
+        font-size: 36px;
+    }
+
+    .reserva-chamada-beneficios {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .reserva-cartao {
+        padding: 28px 22px;
+    }
+
+    .reserva-cartao h3 {
+        font-size: 26px;
+    }
+
+    .contato-info {
+        grid-template-columns: 1fr;
+    }
+
+    .faq-chamada {
+        padding: 45px 14px;
+    }
+
+    .faq-chamada-conteudo {
+        padding: 38px 20px;
+    }
+
+    .faq-chamada h2 {
+        font-size: 32px;
+    }
+
+    .faq-chamada .btn-secundario {
+        width: 100%;
+    }
+
+    .faq-hero {
+        min-height: 430px;
+        padding: 115px 20px 48px;
+    }
+
+    .faq-hero-conteudo h1 {
+        font-size: 42px;
+    }
+
+    .faq-hero-conteudo p {
+        font-size: 16px;
+    }
+
+    .faq {
+        width: calc(100% - 24px);
+        padding: 60px 0 70px;
+    }
+
+    .faq-intro h2 {
+        font-size: 34px;
+    }
+
+    .faq-item summary {
+        padding: 20px 56px 20px 20px;
+        font-size: 17px;
+    }
+
+    .faq-item summary::after {
+        right: 20px;
+        font-size: 27px;
+    }
+
+    .faq-resposta {
+        padding: 0 20px 22px;
+    }
+
+    .faq-resposta p {
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    .faq-cta {
+        padding: 70px 20px;
+    }
+
+    .rsv-form,
+    .rsv-resultado {
+        padding: 22px 18px;
+    }
+
+    .rsv-hero {
+        min-height: 300px;
+        padding: 130px 20px 45px;
+    }
+
+    .rsv-hero-conteudo h1 {
+        font-size: 38px;
+    }
+
+    .rsv-hero-conteudo p {
+        font-size: 16px;
+    }
+
+    .rsv-secao {
+        width: calc(100% - 32px);
+        padding-top: 55px;
+    }
+
+    .rsv-duas-colunas {
+        grid-template-columns: 1fr;
+        gap: 26px;
+    }
+
+    .rsv-total strong {
+        font-size: 23px;
+    }
+
+    .rsv-faixa {
+        font-size: 12px;
+        padding: 10px 14px;
+    }
 
     .manual-bloco {
         padding: 50px 18px;
@@ -3224,9 +3194,6 @@ body.lightbox-aberto {
         line-height: 1.6;
     }
 
-
-    /* Cards informativos */
-
     .wifi-dados,
     .streaming-aviso,
     .lenha-aviso,
@@ -3248,14 +3215,33 @@ body.lightbox-aberto {
 
     .wifi-dado {
         padding: 17px 20px;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 5px;
     }
 
     .wifi-dado strong {
         font-size: 16px;
+        text-align: left;
     }
 
+    .wifi-qrcode {
+        flex-direction: column;
+        gap: 16px;
+        padding: 22px 18px;
+        text-align: center;
+    }
 
-    /* Antes de ir embora */
+    .wifi-qrcode img {
+        width: 170px;
+        height: 170px;
+    }
+
+    .wifi-qrcode-texto {
+        align-items: center;
+        text-align: center;
+        max-width: 280px;
+    }
 
     .saida-item {
         padding: 15px 18px;
@@ -3269,9 +3255,6 @@ body.lightbox-aberto {
         font-size: 13px;
     }
 
-
-    /* Textos complementares */
-
     .manual-lenha .lenha-seguranca,
     .manual-agua .agua-seguranca,
     .manual-natureza .natureza-cuidado,
@@ -3284,9 +3267,6 @@ body.lightbox-aberto {
     .manual-saida .saida-despedida {
         font-size: 14px;
     }
-
-
-    /* Encerramento */
 
     .manual-contato {
         padding: 52px 18px;
@@ -3303,11 +3283,53 @@ body.lightbox-aberto {
 
     .manual-contato-botao {
         margin-top: 22px;
+        width: 100%;
     }
 
     .manual-despedida {
         margin-top: 36px;
         padding-top: 22px;
     }
+}
 
+/* =========================================================
+   ACESSIBILIDADE
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .rsv-botao,
+    .rsv-whats,
+    .btn-reserva,
+    .btn-whatsapp,
+    .lightbox-imagem,
+    .espaco-cartas .carta {
+        transition: none;
+    }
+}
+.lightbox-contador {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    padding: 7px 16px;
+    border-radius: 30px;
+    background: rgba(0, 0, 0, 0.42);
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 13px;
+    letter-spacing: 0.4px;
+    pointer-events: none;
+}
+
+@media (max-width: 768px) {
+    .lightbox-contador {
+        bottom: 14px;
+        font-size: 12px;
+        padding: 6px 14px;
+    }
 }
