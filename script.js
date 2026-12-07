@@ -11,14 +11,11 @@
        ===================================================== */
 
     window.registrarEvento = function (nome, parametros) {
-
         if (typeof gtag !== "function") {
             return;
         }
-
         gtag("event", nome, parametros || {});
     };
-
 
     /* =====================================================
        RASTREAMENTO DE CLIQUES NO WHATSAPP
@@ -28,23 +25,29 @@
 
     document.addEventListener("click", function (evento) {
 
-        if (!evento.target || !evento.target.closest) {
+        var alvo = evento.target;
+
+        if (!alvo || !alvo.closest) {
             return;
         }
 
-        var link = evento.target.closest('a[href*="wa.me/"]');
+        var link = alvo.closest('a[href*="wa.me/"]');
 
         if (!link) {
             return;
         }
 
+        var texto = (link.getAttribute("aria-label") || link.textContent || "")
+            .replace(/\s+/g, " ")
+            .trim()
+            .slice(0, 100);
+
         window.registrarEvento("clique_whatsapp", {
             link_url: link.href,
-            link_text: (link.textContent || "").trim().slice(0, 100),
+            link_text: texto,
             page_location: window.location.href
         });
     });
-
 
     /* =====================================================
        LIGHTBOX DAS FOTOS
@@ -56,13 +59,20 @@
 
     function iniciarLightbox() {
 
-        var todasAsCartas = document.querySelectorAll(
-            ".espaco-cartas .carta"
-        );
+        var todasAsCartas = document.querySelectorAll(".espaco-cartas .carta");
 
         if (!todasAsCartas.length) {
             return;
         }
+
+        /* Guarda contra inicialização dupla */
+        if (document.querySelector(".lightbox")) {
+            return;
+        }
+
+        var galeria = Array.prototype.slice.call(todasAsCartas);
+        var indiceAtual = 0;
+        var elementoComFoco = null;
 
 
         /* ---------- cria o lightbox ---------- */
@@ -70,25 +80,25 @@
         var lightbox = document.createElement("div");
 
         lightbox.className = "lightbox";
+        lightbox.setAttribute("role", "dialog");
+        lightbox.setAttribute("aria-modal", "true");
+        lightbox.setAttribute("aria-label", "Galeria de fotos do Recanto");
 
         lightbox.innerHTML =
-            '<button class="lightbox-fechar" type="button" aria-label="Fechar imagem">&times;</button>' +
+            '<button class="lightbox-fechar" type="button" aria-label="Fechar galeria">&times;</button>' +
             '<button class="lightbox-anterior" type="button" aria-label="Imagem anterior">&#10094;</button>' +
             '<img class="lightbox-imagem" src="" alt="">' +
             '<button class="lightbox-proxima" type="button" aria-label="Próxima imagem">&#10095;</button>' +
-            '<span class="lightbox-contador" aria-hidden="true"></span>';
+            '<span class="lightbox-contador" aria-live="polite"></span>';
 
         document.body.appendChild(lightbox);
 
 
         var imagemAmpliada = lightbox.querySelector(".lightbox-imagem");
-        var botaoFechar    = lightbox.querySelector(".lightbox-fechar");
-        var botaoAnterior  = lightbox.querySelector(".lightbox-anterior");
-        var botaoProxima   = lightbox.querySelector(".lightbox-proxima");
-        var contador       = lightbox.querySelector(".lightbox-contador");
-
-        var galeria     = Array.prototype.slice.call(todasAsCartas);
-        var indiceAtual = 0;
+        var botaoFechar = lightbox.querySelector(".lightbox-fechar");
+        var botaoAnterior = lightbox.querySelector(".lightbox-anterior");
+        var botaoProxima = lightbox.querySelector(".lightbox-proxima");
+        var contador = lightbox.querySelector(".lightbox-contador");
 
 
         /* ---------- mostra a imagem ---------- */
@@ -104,7 +114,7 @@
             imagemAmpliada.src = imagem.src;
             imagemAmpliada.alt = imagem.alt || "";
 
-            contador.textContent = (indiceAtual + 1) + " de " + galeria.length;
+            contador.textContent = "Foto " + (indiceAtual + 1) + " de " + galeria.length;
         }
 
 
@@ -134,18 +144,43 @@
         }
 
 
-        /* ---------- abre o lightbox ---------- */
+        /* ---------- acesso pelo teclado e pelo clique ---------- */
+
+        function abrirNoIndice(indice) {
+
+            indiceAtual = indice;
+
+            elementoComFoco = document.activeElement;
+
+            mostrarImagem();
+
+            lightbox.classList.add("ativo");
+            document.body.classList.add("lightbox-aberto");
+
+            /* Leva o foco para dentro do diálogo */
+            botaoFechar.focus();
+        }
 
         galeria.forEach(function (imagem, indice) {
 
+            /* Torna a foto alcançável por Tab e anuncia a ação */
+            imagem.setAttribute("tabindex", "0");
+            imagem.setAttribute("role", "button");
+            imagem.setAttribute(
+                "aria-label",
+                "Ampliar foto: " + (imagem.alt || "espaço do Recanto")
+            );
+
             imagem.addEventListener("click", function () {
+                abrirNoIndice(indice);
+            });
 
-                indiceAtual = indice;
+            imagem.addEventListener("keydown", function (evento) {
 
-                mostrarImagem();
-
-                lightbox.classList.add("ativo");
-                document.body.classList.add("lightbox-aberto");
+                if (evento.key === "Enter" || evento.key === " " || evento.key === "Spacebar") {
+                    evento.preventDefault();
+                    abrirNoIndice(indice);
+                }
             });
         });
 
@@ -160,6 +195,11 @@
             imagemAmpliada.src = "";
             imagemAmpliada.alt = "";
             contador.textContent = "";
+
+            /* Devolve o foco para a foto de onde saiu */
+            if (elementoComFoco && typeof elementoComFoco.focus === "function") {
+                elementoComFoco.focus();
+            }
         }
 
 

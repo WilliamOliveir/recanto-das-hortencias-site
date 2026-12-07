@@ -1,386 +1,519 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Bem-vindo ao Recanto | Sítio Recanto das Hortências</title>
-
-    <meta name="robots" content="noindex, nofollow">
+    <meta name="robots" content="noindex, nofollow, noarchive">
     <meta name="theme-color" content="#30452d">
+    <meta name="description" content="Guia de estadia do Recanto das Hortências: chegada, Wi-Fi, cozinha, churrasqueira, piscina, rio e o que fazer antes de partir.">
 
-    <link rel="stylesheet" href="style.css">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:title" content="Bem-vindo ao Recanto das Hortências">
+    <meta property="og:description" content="Seu guia de estadia: chegada, Wi-Fi, piscina, rio, churrasqueira e o que fazer antes de partir.">
+    <meta property="og:image" content="https://sitiorecantodashortencias.com.br/assets/images/fachada.webp">
+
+    <link rel="stylesheet" href="manual.css">
 </head>
-
 <body>
 
-    <main class="manual-hospede">
+<main class="manual-hospede">
 
-        <section class="manual-capa">
-            <div class="manual-capa-conteudo">
+    <!-- ============================================================
+         CAPA
+         ============================================================ -->
+    <section class="manual-capa">
+        <div class="manual-capa-conteudo">
+            <span class="section-tag">Manual de boas-vindas</span>
+            <h1>Bem-vindo ao Recanto</h1>
+            <p class="manual-capa-destaque">É um prazer receber você.</p>
+            <p>
+                Preparamos este guia para que sua estadia seja simples do começo
+                ao fim: o caminho até aqui, o que existe em cada espaço e o que
+                fazer antes de partir.
+            </p>
+        </div>
+        <figure class="manual-capa-foto">
+            <img
+                src="assets/images/fachada.webp"
+                alt="Fachada do Recanto das Hortências, com a varanda e o gramado em primeiro plano"
+                width="1200" height="800"
+                fetchpriority="high" decoding="async"
+            >
+        </figure>
+    </section>
 
-                <span class="section-tag">Manual de boas-vindas</span>
+    <!-- ============================================================
+         ÍNDICE
+         ============================================================ -->
+    <nav class="manual-indice" aria-label="Índice do manual">
+        <h2 class="manual-indice-titulo">O que você encontra aqui</h2>
+        <ul class="manual-indice-lista">
+            <li><a href="#antes-de-chegar"><span>01</span> Antes de chegar</a></li>
+            <li><a href="#chegada"><span>02</span> Na chegada</a></li>
+            <li><a href="#durante"><span>03</span> Durante a estadia</a></li>
+            <li><a href="#saida"><span>04</span> Antes de ir embora</a></li>
+        </ul>
+    </nav>
 
-                <h1>Bem-vindo ao Recanto</h1>
+    <!-- ============================================================
+         PARTE 1 — ANTES DE CHEGAR
+         ============================================================ -->
+    <section class="manual-parte" id="antes-de-chegar">
+        <header class="manual-parte-cabecalho">
+            <span class="section-tag">Parte 1</span>
+            <h2>Antes de chegar</h2>
+            <p>O caminho e o que trazer.</p>
+        </header>
 
-                <p>
-                    É um prazer receber você.
-                </p>
-
-                <p>
-                    Preparamos este guia com algumas informações importantes
-                    para que você aproveite sua estadia com mais conforto,
-                    tranquilidade e segurança.
-                </p>
-
-            </div>
-        </section>
-
-
-        <section class="manual-bloco manual-localizacao">
-
+        <article class="manual-bloco">
             <div class="manual-bloco-conteudo">
-
-                <span class="manual-icone">📍</span>
-
-                <h2>Como chegar</h2>
-
+                <span class="manual-icone" aria-hidden="true">📍</span>
+                <h3>Como chegar</h3>
                 <p>
-                    Caso ainda não tenha conferido o trajeto até o Recanto,
-                    programe sua rota antes de sair.
+                    O Recanto fica na Estrada Santo Sudário, 800, bairro dos Camargos,
+                    em Juquitiba — cerca de 1h30 de São Paulo.
                 </p>
-
+                <p>
+                    Programe a rota antes de sair. No trecho final, a estrada é de
+                    terra e o sinal de celular oscila.
+                </p>
                 <a
-                    href="https://www.google.com/maps/dir/?api=1&destination=-23.9330812,-47.1073672"
-                    class="btn-primary"
+                    href="https://www.google.com/maps/dir/?api=1&amp;destination=-23.9330812,-47.1073672"
+                    class="btn-primario"
                     target="_blank"
                     rel="noopener"
                 >
                     Abrir trajeto no Google Maps →
                 </a>
-
             </div>
+        </article>
 
-        </section>
-        <section class="manual-bloco manual-wifi">
-
+        <article class="manual-bloco manual-bloco-alt">
             <div class="manual-bloco-conteudo">
-
-                <span class="manual-icone">📶</span>
-
-                <span class="section-tag">Conectividade</span>
-
-                <h2>Wi-Fi</h2>
-
+                <span class="manual-icone" aria-hidden="true">🎒</span>
+                <h3>O que trazer</h3>
                 <p>
-                    Durante sua estadia, você pode utilizar gratuitamente
-                    a rede Wi-Fi do Recanto.
+                    A lenha e o carvão não fazem parte dos itens fornecidos. Se pretende
+                    usar o fogão a lenha, a fogueira ou a churrasqueira, traga ou adquira
+                    a quantidade que o grupo vai precisar.
                 </p>
-
-               <div class="wifi-dados">
-
-    <div class="wifi-dado">
-        <span>Rede</span>
-        <strong>recanto-das-hortencias</strong>
-    </div>
-
-    <div class="wifi-dado">
-        <span>Senha</span>
-        <strong>recantodashortencias</strong>
-    </div>
-
-    <div class="wifi-qrcode">
-
-        <img
-            src="assets/images/qrcode-wifi-recanto.png"
-            alt="QR Code para conectar ao Wi-Fi do Recanto"
-        >
-
-        <div class="wifi-qrcode-texto">
-            <strong>Conecte pelo QR Code</strong>
-            <span>
-                Aponte a câmera do celular para o código
-                e conecte-se à rede do Recanto.
-            </span>
-        </div>
-
-    </div>
-
-</div>
-
+                <p>
+                    Vale trazer também o que for de consumo próprio: alimentos, bebidas
+                    e itens de higiene pessoal.
+                </p>
             </div>
+        </article>
+    </section>
 
-        </section>
+    <!-- ============================================================
+         PARTE 2 — NA CHEGADA
+         ============================================================ -->
+    <section class="manual-parte" id="chegada">
+        <header class="manual-parte-cabecalho">
+            <span class="section-tag">Parte 2</span>
+            <h2>Na chegada</h2>
+            <p>Quem recebe você, onde ficam as chaves e como se conectar.</p>
+        </header>
 
-        <section class="manual-bloco manual-streaming">
-
+        <article class="manual-bloco">
             <div class="manual-bloco-conteudo">
-
-                <span class="manual-icone">📺</span>
-
-                <span class="section-tag">Entretenimento</span>
-
-                <h2>TV e streaming</h2>
-
+                <span class="manual-icone" aria-hidden="true">🔑</span>
+                <h3>Chegada e chaves</h3>
                 <p>
-                    A TV do Recanto já possui acesso à Netflix,
-                    Prime Video e Globoplay.
+                    Você será recebido pelos anfitriões. Não há chave em caixa nem
+                    código de portão: estaremos aqui para receber o grupo, entregar
+                    as chaves, mostrar a propriedade e explicar o funcionamento de
+                    cada espaço.
                 </p>
-
-                <div class="streaming-aviso">
-                    <strong>As contas já estão conectadas.</strong>
-
+                <div class="manual-aviso">
+                    <strong>Confirme o horário da chegada</strong>
                     <span>
-                        Basta escolher o conteúdo e aproveitar.
-                        Por favor, não saia das contas, altere senhas
-                        ou substitua os perfis configurados.
+                        O horário foi combinado na sua reserva. Se o grupo estiver
+                        atrasado ou chegar antes, mande uma mensagem para que
+                        possamos receber você sem espera.
                     </span>
                 </div>
-
+                <p>
+                    Deixe o carro na área que os anfitriões indicarem, para não
+                    atrapalhar o acesso de outros veículos.
+                </p>
+                <div class="manual-aviso manual-aviso-neutro">
+                    <strong>Se algo não funcionar</strong>
+                    <span>
+                        Quedas de energia podem acontecer na região. O disjuntor geral
+                        fica <mark class="manual-pendente">[informe o local]</mark>.
+                        Se não conseguir religar, chame no WhatsApp.
+                    </span>
+                </div>
+                <a
+                    href="https://wa.me/5511910643715?text=Ol%C3%A1%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20a%20minha%20chegada%20ao%20Recanto%20das%20Hort%C3%AAncias."
+                    class="btn-secundario"
+                    target="_blank"
+                    rel="noopener"
+                >
+                    Falar sobre a chegada →
+                </a>
             </div>
+            <figure class="manual-bloco-foto">
+                <img
+                    src="assets/images/portaoentrada.webp"
+                    alt="Portão de entrada do Recanto das Hortências, visto da estrada"
+                    width="900" height="675" loading="lazy" decoding="async"
+                >
+                <figcaption>O portão de entrada, para você reconhecer a chegada.</figcaption>
+            </figure>
+        </article>
 
-        </section>
-        <section class="manual-bloco manual-lenha">
-
+        <article class="manual-bloco manual-bloco-alt">
             <div class="manual-bloco-conteudo">
+                <span class="manual-icone" aria-hidden="true">📶</span>
+                <h3>Wi-Fi</h3>
+                <p>
+                    Durante sua estadia, você pode utilizar gratuitamente a rede
+                    Wi-Fi do Recanto.
+                </p>
+                <div class="manual-wifi">
+                    <div class="manual-wifi-dado">
+                        <span>Rede</span>
+                        <strong>recanto-das-hortencias</strong>
+                    </div>
+                    <div class="manual-wifi-dado">
+                        <span>Senha</span>
+                        <strong>recantodashortencias</strong>
+                    </div>
+                    <div class="manual-wifi-qrcode">
+                        <img
+                            src="assets/images/qrcode-wifi-recanto.png"
+                            alt="QR Code para conectar ao Wi-Fi do Recanto"
+                            width="220" height="220" loading="lazy" decoding="async"
+                        >
+                        <div class="manual-wifi-qrcode-texto">
+                            <strong>Conecte pelo QR Code</strong>
+                            <span>
+                                Aponte a câmera do celular para o código
+                                e conecte-se à rede do Recanto.
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+    </section>
 
-                <span class="manual-icone">🔥</span>
+    <!-- ============================================================
+         PARTE 3 — DURANTE A ESTADIA
+         ============================================================ -->
+    <section class="manual-parte" id="durante">
+        <header class="manual-parte-cabecalho">
+            <span class="section-tag">Parte 3</span>
+            <h2>Durante a estadia</h2>
+            <p>Os espaços da casa, um por um, com o cuidado que cada um pede.</p>
+        </header>
 
-                <span class="section-tag">Fogo e lenha</span>
+        <section class="manual-galeria" aria-labelledby="galeria-titulo">
+            <span class="section-tag">O Recanto</span>
+            <h3 id="galeria-titulo">Um pouco do que espera por você</h3>
+            <div class="manual-galeria-grade">
+                <figure>
+                    <img src="assets/images/piscina4.webp" alt="Piscina externa do Recanto, cercada pelo gramado e pela mata"
+                         width="800" height="600" loading="lazy" decoding="async">
+                    <figcaption>A piscina, de frente para a mata</figcaption>
+                </figure>
+                <figure>
+                    <img src="assets/images/rio2.webp" alt="Margem do Rio Juquiá, com pedras e árvores ao redor"
+                         width="800" height="600" loading="lazy" decoding="async">
+                    <figcaption>O Rio Juquiá, no fim do caminho</figcaption>
+                </figure>
+                <figure>
+                    <img src="assets/images/churrasqueira1.webp" alt="Churrasqueira de alvenaria na área externa do sítio"
+                         width="800" height="600" loading="lazy" decoding="async">
+                    <figcaption>A churrasqueira da área externa</figcaption>
+                </figure>
+                <figure>
+                    <img src="assets/images/cozinhacaipira1.webp" alt="Cozinha caipira com fogão a lenha e bancada de madeira"
+                         width="800" height="600" loading="lazy" decoding="async">
+                    <figcaption>A cozinha caipira, com o fogão a lenha</figcaption>
+                </figure>
+                <figure>
+                    <img src="assets/images/areadeconvivencia4.webp" alt="Área de convivência coberta, com mesa grande"
+                         width="800" height="600" loading="lazy" decoding="async">
+                    <figcaption>A área de convivência, onde o grupo se encontra</figcaption>
+                </figure>
+                <figure>
+                    <img src="assets/images/jardim2.webp" alt="Jardim do Recanto, com flores e caminho de pedra"
+                         width="800" height="600" loading="lazy" decoding="async">
+                    <figcaption>Os jardins que levam até o rio</figcaption>
+                </figure>
+            </div>
+        </section>
 
-                <h2>Fogão a lenha e fogueiras</h2>
+        <article class="manual-bloco">
+            <div class="manual-bloco-conteudo">
+                <span class="manual-icone" aria-hidden="true">🍖</span>
+                <h3>Churrasqueira</h3>
+                <p>
+                    São duas churrasqueiras, uma delas junto à cozinha caipira, e
+                    ambas ficam à disposição do grupo durante toda a estadia.
+                </p>
+                <div class="manual-aviso">
+                    <strong>O carvão não está incluído</strong>
+                    <span>
+                        Traga o carvão e o acendedor que pretende usar.
+                        O mesmo vale para a lenha.
+                    </span>
+                </div>
+                <p>
+                    Depois do uso, retire as cinzas para o local indicado e deixe a
+                    grelha limpa para a próxima refeição. Perto do fogo, as crianças
+                    precisam de um adulto por perto.
+                </p>
+            </div>
+        </article>
 
+        <article class="manual-bloco manual-bloco-alt">
+            <div class="manual-bloco-conteudo">
+                <span class="manual-icone" aria-hidden="true">🍳</span>
+                <h3>Cozinha</h3>
+                <p>
+                    A cozinha interna está equipada com duas geladeiras, micro-ondas,
+                    fogão e utensílios de uso comum. A cozinha caipira, com fogão
+                    a lenha, fica na área externa.
+                </p>
+                <div class="manual-aviso manual-aviso-neutro">
+                    <strong>Se algum equipamento falhar</strong>
+                    <span>
+                        Avise os anfitriões em vez de tentar desmontar ou consertar.
+                        Quase sempre é algo simples, e a gente resolve na hora.
+                    </span>
+                </div>
+                <p>
+                    Deixe os utensílios organizados nos lugares em que encontrou.
+                    A limpeza final já está incluída na hospedagem.
+                </p>
+            </div>
+        </article>
+
+        <article class="manual-bloco">
+            <div class="manual-bloco-conteudo">
+                <span class="manual-icone" aria-hidden="true">🔥</span>
+                <h3>Fogão a lenha e fogueiras</h3>
                 <p>
                     O fogão a lenha está disponível para uso durante a sua estadia.
                     Também é possível fazer fogueiras nas áreas apropriadas do Recanto.
                 </p>
-
-                <div class="lenha-aviso">
-
+                <div class="manual-aviso">
                     <strong>Atenção à lenha</strong>
-
                     <span>
                         A lenha não faz parte dos itens fornecidos na hospedagem.
                         Caso pretenda utilizar o fogão a lenha ou fazer uma fogueira,
                         lembre-se de trazer ou adquirir a quantidade necessária.
                     </span>
-
                 </div>
-
-                <p class="lenha-seguranca">
+                <p>
                     Ao utilizar fogo, mantenha sempre uma pessoa responsável por perto
                     e certifique-se de que esteja completamente apagado após o uso.
                 </p>
-
             </div>
+        </article>
 
-        </section>
-        <section class="manual-bloco manual-agua">
-
+        <article class="manual-bloco manual-bloco-alt">
             <div class="manual-bloco-conteudo">
-
-                <span class="manual-icone">💧</span>
-
-                <span class="section-tag">Aproveite com segurança</span>
-
-                <h2>Piscina, lago e Rio Juquiá</h2>
-
+                <span class="manual-icone" aria-hidden="true">💧</span>
+                <h3>Piscina, lago e Rio Juquiá</h3>
                 <p>
                     O contato com a água faz parte da experiência do Recanto,
                     mas esses espaços exigem atenção.
                 </p>
-
-                <div class="agua-aviso">
-
+                <div class="manual-aviso">
                     <strong>Atenção especial às crianças</strong>
-
                     <span>
-                        Crianças devem permanecer sempre acompanhadas e sob
-                        supervisão de um adulto nas áreas da piscina,
-                        lago e Rio Juquiá.
+                        Crianças devem permanecer sempre acompanhadas e sob supervisão
+                        de um adulto nas áreas da piscina, lago e Rio Juquiá.
                     </span>
-
                 </div>
-
-                <p class="agua-seguranca">
-                    Adultos também devem utilizar essas áreas com cuidado,
-                    especialmente o rio e o lago, que são ambientes naturais
-                    e podem apresentar variações de profundidade, correnteza
-                    e condições do terreno.
+                <p>
+                    Adultos também devem utilizar essas áreas com cuidado, especialmente
+                    o rio e o lago, que são ambientes naturais e podem apresentar
+                    variações de profundidade, correnteza e condições do terreno.
                 </p>
-
-                <p class="agua-destaque">
+                <p class="manual-destaque">
                     Cuide de você e de quem está com você. Aproveite com segurança.
                 </p>
-
             </div>
+        </article>
 
-        </section>
-        <section class="manual-bloco manual-natureza">
-
+        <article class="manual-bloco">
             <div class="manual-bloco-conteudo">
-
-                <span class="manual-icone">🌿</span>
-
-                <span class="section-tag">Vivência no Recanto</span>
-
-                <h2>Natureza e animais</h2>
-
+                <span class="manual-icone" aria-hidden="true">🔊</span>
+                <h3>Som e convivência</h3>
                 <p>
-                    Você está em uma propriedade rural, cercada por natureza
-                    e com animais que fazem parte do dia a dia do Recanto.
+                    Pedimos apenas atenção com o volume. A mata tem vida, e o silêncio
+                    daqui é o que faz este lugar ser o que é — o mesmo que você veio buscar.
                 </p>
-
-                <div class="natureza-aviso">
-
-                    <strong>Respeite o espaço dos animais</strong>
-
+                <div class="manual-aviso">
+                    <strong>À noite, mantenha o som baixo</strong>
                     <span>
-                        Aproveite para conhecer e observar, mas evite alimentar
-                        ou manusear os animais sem orientação dos anfitriões.
+                        O volume precisa ser baixo o suficiente para não alcançar as
+                        propriedades vizinhas. É uma gentileza que garante o sossego
+                        de todos, inclusive o seu.
                     </span>
-
                 </div>
+                <p>
+                    Confraternizações são bem-vindas, desde que fiquem dentro do grupo
+                    hospedado. Se vier alguém além das pessoas da reserva, avise os
+                    anfitriões antes.
+                </p>
+            </div>
+        </article>
 
-                <p class="natureza-cuidado">
+        <article class="manual-bloco manual-bloco-alt">
+            <div class="manual-bloco-conteudo">
+                <span class="manual-icone" aria-hidden="true">🌿</span>
+                <h3>Natureza e animais</h3>
+                <p>
+                    Você está em uma propriedade rural, cercada por natureza e com
+                    animais que fazem parte do dia a dia do Recanto.
+                </p>
+                <div class="manual-aviso manual-aviso-neutro">
+                    <strong>Respeite o espaço dos animais</strong>
+                    <span>
+                        Aproveite para conhecer e observar, mas evite alimentar ou
+                        manusear os animais sem orientação dos anfitriões.
+                    </span>
+                </div>
+                <p>
                     Ao caminhar pela propriedade, principalmente em áreas de mata,
                     trilhas ou terrenos menos utilizados, tenha atenção ao caminho
                     e às condições naturais do local.
                 </p>
-
             </div>
+        </article>
 
-        </section>
-        <section class="manual-bloco manual-refeicoes">
-
+        <article class="manual-bloco">
             <div class="manual-bloco-conteudo">
+                <span class="manual-icone" aria-hidden="true">📺</span>
+                <h3>TV e streaming</h3>
+                <p>
+                    A TV do Recanto já possui acesso a Netflix, Prime Video e Globoplay.
+                </p>
+                <div class="manual-aviso manual-aviso-neutro">
+                    <strong>As contas já estão conectadas</strong>
+                    <span>
+                        Basta escolher o conteúdo e aproveitar. Por favor, não saia
+                        das contas, altere senhas ou substitua os perfis configurados.
+                    </span>
+                </div>
+            </div>
+        </article>
 
-                <span class="manual-icone">🍽️</span>
-
-                <span class="section-tag">Mais comodidade</span>
-
-                <h2>Refeições</h2>
-
+        <article class="manual-bloco manual-bloco-alt">
+            <div class="manual-bloco-conteudo">
+                <span class="manual-icone" aria-hidden="true">🍽️</span>
+                <h3>Refeições</h3>
                 <p>
                     Quer aproveitar o Recanto sem se preocupar com a cozinha?
                 </p>
-
-                <div class="refeicoes-aviso">
-
-                    <strong>Podemos preparar as refeições para o seu grupo.</strong>
-
+                <div class="manual-aviso manual-aviso-neutro">
+                    <strong>Podemos preparar as refeições para o seu grupo</strong>
                     <span>
                         O serviço deve ser combinado previamente com os anfitriões
                         e está sujeito à disponibilidade.
                     </span>
-
                 </div>
-
-                <p class="refeicoes-observacao">
+                <p>
                     Se tiver interesse, consulte a disponibilidade antes da sua estadia.
                 </p>
-
             </div>
+        </article>
+    </section>
 
-        </section>
-        <section class="manual-bloco manual-saida">
+    <!-- ============================================================
+         PARTE 4 — ANTES DE IR EMBORA
+         ============================================================ -->
+    <section class="manual-parte" id="saida">
+        <header class="manual-parte-cabecalho">
+            <span class="section-tag">Parte 4</span>
+            <h2>Antes de ir embora</h2>
+            <p>Quatro cuidados rápidos e o caminho de volta.</p>
+        </header>
 
-    <div class="manual-bloco-conteudo">
-
-        <span class="manual-icone">🧳</span>
-
-        <span class="section-tag">Até a próxima</span>
-
-        <h2>Antes de ir embora</h2>
-
-        <p>
-            Esperamos que você tenha aproveitado cada momento no Recanto.
-            Antes de partir, pedimos apenas alguns cuidados.
-        </p>
-
-        <div class="saida-lista">
-
-            <div class="saida-item">
-                <strong>Confira seus pertences</strong>
-                <span>
-                    Dê uma última olhada nos quartos, banheiros,
-                    cozinha e áreas de lazer.
-                </span>
+        <article class="manual-bloco">
+            <div class="manual-bloco-conteudo">
+                <span class="manual-icone" aria-hidden="true">🧳</span>
+                <p>
+                    Esperamos que você tenha aproveitado cada momento no Recanto.
+                    Antes de partir, pedimos apenas alguns cuidados.
+                </p>
+                <div class="manual-lista">
+                    <div class="manual-lista-item">
+                        <strong>Confira seus pertences</strong>
+                        <span>
+                            Dê uma última olhada nos quartos, banheiros, cozinha e
+                            áreas de lazer. Objetos esquecidos ficam guardados por um
+                            tempo, e o envio corre por conta do hóspede.
+                        </span>
+                    </div>
+                    <div class="manual-lista-item">
+                        <strong>Desligue o que não estiver utilizando</strong>
+                        <span>
+                            Confira luzes, ventiladores, TV e demais equipamentos.
+                        </span>
+                    </div>
+                    <div class="manual-lista-item">
+                        <strong>Organize os utensílios de cozinha</strong>
+                        <span>
+                            Deixe louças e utensílios utilizados limpos e organizados
+                            em seus lugares. A limpeza final é nossa.
+                        </span>
+                    </div>
+                    <div class="manual-lista-item">
+                        <strong>Recolha o seu lixo</strong>
+                        <span>
+                            Reúna os resíduos produzidos durante a estadia e deixe-os
+                            na área sinalizada para o descarte.
+                        </span>
+                    </div>
+                </div>
             </div>
+        </article>
+    </section>
 
-            <div class="saida-item">
-                <strong>Desligue o que não estiver utilizando</strong>
-                <span>
-                    Confira luzes, ventiladores, TV e demais equipamentos.
-                </span>
-            </div>
-
-            <div class="saida-item">
-                <strong>Organize os utensílios de cozinha</strong>
-                <span>
-                    Deixe louças e utensílios utilizados limpos
-                    e organizados em seus lugares.
-                </span>
-            </div>
-
-            <div class="saida-item">
-                <strong>Recolha o seu lixo</strong>
-                <span>
-                    Reúna os resíduos produzidos durante a estadia
-                    e deixe-os na área sinalizada para o descarte.
-                </span>
-            </div>
-
+    <!-- ============================================================
+         CONTATO
+         ============================================================ -->
+    <section class="manual-contato">
+        <div class="manual-contato-conteudo">
+            <span class="manual-icone" aria-hidden="true">💬</span>
+            <span class="section-tag">Conte com a gente</span>
+            <h2>Precisa de ajuda?</h2>
+            <p>
+                Durante sua estadia, estaremos por perto para ajudar sempre que
+                necessário. Se tiver alguma dúvida ou precisar de alguma coisa,
+                fale conosco pelo WhatsApp.
+            </p>
+            <a
+                href="https://wa.me/5511910643715?text=Ol%C3%A1%21%20Estou%20no%20Recanto%20das%20Hort%C3%AAncias%20e%20tenho%20uma%20d%C3%BAvida%20sobre%20o%20manual%20de%20boas-vindas."
+                class="manual-contato-botao"
+                target="_blank"
+                rel="noopener"
+            >
+                Falar com os anfitriões →
+            </a>
+            <p class="manual-contato-observacao">
+                A mensagem já chega identificada como dúvida sobre este manual,
+                então não precisa explicar o contexto.
+            </p>
         </div>
+    </section>
 
-        <p class="saida-despedida">
-            Boa viagem de volta. Esperamos receber você novamente em breve.
-        </p>
+    <footer class="manual-rodape">
+        <p>Aproveite sua estadia.</p>
+        <strong>Sítio Recanto das Hortências</strong>
+    </footer>
 
-    </div>
-
-</section>
-<section class="manual-contato">
-
-    <div class="manual-contato-conteudo">
-
-        <span class="manual-icone">💬</span>
-
-        <span class="section-tag">Conte com a gente</span>
-
-        <h2>Precisa de ajuda?</h2>
-
-        <p>
-            Durante sua estadia, estaremos por perto para ajudar
-            sempre que necessário.
-        </p>
-
-        <p>
-            Se tiver alguma dúvida ou precisar de alguma coisa,
-            fale conosco pelo WhatsApp.
-        </p>
-
-        <a
-            href="https://wa.me/5511910643715"
-            class="manual-contato-botao"
-            target="_blank"
-            rel="noopener"
-        >
-            Falar com os anfitriões →
-        </a>
-
-        <div class="manual-despedida">
-            <span>Aproveite sua estadia.</span>
-            <strong>Sítio Recanto das Hortências</strong>
-        </div>
-
-    </div>
-
-</section>
-
-    </main>
+</main>
 
 </body>
-
 </html>

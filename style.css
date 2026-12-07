@@ -3333,3 +3333,92 @@ body.lightbox-aberto {
         padding: 6px 14px;
     }
 }
+/* =========================================================
+   CHAMADA DE RESERVA — ação em destaque
+   ========================================================= */
+
+/* Bloco de ação separado por uma faixa, para o olho parar nele */
+.reserva-acao {
+    margin: 26px -36px -40px;
+    padding: 24px 36px 26px;
+    border-top: 1px solid rgba(48, 69, 45, 0.12);
+    border-radius: 0 0 14px 14px;
+    background: #f3efe3;
+    text-align: center;
+}
+
+.reserva-acao-chamada {
+    margin: 0 0 14px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--verde-700);
+}
+
+/* Botão principal: dourado, alto e com sombra */
+.reserva-cartao .btn-reserva {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 66px;
+    padding: 18px 24px;
+    border-radius: 10px;
+    background: var(--dourado);
+    color: var(--verde-900);
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    box-shadow: 0 12px 26px rgba(154, 122, 54, 0.32);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+/* Seta desenhada em CSS, sem carregar ícone */
+.reserva-cartao .btn-reserva::after {
+    content: "→";
+    font-size: 22px;
+    line-height: 1;
+    transition: transform 0.2s ease;
+}
+
+.reserva-cartao .btn-reserva:hover,
+.reserva-cartao .btn-reserva:focus-visible {
+    background: #f0d79b;
+    transform: translateY(-3px);
+    box-shadow: 0 16px 34px rgba(154, 122, 54, 0.42);
+}
+
+.reserva-cartao .btn-reserva:hover::after {
+    transform: translateX(4px);
+}
+
+.reserva-acao-nota {
+    margin: 12px 0 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--texto-suave);
+}
+
+/* Celular: respiro lateral menor, botão ainda mais alto */
+@media (max-width: 560px) {
+    .reserva-acao {
+        margin: 22px -22px -28px;
+        padding: 22px 22px 24px;
+    }
+
+    .reserva-acao-chamada {
+        font-size: 17px;
+    }
+
+    .reserva-cartao .btn-reserva {
+        min-height: 64px;
+        font-size: 18px;
+        padding: 16px 18px;
+    }
+}
+.espaco-cartas .carta:focus-visible {
+    outline: 3px solid var(--dourado);
+    outline-offset: 4px;
+}

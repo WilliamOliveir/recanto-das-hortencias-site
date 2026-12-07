@@ -1,20 +1,14 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-50EWF7G83Y"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag("js", new Date());
-        gtag("config", "G-50EWF7G83Y");
-    </script>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#30452d">
+
     <title>Sítio Recanto das Hortências | Hospedagem em Juquitiba - SP</title>
     <meta name="description" content="Sítio Recanto das Hortências em Juquitiba, SP. A casa acomoda até 20 pessoas e grupos maiores podem utilizar também a área de acampamento, mediante consulta.">
     <meta name="robots" content="index, follow">
-    <meta name="theme-color" content="#30452d">
+    <link rel="canonical" href="https://sitiorecantodashortencias.com.br/">
 
     <meta property="og:title" content="Sítio Recanto das Hortências | Juquitiba - SP">
     <meta property="og:description" content="Sítio Recanto das Hortências em Juquitiba, SP. A casa acomoda até 20 pessoas e grupos maiores podem utilizar também a área de acampamento, mediante consulta.">
@@ -24,15 +18,22 @@
     <meta property="og:url" content="https://sitiorecantodashortencias.com.br/">
     <meta property="og:image" content="https://sitiorecantodashortencias.com.br/assets/images/piscina4.webp">
     <meta property="og:image:alt" content="Piscina e área externa do Sítio Recanto das Hortências em Juquitiba, São Paulo">
-
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Sítio Recanto das Hortências | Juquitiba - SP">
     <meta name="twitter:description" content="Sítio Recanto das Hortências em Juquitiba, SP. A casa acomoda até 20 pessoas e grupos maiores podem utilizar também a área de acampamento.">
     <meta name="twitter:image" content="https://sitiorecantodashortencias.com.br/assets/images/piscina4.webp">
 
-    <link rel="canonical" href="https://sitiorecantodashortencias.com.br/">
-    <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/png" href="assets/icons/favicon.png">
+    <link rel="preload" as="image" href="assets/images/casa-piscina.webp" fetchpriority="high">
+    <link rel="stylesheet" href="style.css">
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-50EWF7G83Y"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag("js", new Date());
+        gtag("config", "G-50EWF7G83Y");
+    </script>
 
     <script type="application/ld+json">
     {
@@ -42,7 +43,8 @@
         "description": "Sítio Recanto das Hortências em Juquitiba, SP. A casa acomoda até 20 pessoas e grupos maiores podem utilizar também a área de acampamento, mediante consulta.",
         "url": "https://sitiorecantodashortencias.com.br/",
         "image": "https://sitiorecantodashortencias.com.br/assets/images/piscina4.webp",
-        "telephone": "+55 11 91064-3715",
+        "telephone": "+5511910643715",
+        "hasMap": "https://www.google.com/maps?q=-23.9330812,-47.1073672",
         "sameAs": [
             "https://www.instagram.com/sitio.recanto.das.hortencias/",
             "https://www.tiktok.com/@recanto.das.hortencias"
@@ -53,508 +55,531 @@
             "addressRegion": "SP",
             "addressCountry": "BR"
         },
+        "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": -23.9330812,
+            "longitude": -47.1073672
+        },
         "amenityFeature": [
             { "@type": "LocationFeatureSpecification", "name": "Piscina", "value": true },
             { "@type": "LocationFeatureSpecification", "name": "Churrasqueira", "value": true },
             { "@type": "LocationFeatureSpecification", "name": "Cozinha", "value": true },
             { "@type": "LocationFeatureSpecification", "name": "Mesa de sinuca", "value": true },
             { "@type": "LocationFeatureSpecification", "name": "Área de convivência", "value": true },
-            { "@type": "LocationFeatureSpecification", "name": "Área de acampamento", "value": true }
+            { "@type": "LocationFeatureSpecification", "name": "Área de acampamento", "value": true },
+            { "@type": "LocationFeatureSpecification", "name": "Estacionamento", "value": true },
+            { "@type": "LocationFeatureSpecification", "name": "Wi-Fi", "value": true }
         ]
     }
     </script>
 </head>
-
 <body>
 
-    <header class="topo">
-        <div class="logo">
-            <a href="index.html" aria-label="Ir para o início">
-                <img src="assets/images/logo-recanto-hortencias.webp"
-                     alt="Sítio Recanto das Hortências" width="400" height="267">
+<a class="pular-para-conteudo" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo">
+    <div class="logo">
+        <a href="index.html" aria-label="Ir para o início">
+            <img src="assets/images/logo-recanto-hortencias.webp"
+                 alt="Sítio Recanto das Hortências" width="400" height="267">
+        </a>
+    </div>
+
+    <input type="checkbox" id="menu-abrir" class="menu-check" aria-label="Abrir menu de navegação">
+    <label for="menu-abrir" class="menu-botao" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+    </label>
+
+    <nav aria-label="Menu principal" id="menu-principal">
+        <a href="index.html" aria-current="page">Início</a>
+        <a href="#recanto">O Recanto</a>
+        <a href="#estrutura">Espaços</a>
+        <a href="#comodidades">Comodidades</a>
+        <a href="reservas.html">Reservas</a>
+        <a href="perguntas-frequentes.html">Perguntas Frequentes</a>
+    </nav>
+</header>
+
+<main id="conteudo">
+
+    <section class="hero" id="inicio">
+        <div class="hero-overlay" aria-hidden="true"></div>
+        <div class="hero-content">
+            <span class="hero-tag">Juquitiba • SP</span>
+            <h1>Sítio Recanto das Hortências</h1>
+            <p>Um lugar para descansar, reunir quem você gosta e aproveitar a natureza.</p>
+            <div class="hero-buttons">
+                <a href="reservas.html" class="btn-primary">Consultar datas e valores</a>
+                <a href="#recanto" class="btn-secondary">Conheça o Recanto</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="destaques" aria-label="Principais características do Recanto">
+        <div>
+            <strong>Até 20 pessoas na casa</strong>
+            <span>Espaço para reunir família e amigos</span>
+        </div>
+        <div>
+            <strong>Piscina</strong>
+            <span>Área de lazer cercada pela natureza</span>
+        </div>
+        <div>
+            <strong>Natureza</strong>
+            <span>Mata, jardins e Rio Juquiá</span>
+        </div>
+        <div>
+            <strong>Área de convivência</strong>
+            <span>Churrasqueiras, sinuca e espaços para reunir</span>
+        </div>
+    </section>
+
+    <section class="sobre-recanto" id="recanto">
+        <img src="assets/images/fachada.webp"
+             alt="Casa, piscina e natureza do Sítio Recanto das Hortências em Juquitiba"
+             class="sobre-recanto-imagem" width="1600" height="900"
+             loading="lazy" decoding="async">
+        <div class="sobre-recanto-overlay" aria-hidden="true"></div>
+        <div class="sobre-recanto-conteudo">
+            <span class="section-tag">O Recanto</span>
+            <h2>Um lugar para desacelerar</h2>
+            <p class="sobre-recanto-destaque">
+                Cercado pela natureza, o Sítio Recanto das Hortências é um
+                espaço pensado para reunir pessoas, descansar e aproveitar
+                bons momentos longe da rotina da cidade.
+            </p>
+            <p>
+                Aqui, a simplicidade da casa de campo se encontra com
+                piscina, churrasqueira, cozinha, sinuca, jardins
+                e muito verde ao redor.
+            </p>
+            <p>
+                É um lugar para famílias e grupos que procuram tranquilidade,
+                contato com a natureza e liberdade para aproveitar o espaço
+                no próprio ritmo.
+            </p>
+            <div class="sobre-recanto-frase">Sinta a paz deste lugar.</div>
+        </div>
+    </section>
+
+    <section class="espacos" id="estrutura">
+        <div class="espacos-header">
+            <span class="section-tag">Conheça o Recanto</span>
+            <h2>Espaços para aproveitar cada momento</h2>
+            <p>
+                Conheça um pouco da estrutura do Sítio Recanto das Hortências
+                e dos espaços preparados para receber famílias e grupos.
+            </p>
+        </div>
+
+        <article class="espaco-item">
+            <div class="espaco-imagem espaco-cartas">
+                <img src="assets/images/pordosol-piscina.webp" alt="Piscina do Sítio Recanto das Hortências integrada à natureza" class="carta carta-esquerda" width="900" height="700" loading="lazy" decoding="async">
+                <img src="assets/images/piscina noite.webp" alt="Piscina do Sítio Recanto das Hortências durante a noite" class="carta carta-esquerda-centro" width="900" height="700" loading="lazy" decoding="async">
+                <img src="assets/images/piscina3.webp" alt="Área da piscina cercada pela natureza" class="carta carta-direita" width="900" height="700" loading="lazy" decoding="async">
+                <img src="assets/images/piscina4.webp" alt="Piscina e área externa do Sítio Recanto das Hortências" class="carta carta-principal" width="900" height="700" loading="lazy" decoding="async">
+            </div>
+            <div class="espaco-texto">
+                <span class="section-tag">Piscina</span>
+                <h3>Dias de descanso e diversão</h3>
+                <p>
+                    A piscina é um dos principais espaços de lazer do Recanto,
+                    cercada pelo verde e integrada à casa e às áreas de convivência.
+                </p>
+            </div>
+        </article>
+
+        <article class="espaco-item espaco-invertido">
+            <div class="espaco-imagem espaco-cartas">
+                <img src="assets/images/cozinhacaipira1.webp" alt="Fogão a lenha da cozinha caipira do Sítio Recanto das Hortências" class="carta carta-esquerda" width="900" height="700" loading="lazy" decoding="async">
+                <img src="assets/images/cafecaipira3.webp" alt="Mesa preparada na cozinha caipira do Sítio Recanto das Hortências" class="carta carta-esquerda-centro" width="900" height="700" loading="lazy" decoding="async">
+                <img src="assets/images/cafecaipira5.webp" alt="Café e mesa na cozinha caipira integrada à natureza" class="carta carta-direita" width="900" height="700" loading="lazy" decoding="async">
+                <img src="assets/images/cozinhacaipira3.webp" alt="Cozinha caipira do Sítio Recanto das Hortências" class="carta carta-principal" width="900" height="700" loading="lazy" decoding="async">
+            </div>
+            <div class="espaco-texto">
+                <span class="section-tag">Cozinha caipira</span>
+                <h3>O sabor de estar no interior</h3>
+                <p>
+                    Fogão a lenha, mesa grande e aquele clima de cozinha de sítio.
+                    Um espaço para preparar as refeições sem pressa, reunir todo mundo
+                    à mesa e aproveitar os sabores do interior.
+                </p>
+            </div>
+        </article>
+
+        <article class="espaco-item">
+            <div class="espaco-imagem espaco-cartas">
+                <img src="assets/images/areadeconvivencia4.webp" alt="Área coberta com churrasqueira do Sítio Recanto das Hortências" class="carta carta-esquerda" width="900" height="700" loading="lazy" decoding="async">
+                <img src="assets/images/areadeconvivencia2.webp" alt="Área de convivência integrada à churrasqueira" class="carta carta-esquerda-centro" width="900" height="700" loading="lazy" decoding="async">
+                <img src="assets/images/churrasqueira.webp" alt="Bancada e churrasqueira do Sítio Recanto das Hortências" class="carta carta-direita" width="900" height="700" loading="lazy" decoding="async">
+                <img src="assets/images/churrasqueira1.webp" alt="Área da churrasqueira do Sítio Recanto das Hortências" class="carta carta-principal" width="900" height="700" loading="lazy" decoding="async">
+            </div>
+            <div class="espaco-texto">
+                <span class="section-tag">Churrasqueiras</span>
+                <h3>Um espaço feito para reunir</h3>
+                <p>
+                    Área coberta e integrada ao verde, preparada para reunir
+                    família e amigos em torno da churrasqueira, aproveitar
+                    boas conversas e compartilhar momentos especiais.
+                </p>
+            </div>
+        </article>
+
+        <article class="espaco-item espaco-invertido">
+            <div class="espaco-imagem espaco-cartas">
+                <img src="assets/images/cozinha2.webp" alt="Cozinha interna do Sítio Recanto das Hortências" class="carta carta-esquerda" width="900" height="700" loading="lazy" decoding="async">
+                <img src="assets/images/cozinha1.webp" alt="Vista da cozinha interna do Sítio Recanto das Hortências" class="carta carta-esquerda-centro" width="900" height="700" loading="lazy" decoding="async">
+                <img src="assets/images/cozinha3.webp" alt="Área de apoio da cozinha interna do Sítio Recanto das Hortências" class="carta carta-direita" width="900" height="700" loading="lazy" decoding="async">
+                <img src="assets/images/cozinha4.webp" alt="Cozinha interna equipada do Sítio Recanto das Hortências" class="carta carta-principal" width="900" height="700" loading="lazy" decoding="async">
+            </div>
+            <div class="espaco-texto">
+                <span class="section-tag">Cozinha interna</span>
+                <h3>Praticidade para o dia a dia</h3>
+                <p>
+                    Uma cozinha completa e integrada à casa, preparada para
+                    facilitar as refeições durante a estadia e deixar tudo à mão
+                    para aproveitar os dias no Recanto.
+                </p>
+            </div>
+        </article>
+
+        <article class="espaco-item">
+            <div class="espaco-imagem espaco-cartas">
+                <img src="assets/images/sinuca.webp" alt="Área de sinuca do Sítio Recanto das Hortências" class="carta carta-esquerda" width="900" height="700" loading="lazy" decoding="async">
+                <img src="assets/images/sinuca1.webp" alt="Mesa de sinuca na área de lazer do Recanto" class="carta carta-esquerda-centro" width="900" height="700" loading="lazy" decoding="async">
+                <img src="assets/images/sinuca3.webp" alt="Espaço de lazer com mesa de sinuca" class="carta carta-direita" width="900" height="700" loading="lazy" decoding="async">
+                <img src="assets/images/sinuca2.webp" alt="Mesa de sinuca do Sítio Recanto das Hortências" class="carta carta-principal" width="900" height="700" loading="lazy" decoding="async">
+            </div>
+            <div class="espaco-texto">
+                <span class="section-tag">Diversão</span>
+                <h3>Uma partida sempre cai bem</h3>
+                <p>
+                    A mesa de sinuca completa os momentos de lazer no Recanto.
+                    Um espaço para reunir a turma, brincar, conversar e aproveitar
+                    o tempo juntos sem pressa.
+                </p>
+            </div>
+        </article>
+
+        <article class="espaco-item espaco-invertido">
+            <div class="espaco-texto">
+                <span class="section-tag">A casa</span>
+                <h3>Conforto para receber<br>seu grupo</h3>
+                <div class="acomodacao-destaques">
+                    <span><strong>4</strong> quartos</span>
+                    <span><strong>12</strong> leitos em camas</span>
+                    <span><strong>Até 20</strong> pessoas na casa</span>
+                </div>
+                <p>
+                    A casa conta com 4 quartos, todos equipados com uma cama
+                    de casal e uma cama de solteiro, oferecendo acomodação
+                    em camas para até 12 pessoas.
+                </p>
+                <p>
+                    Com colchões extras, a casa acomoda até 20 pessoas.
+                    Para grupos maiores, também contamos com área para acampamento.
+                    Consulte-nos para combinar a melhor configuração para o seu grupo.
+                </p>
+                <p>
+                    Sala, cozinha e demais ambientes completam a estrutura
+                    para uma estadia prática e confortável em família ou
+                    entre amigos.
+                </p>
+            </div>
+            <div class="espaco-cartas">
+                <img src="assets/images/quarto2.webp" alt="Quarto do Sítio Recanto das Hortências" class="carta carta-esquerda" width="900" height="700" loading="lazy" decoding="async">
+                <img src="assets/images/quarto1.webp" alt="Acomodação do Sítio Recanto das Hortências" class="carta carta-esquerda-centro" width="900" height="700" loading="lazy" decoding="async">
+                <img src="assets/images/sala1.webp" alt="Sala e área interna do Sítio Recanto das Hortências" class="carta carta-direita" width="900" height="700" loading="lazy" decoding="async">
+                <img src="assets/images/sala2.webp" alt="Sala principal do Sítio Recanto das Hortências" class="carta carta-principal" width="900" height="700" loading="lazy" decoding="async">
+            </div>
+        </article>
+
+        <article class="espaco-item">
+            <div class="espaco-cartas">
+                <img src="assets/images/portaoentrada.webp" alt="Entrada do Sítio Recanto das Hortências" class="carta carta-esquerda" width="900" height="700" loading="lazy" decoding="async">
+                <img src="assets/images/jardim2.webp" alt="Jardins do Sítio Recanto das Hortências" class="carta carta-esquerda-centro" width="900" height="700" loading="lazy" decoding="async">
+                <img src="assets/images/rio4.webp" alt="Natureza às margens do Rio Juquiá" class="carta carta-direita" width="900" height="700" loading="lazy" decoding="async">
+                <img src="assets/images/rio2.webp" alt="Rio Juquiá no Sítio Recanto das Hortências" class="carta carta-principal" width="900" height="700" loading="lazy" decoding="async">
+            </div>
+            <div class="espaco-texto">
+                <span class="section-tag">Natureza</span>
+                <h3>Um encontro com<br>o Rio Juquiá</h3>
+                <p>
+                    Cercado pelo verde e pela tranquilidade do interior,
+                    o Sítio Recanto das Hortências proporciona um contato especial
+                    com a natureza. Jardins, árvores e caminhos levam até as margens
+                    do Rio Juquiá, que faz parte da paisagem da propriedade.
+                </p>
+                <p>
+                    No trecho em frente ao sítio, os hóspedes podem tomar banho
+                    de rio, pescar ou simplesmente ficar às margens da água,
+                    aproveitando a paisagem e a tranquilidade do lugar.
+                </p>
+                <p>
+                    Afluente do Ribeira de Iguape e cercado pela natureza da
+                    Mata Atlântica, o Rio Juquiá faz parte da identidade da região
+                    e torna a experiência no Recanto ainda mais especial.
+                </p>
+                <p>
+                    Um cenário para desacelerar, contemplar a natureza
+                    e aproveitar o interior com mais calma.
+                </p>
+            </div>
+        </article>
+    </section>
+
+    <section class="comodidades" id="comodidades">
+        <div class="comodidades-header">
+            <span class="section-tag">Informações do Recanto</span>
+            <h2>Tudo para aproveitar a estadia</h2>
+            <p>
+                Estrutura pensada para receber famílias e grupos com conforto,
+                lazer e praticidade durante os dias no Recanto.
+            </p>
+        </div>
+        <div class="comodidades-grid">
+            <article class="comodidade-card">
+                <strong>Até 20 pessoas na casa</strong>
+                <span>4 quartos com 12 leitos + colchões extras</span>
+            </article>
+            <article class="comodidade-card">
+                <strong>Área de acampamento</strong>
+                <span>Para grupos maiores, mediante consulta</span>
+            </article>
+            <article class="comodidade-card">
+                <strong>Piscina</strong>
+                <span>Área de lazer integrada à natureza</span>
+            </article>
+            <article class="comodidade-card">
+                <strong>2 churrasqueiras</strong>
+                <span>Espaços para reunir família e amigos</span>
+            </article>
+            <article class="comodidade-card">
+                <strong>2 cozinhas</strong>
+                <span>Interna e caipira com fogão a lenha</span>
+            </article>
+            <article class="comodidade-card">
+                <strong>Sinuca</strong>
+                <span>Diversão para aproveitar em grupo</span>
+            </article>
+            <article class="comodidade-card">
+                <strong>Rio Juquiá</strong>
+                <span>Acesso ao trecho em frente ao sítio para banho e pesca</span>
+            </article>
+            <article class="comodidade-card">
+                <strong>Wi-Fi</strong>
+                <span>Internet disponível durante a estadia</span>
+            </article>
+            <article class="comodidade-card">
+                <strong>TV e streaming</strong>
+                <span>Netflix e Amazon Prime disponíveis para os hóspedes</span>
+            </article>
+            <article class="comodidade-card">
+                <strong>Estacionamento</strong>
+                <span>Espaço para vários veículos</span>
+            </article>
+        </div>
+    </section>
+
+   ml
+
+html
+
+<section class="reserva-chamada" id="reservas">
+    <div class="reserva-chamada-conteudo">
+        <div>
+            <span class="section-tag">Reserva exclusiva</span>
+            <h2>Consulte as datas e o valor</h2>
+            <p class="reserva-chamada-descricao">
+                A casa fica inteira para vocês. Nenhuma outra reserva
+                ocupa o mesmo período.
+            </p>
+
+            <div class="reserva-chamada-beneficios">
+                <div class="reserva-beneficio">
+                    <strong>Até 20 pessoas</strong>
+                    <span>4 quartos e 12 leitos em camas</span>
+                </div>
+                <div class="reserva-beneficio">
+                    <strong>Piscina e Rio Juquiá</strong>
+                    <span>Lazer dentro da mata</span>
+                </div>
+                <div class="reserva-beneficio">
+                    <strong>2 churrasqueiras</strong>
+                    <span>E cozinha caipira com fogão a lenha</span>
+                </div>
+                <div class="reserva-beneficio">
+                    <strong>Limpeza inclusa</strong>
+                    <span>Sem taxa surpresa no fim da estadia</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="reserva-cartao">
+            <h3>Veja o valor na hora</h3>
+            <p>
+                Informe as datas e quantas pessoas vêm. O valor aparece na tela,
+                com cada diária detalhada.
+            </p>
+
+            <div class="reserva-passos">
+                <div class="reserva-passo">
+                    <span class="reserva-passo-numero">1</span>
+                    <span class="reserva-passo-texto">
+                        <strong>Escolha o período</strong>
+                        <span>Data comum ou especial, como Carnaval e Natal.</span>
+                    </span>
+                </div>
+                <div class="reserva-passo">
+                    <span class="reserva-passo-numero">2</span>
+                    <span class="reserva-passo-texto">
+                        <strong>Informe as pessoas</strong>
+                        <span>Crianças até 5 anos não contam.</span>
+                    </span>
+                </div>
+                <div class="reserva-passo">
+                    <span class="reserva-passo-numero">3</span>
+                    <span class="reserva-passo-texto">
+                        <strong>Veja o valor</strong>
+                        <span>E siga para o WhatsApp com o resumo pronto.</span>
+                    </span>
+                </div>
+            </div>
+
+            <div class="reserva-acao">
+                <p class="reserva-acao-chamada">Leva menos de um minuto.</p>
+                <a href="reservas.html" class="btn-reserva">
+                    Ver minhas datas e valores
+                </a>
+                <p class="reserva-acao-nota">A data só fica reservada depois do sinal.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <section class="faq-chamada">
+        <div class="faq-chamada-conteudo">
+            <span class="section-tag">Vai se hospedar no Recanto?</span>
+            <h2>Prepare sua estadia</h2>
+            <p>
+                Reunimos as principais informações sobre capacidade,
+                acampamento, crianças, pets, alimentação, horários,
+                reservas e tudo o que você precisa saber antes de vir.
+            </p>
+            <a href="perguntas-frequentes.html" class="btn-secundario">
+                Ver Perguntas Frequentes →
             </a>
         </div>
-        <nav aria-label="Menu principal">
+    </section>
+
+    <section class="contato" id="contato">
+        <div class="contato-conteudo">
+            <span class="section-tag">Reservas</span>
+            <h2>Seu próximo descanso pode ser aqui</h2>
+            <p>
+                Informe a data, a quantidade de hóspedes e tire suas dúvidas
+                diretamente pelo WhatsApp. Respondemos com disponibilidade,
+                valores e orientações para a reserva.
+            </p>
+            <a href="https://wa.me/5511910643715?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20a%20disponibilidade%20do%20S%C3%ADtio%20Recanto%20das%20Hort%C3%AAncias.%0A%0AData%20pretendida%3A%0AQuantidade%20aproximada%20de%20pessoas%3A"
+               target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
+                Consultar disponibilidade pelo WhatsApp
+            </a>
+            <p class="contato-faq">
+                Ainda tem dúvidas?
+                <a href="perguntas-frequentes.html">Consulte as Perguntas Frequentes</a>
+            </p>
+        </div>
+        <div class="contato-info">
+            <div>
+                <strong>Localização</strong>
+                <span>Juquitiba • São Paulo</span>
+            </div>
+            <div>
+                <strong>Hospedagem</strong>
+                <span>Reserva exclusiva para o seu grupo</span>
+            </div>
+            <div>
+                <strong>Horários</strong>
+                <span>Entrada e saída a combinar</span>
+            </div>
+            <div>
+                <strong>Contato</strong>
+                <span>Atendimento direto pelo WhatsApp</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="localizacao" id="localizacao">
+        <div class="localizacao-cabecalho">
+            <span class="section-tag">Onde estamos</span>
+            <h2>Um refúgio em meio à natureza</h2>
+            <p>
+                O Sítio Recanto das Hortências está em Juquitiba,
+                cercado pela Mata Atlântica e às margens do Rio Juquiá.
+                Consulte o mapa e trace sua rota até o Recanto.
+            </p>
+        </div>
+        <div class="localizacao-mapa">
+            <iframe src="https://www.google.com/maps?q=-23.9330812,-47.1073672&z=16&output=embed"
+                    width="100%" height="100%" style="border:0;"
+                    allowfullscreen loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    title="Localização do Sítio Recanto das Hortências"></iframe>
+        </div>
+        <div class="localizacao-rodape">
+            <div>
+                <strong>Sítio Recanto das Hortências</strong>
+                <span>Juquitiba • São Paulo</span>
+            </div>
+            <a href="https://www.google.com/maps/dir/?api=1&destination=-23.9330812,-47.1073672"
+               target="_blank" rel="noopener noreferrer" class="btn-mapa">
+                Abrir rota no Google Maps
+            </a>
+        </div>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <div class="footer-conteudo">
+        <div class="footer-marca">
+            <img src="assets/images/logo-recanto-hortencias.webp"
+                 alt="Sítio Recanto das Hortências" class="footer-logo"
+                 width="400" height="267" loading="lazy" decoding="async">
+            <p>
+                Um lugar para descansar, reunir quem você gosta
+                e aproveitar a natureza em Juquitiba.
+            </p>
+        </div>
+        <nav class="footer-links" aria-label="Links do rodapé">
             <a href="index.html">Início</a>
             <a href="#recanto">O Recanto</a>
             <a href="#estrutura">Espaços</a>
+            <a href="#comodidades">Comodidades</a>
             <a href="reservas.html">Reservas</a>
             <a href="perguntas-frequentes.html">Perguntas Frequentes</a>
+            <a href="#localizacao">Localização</a>
         </nav>
-    </header>
-
-    <main>
-
-        <section class="hero" id="inicio">
-            <div class="hero-overlay" aria-hidden="true"></div>
-            <div class="hero-content">
-                <span class="hero-tag">Juquitiba • SP</span>
-                <h1>Sítio Recanto das Hortências</h1>
-                <p>Um lugar para descansar, reunir quem você gosta e aproveitar a natureza.</p>
-                <div class="hero-buttons">
-                    <a href="reservas.html" class="btn-primary">Consultar datas e valores</a>
-                    <a href="#recanto" class="btn-secondary">Conheça o Recanto</a>
-                </div>
-            </div>
-        </section>
-
-        <section class="destaques" aria-label="Principais características do Recanto">
-            <div>
-                <strong>Até 20 pessoas na casa</strong>
-                <span>Espaço para reunir família e amigos</span>
-            </div>
-            <div>
-                <strong>Piscina</strong>
-                <span>Área de lazer cercada pela natureza</span>
-            </div>
-            <div>
-                <strong>Natureza</strong>
-                <span>Mata, jardins e Rio Juquiá</span>
-            </div>
-            <div>
-                <strong>Área de convivência</strong>
-                <span>Churrasqueiras, sinuca e espaços para reunir</span>
-            </div>
-        </section>
-
-        <section class="sobre-recanto" id="recanto">
-            <img src="assets/images/fachada.webp"
-                 alt="Casa, piscina e natureza do Sítio Recanto das Hortências em Juquitiba"
-                 class="sobre-recanto-imagem" loading="lazy" decoding="async">
-            <div class="sobre-recanto-overlay" aria-hidden="true"></div>
-            <div class="sobre-recanto-conteudo">
-                <span class="section-tag">O Recanto</span>
-                <h2>Um lugar para desacelerar</h2>
-                <p class="sobre-recanto-destaque">
-                    Cercado pela natureza, o Sítio Recanto das Hortências é um
-                    espaço pensado para reunir pessoas, descansar e aproveitar
-                    bons momentos longe da rotina da cidade.
-                </p>
-                <p>
-                    Aqui, a simplicidade da casa de campo se encontra com
-                    piscina, churrasqueira, cozinha, sinuca, jardins
-                    e muito verde ao redor.
-                </p>
-                <p>
-                    É um lugar para famílias e grupos que procuram tranquilidade,
-                    contato com a natureza e liberdade para aproveitar o espaço
-                    no próprio ritmo.
-                </p>
-                <div class="sobre-recanto-frase">Sinta a paz deste lugar.</div>
-            </div>
-        </section>
-
-        <section class="espacos" id="estrutura">
-            <div class="espacos-header">
-                <span class="section-tag">Conheça o Recanto</span>
-                <h2>Espaços para aproveitar cada momento</h2>
-                <p>
-                    Conheça um pouco da estrutura do Sítio Recanto das Hortências
-                    e dos espaços preparados para receber famílias e grupos.
-                </p>
-            </div>
-
-            <article class="espaco-item">
-                <div class="espaco-imagem espaco-cartas">
-                    <img src="assets/images/pordosol-piscina.webp" alt="Piscina do Sítio Recanto das Hortências integrada à natureza" class="carta carta-esquerda" loading="lazy" decoding="async">
-                    <img src="assets/images/piscina noite.webp" alt="Piscina do Sítio Recanto das Hortências durante a noite" class="carta carta-esquerda-centro" loading="lazy" decoding="async">
-                    <img src="assets/images/piscina3.webp" alt="Área da piscina cercada pela natureza" class="carta carta-direita" loading="lazy" decoding="async">
-                    <img src="assets/images/piscina4.webp" alt="Piscina e área externa do Sítio Recanto das Hortências" class="carta carta-principal" loading="lazy" decoding="async">
-                </div>
-                <div class="espaco-texto">
-                    <span class="section-tag">Piscina</span>
-                    <h3>Dias de descanso e diversão</h3>
-                    <p>
-                        A piscina é um dos principais espaços de lazer do Recanto,
-                        cercada pelo verde e integrada à casa e às áreas de convivência.
-                    </p>
-                </div>
-            </article>
-
-            <article class="espaco-item espaco-invertido">
-                <div class="espaco-imagem espaco-cartas">
-                    <img src="assets/images/cozinhacaipira1.webp" alt="Fogão a lenha da cozinha caipira do Sítio Recanto das Hortências" class="carta carta-esquerda" loading="lazy" decoding="async">
-                    <img src="assets/images/cafecaipira3.webp" alt="Mesa preparada na cozinha caipira do Sítio Recanto das Hortências" class="carta carta-esquerda-centro" loading="lazy" decoding="async">
-                    <img src="assets/images/cafecaipira5.webp" alt="Café e mesa na cozinha caipira integrada à natureza" class="carta carta-direita" loading="lazy" decoding="async">
-                    <img src="assets/images/cozinhacaipira3.webp" alt="Cozinha caipira do Sítio Recanto das Hortências" class="carta carta-principal" loading="lazy" decoding="async">
-                </div>
-                <div class="espaco-texto">
-                    <span class="section-tag">Cozinha caipira</span>
-                    <h3>O sabor de estar no interior</h3>
-                    <p>
-                        Fogão a lenha, mesa grande e aquele clima de cozinha de sítio.
-                        Um espaço para preparar as refeições sem pressa, reunir todo mundo
-                        à mesa e aproveitar os sabores do interior.
-                    </p>
-                </div>
-            </article>
-
-            <article class="espaco-item">
-                <div class="espaco-imagem espaco-cartas">
-                    <img src="assets/images/areadeconvivencia4.webp" alt="Área coberta com churrasqueira do Sítio Recanto das Hortências" class="carta carta-esquerda" loading="lazy" decoding="async">
-                    <img src="assets/images/areadeconvivencia2.webp" alt="Área de convivência integrada à churrasqueira" class="carta carta-esquerda-centro" loading="lazy" decoding="async">
-                    <img src="assets/images/churrasqueira.webp" alt="Bancada e churrasqueira do Sítio Recanto das Hortências" class="carta carta-direita" loading="lazy" decoding="async">
-                    <img src="assets/images/churrasqueira1.webp" alt="Área da churrasqueira do Sítio Recanto das Hortências" class="carta carta-principal" loading="lazy" decoding="async">
-                </div>
-                <div class="espaco-texto">
-                    <span class="section-tag">Churrasqueiras</span>
-                    <h3>Um espaço feito para reunir</h3>
-                    <p>
-                        Área coberta e integrada ao verde, preparada para reunir
-                        família e amigos em torno da churrasqueira, aproveitar
-                        boas conversas e compartilhar momentos especiais.
-                    </p>
-                </div>
-            </article>
-
-            <article class="espaco-item espaco-invertido">
-                <div class="espaco-imagem espaco-cartas">
-                    <img src="assets/images/cozinha2.webp" alt="Cozinha interna do Sítio Recanto das Hortências" class="carta carta-esquerda" loading="lazy" decoding="async">
-                    <img src="assets/images/cozinha1.webp" alt="Vista da cozinha interna do Sítio Recanto das Hortências" class="carta carta-esquerda-centro" loading="lazy" decoding="async">
-                    <img src="assets/images/cozinha3.webp" alt="Área de apoio da cozinha interna do Sítio Recanto das Hortências" class="carta carta-direita" loading="lazy" decoding="async">
-                    <img src="assets/images/cozinha4.webp" alt="Cozinha interna equipada do Sítio Recanto das Hortências" class="carta carta-principal" loading="lazy" decoding="async">
-                </div>
-                <div class="espaco-texto">
-                    <span class="section-tag">Cozinha interna</span>
-                    <h3>Praticidade para o dia a dia</h3>
-                    <p>
-                        Uma cozinha completa e integrada à casa, preparada para
-                        facilitar as refeições durante a estadia e deixar tudo à mão
-                        para aproveitar os dias no Recanto.
-                    </p>
-                </div>
-            </article>
-
-            <article class="espaco-item">
-                <div class="espaco-imagem espaco-cartas">
-                    <img src="assets/images/sinuca.webp" alt="Área de sinuca do Sítio Recanto das Hortências" class="carta carta-esquerda" loading="lazy" decoding="async">
-                    <img src="assets/images/sinuca1.webp" alt="Mesa de sinuca na área de lazer do Recanto" class="carta carta-esquerda-centro" loading="lazy" decoding="async">
-                    <img src="assets/images/sinuca3.webp" alt="Espaço de lazer com mesa de sinuca" class="carta carta-direita" loading="lazy" decoding="async">
-                    <img src="assets/images/sinuca2.webp" alt="Mesa de sinuca do Sítio Recanto das Hortências" class="carta carta-principal" loading="lazy" decoding="async">
-                </div>
-                <div class="espaco-texto">
-                    <span class="section-tag">Diversão</span>
-                    <h3>Uma partida sempre cai bem</h3>
-                    <p>
-                        A mesa de sinuca completa os momentos de lazer no Recanto.
-                        Um espaço para reunir a turma, brincar, conversar e aproveitar
-                        o tempo juntos sem pressa.
-                    </p>
-                </div>
-            </article>
-
-            <article class="espaco-item espaco-invertido">
-                <div class="espaco-texto">
-                    <span class="section-tag">A casa</span>
-                    <h3>Conforto para receber<br>seu grupo</h3>
-                    <div class="acomodacao-destaques">
-                        <span><strong>4</strong> quartos</span>
-                        <span><strong>12</strong> leitos em camas</span>
-                        <span><strong>Até 20</strong> pessoas na casa</span>
-                    </div>
-                    <p>
-                        A casa conta com 4 quartos, todos equipados com uma cama
-                        de casal e uma cama de solteiro, oferecendo acomodação
-                        em camas para até 12 pessoas.
-                    </p>
-                    <p>
-                        Com colchões extras, a casa acomoda até 20 pessoas.
-                        Para grupos maiores, também contamos com área para acampamento.
-                        Consulte-nos para combinar a melhor configuração para o seu grupo.
-                    </p>
-                    <p>
-                        Sala, cozinha e demais ambientes completam a estrutura
-                        para uma estadia prática e confortável em família ou
-                        entre amigos.
-                    </p>
-                </div>
-                <div class="espaco-cartas">
-                    <img src="assets/images/quarto2.webp" alt="Quarto do Sítio Recanto das Hortências" class="carta carta-esquerda" loading="lazy" decoding="async">
-                    <img src="assets/images/quarto1.webp" alt="Acomodação do Sítio Recanto das Hortências" class="carta carta-esquerda-centro" loading="lazy" decoding="async">
-                    <img src="assets/images/sala1.webp" alt="Sala e área interna do Sítio Recanto das Hortências" class="carta carta-direita" loading="lazy" decoding="async">
-                    <img src="assets/images/sala2.webp" alt="Sala principal do Sítio Recanto das Hortências" class="carta carta-principal" loading="lazy" decoding="async">
-                </div>
-            </article>
-
-            <article class="espaco-item">
-                <div class="espaco-cartas">
-                    <img src="assets/images/portaoentrada.webp" alt="Entrada do Sítio Recanto das Hortências" class="carta carta-esquerda" loading="lazy" decoding="async">
-                    <img src="assets/images/jardim2.webp" alt="Jardins do Sítio Recanto das Hortências" class="carta carta-esquerda-centro" loading="lazy" decoding="async">
-                    <img src="assets/images/rio4.webp" alt="Natureza às margens do Rio Juquiá" class="carta carta-direita" loading="lazy" decoding="async">
-                    <img src="assets/images/rio2.webp" alt="Rio Juquiá no Sítio Recanto das Hortências" class="carta carta-principal" loading="lazy" decoding="async">
-                </div>
-                <div class="espaco-texto">
-                    <span class="section-tag">Natureza</span>
-                    <h3>Um encontro com<br>o Rio Juquiá</h3>
-                    <p>
-                        Cercado pelo verde e pela tranquilidade do interior,
-                        o Sítio Recanto das Hortências proporciona um contato especial
-                        com a natureza. Jardins, árvores e caminhos levam até as margens
-                        do Rio Juquiá, que faz parte da paisagem da propriedade.
-                    </p>
-                    <p>
-                        No trecho em frente ao sítio, os hóspedes podem tomar banho
-                        de rio, pescar ou simplesmente ficar às margens da água,
-                        aproveitando a paisagem e a tranquilidade do lugar.
-                    </p>
-                    <p>
-                        Afluente do Ribeira de Iguape e cercado pela natureza da
-                        Mata Atlântica, o Rio Juquiá faz parte da identidade da região
-                        e torna a experiência no Recanto ainda mais especial.
-                    </p>
-                    <p>
-                        Um cenário para desacelerar, contemplar a natureza
-                        e aproveitar o interior com mais calma.
-                    </p>
-                </div>
-            </article>
-        </section>
-
-        <section class="comodidades" id="comodidades">
-            <div class="comodidades-header">
-                <span class="section-tag">Informações do Recanto</span>
-                <h2>Tudo para aproveitar a estadia</h2>
-                <p>
-                    Estrutura pensada para receber famílias e grupos com conforto,
-                    lazer e praticidade durante os dias no Recanto.
-                </p>
-            </div>
-            <div class="comodidades-grid">
-                <article class="comodidade-card">
-                    <strong>Até 20 pessoas na casa</strong>
-                    <span>4 quartos com 12 leitos + colchões extras</span>
-                </article>
-                <article class="comodidade-card">
-                    <strong>Área de acampamento</strong>
-                    <span>Para grupos maiores, mediante consulta</span>
-                </article>
-                <article class="comodidade-card">
-                    <strong>Piscina</strong>
-                    <span>Área de lazer integrada à natureza</span>
-                </article>
-                <article class="comodidade-card">
-                    <strong>2 churrasqueiras</strong>
-                    <span>Espaços para reunir família e amigos</span>
-                </article>
-                <article class="comodidade-card">
-                    <strong>2 cozinhas</strong>
-                    <span>Interna e caipira com fogão a lenha</span>
-                </article>
-                <article class="comodidade-card">
-                    <strong>Sinuca</strong>
-                    <span>Diversão para aproveitar em grupo</span>
-                </article>
-                <article class="comodidade-card">
-                    <strong>Rio Juquiá</strong>
-                    <span>Acesso ao trecho em frente ao sítio para banho e pesca</span>
-                </article>
-                <article class="comodidade-card">
-                    <strong>Wi-Fi</strong>
-                    <span>Internet disponível durante a estadia</span>
-                </article>
-                <article class="comodidade-card">
-                    <strong>TV e streaming</strong>
-                    <span>Netflix e Amazon Prime disponíveis para os hóspedes</span>
-                </article>
-                <article class="comodidade-card">
-                    <strong>Estacionamento</strong>
-                    <span>Espaço para vários veículos</span>
-                </article>
-            </div>
-        </section>
-
-        <section class="reserva-chamada" id="reservas">
-            <div class="reserva-chamada-conteudo">
-                <div>
-                    <span class="section-tag">Hospedagem exclusiva</span>
-                    <h2>Consulte as datas e o valor</h2>
-                    <p class="reserva-chamada-descricao">
-                        No Recanto, a reserva é sempre exclusiva para o seu grupo.
-                        Independentemente do tamanho do grupo, não hospedamos
-                        grupos desconhecidos simultaneamente.
-                    </p>
-                    <div class="reserva-chamada-periodo">
-                        Datas e horários combinados na contratação
-                    </div>
-                    <div class="reserva-chamada-beneficios">
-                        <div class="reserva-beneficio">
-                            <strong>Sítio exclusivo</strong>
-                            <span>Toda a estrutura reservada para o seu grupo.</span>
-                        </div>
-                        <div class="reserva-beneficio">
-                            <strong>Até 20 pessoas na casa</strong>
-                            <span>Para grupos maiores, consulte as condições de acampamento.</span>
-                        </div>
-                        <div class="reserva-beneficio">
-                            <strong>Natureza e lazer</strong>
-                            <span>Piscina, churrasqueiras, sinuca, rio e muito mais.</span>
-                        </div>
-                        <div class="reserva-beneficio">
-                            <strong>Limpeza inclusa</strong>
-                            <span>A limpeza final já está no valor da hospedagem.</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="reserva-cartao">
-                    <h3>Valor na hora, sem espera</h3>
-                    <p>
-                        Informe as datas e quantas pessoas vêm. O valor da sua
-                        estadia aparece na tela, com o detalhamento de cada diária.
-                    </p>
-                    <div class="reserva-passos">
-                        <div class="reserva-passo">
-                            <span class="reserva-passo-numero">1</span>
-                            <span class="reserva-passo-texto">
-                                <strong>Escolha o período</strong>
-                                <span>Datas comuns ou uma data especial como Carnaval e Natal.</span>
-                            </span>
-                        </div>
-                        <div class="reserva-passo">
-                            <span class="reserva-passo-numero">2</span>
-                            <span class="reserva-passo-texto">
-                                <strong>Informe os hóspedes</strong>
-                                <span>Adultos e crianças de 6 anos ou mais. Até 5 anos não contam.</span>
-                            </span>
-                        </div>
-                        <div class="reserva-passo">
-                            <span class="reserva-passo-numero">3</span>
-                            <span class="reserva-passo-texto">
-                                <strong>Veja o valor e confirme</strong>
-                                <span>Você recebe o resumo e segue para o WhatsApp com tudo preenchido.</span>
-                            </span>
-                        </div>
-                    </div>
-                    <a href="reservas.html" class="btn-reserva">Consultar disponibilidade</a>
-                    <p class="reserva-cartao-observacao">
-                        A consulta não reserva a data. O período só fica reservado
-                        após a confirmação do sinal.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <section class="faq-chamada">
-            <div class="faq-chamada-conteudo">
-                <span class="section-tag">Vai se hospedar no Recanto?</span>
-                <h2>Prepare sua estadia</h2>
-                <p>
-                    Reunimos as principais informações sobre capacidade,
-                    acampamento, crianças, pets, alimentação, horários,
-                    reservas e tudo o que você precisa saber antes de vir.
-                </p>
-                <a href="perguntas-frequentes.html" class="btn-secundario">
-                    Ver Perguntas Frequentes →
-                </a>
-            </div>
-        </section>
-
-        <section class="contato" id="contato">
-            <div class="contato-conteudo">
-                <span class="section-tag">Reservas</span>
-                <h2>Seu próximo descanso pode ser aqui</h2>
-                <p>
-                    Informe a data, a quantidade de hóspedes e tire suas dúvidas
-                    diretamente pelo WhatsApp. Respondemos com disponibilidade,
-                    valores e orientações para a reserva.
-                </p>
-                <a href="https://wa.me/5511910643715?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20a%20disponibilidade%20do%20S%C3%ADtio%20Recanto%20das%20Hort%C3%AAncias.%0A%0AData%20pretendida%3A%0AQuantidade%20aproximada%20de%20pessoas%3A"
-                   target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
-                    Consultar disponibilidade pelo WhatsApp
-                </a>
-                <p class="contato-faq">
-                    Ainda tem dúvidas?
-                    <a href="perguntas-frequentes.html">Consulte as Perguntas Frequentes</a>
-                </p>
-            </div>
-            <div class="contato-info">
-                <div>
-                    <strong>Localização</strong>
-                    <span>Juquitiba • São Paulo</span>
-                </div>
-                <div>
-                    <strong>Hospedagem</strong>
-                    <span>Reserva exclusiva para o seu grupo</span>
-                </div>
-                <div>
-                    <strong>Horários</strong>
-                    <span>Entrada e saída a combinar</span>
-                </div>
-                <div>
-                    <strong>Contato</strong>
-                    <span>Atendimento direto pelo WhatsApp</span>
-                </div>
-            </div>
-        </section>
-
-        <section class="localizacao" id="localizacao">
-            <div class="localizacao-cabecalho">
-                <span class="section-tag">Onde estamos</span>
-                <h2>Um refúgio em meio à natureza</h2>
-                <p>
-                    O Sítio Recanto das Hortências está em Juquitiba,
-                    cercado pela Mata Atlântica e às margens do Rio Juquiá.
-                    Consulte o mapa e trace sua rota até o Recanto.
-                </p>
-            </div>
-            <div class="localizacao-mapa">
-                <iframe src="https://www.google.com/maps?q=-23.9330812,-47.1073672&z=16&output=embed"
-                        width="100%" height="100%" style="border:0;"
-                        allowfullscreen loading="lazy"
-                        referrerpolicy="no-referrer-when-downgrade"
-                        title="Localização do Sítio Recanto das Hortências"></iframe>
-            </div>
-            <div class="localizacao-rodape">
-                <div>
-                    <strong>Sítio Recanto das Hortências</strong>
-                    <span>Juquitiba • São Paulo</span>
-                </div>
-                <a href="https://www.google.com/maps/dir/?api=1&destination=-23.9330812,-47.1073672"
-                   target="_blank" rel="noopener noreferrer" class="btn-mapa">
-                    Abrir rota no Google Maps
-                </a>
-            </div>
-        </section>
-
-    </main>
-
-    <footer class="footer">
-        <div class="footer-conteudo">
-            <div class="footer-marca">
-                <img src="assets/images/logo-recanto-hortencias.webp"
-                     alt="Sítio Recanto das Hortências" class="footer-logo"
-                     loading="lazy" decoding="async">
-                <p>
-                    Um lugar para descansar, reunir quem você gosta
-                    e aproveitar a natureza em Juquitiba.
-                </p>
-            </div>
-            <nav class="footer-links" aria-label="Links do rodapé">
-                <a href="index.html">Início</a>
-                <a href="#recanto">O Recanto</a>
-                <a href="#estrutura">Espaços</a>
-                <a href="#comodidades">Comodidades</a>
-                <a href="reservas.html">Reservas</a>
-                <a href="perguntas-frequentes.html">Perguntas Frequentes</a>
-                <a href="#localizacao">Localização</a>
-            </nav>
-            <div class="footer-contato">
-                <strong>Fale conosco</strong>
-                <a href="https://wa.me/5511910643715?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20a%20disponibilidade%20do%20S%C3%ADtio%20Recanto%20das%20Hort%C3%AAncias."
-                   target="_blank" rel="noopener noreferrer">WhatsApp</a>
-                <a href="https://www.instagram.com/sitio.recanto.das.hortencias/"
-                   target="_blank" rel="noopener noreferrer">Instagram</a>
-                <a href="https://www.tiktok.com/@recanto.das.hortencias"
-                   target="_blank" rel="noopener noreferrer">TikTok</a>
-                <span>Juquitiba • São Paulo</span>
-            </div>
+        <div class="footer-contato">
+            <strong>Fale conosco</strong>
+            <a href="https://wa.me/5511910643715?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20a%20disponibilidade%20do%20S%C3%ADtio%20Recanto%20das%20Hort%C3%AAncias."
+               target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a href="https://www.instagram.com/sitio.recanto.das.hortencias/"
+               target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://www.tiktok.com/@recanto.das.hortencias"
+               target="_blank" rel="noopener noreferrer">TikTok</a>
+            <span>Juquitiba • São Paulo</span>
         </div>
-        <div class="footer-final">
-            <span>© 2026 Sítio Recanto das Hortências</span>
-            <a href="#inicio">Voltar ao topo ↑</a>
-        </div>
-    </footer>
+    </div>
+    <div class="footer-final">
+        <span>© 2026 Sítio Recanto das Hortências</span>
+        <a href="#inicio">Voltar ao topo ↑</a>
+    </div>
+</footer>
 
-    <script src="script.js" defer></script>
+<script src="script.js" defer></script>
 </body>
 </html>
