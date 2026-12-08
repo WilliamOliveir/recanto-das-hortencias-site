@@ -1,516 +1,1788 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bem-vindo ao Recanto | Sítio Recanto das Hortências</title>
-    <meta name="robots" content="noindex, nofollow, noarchive">
-    <meta name="theme-color" content="#30452d">
-    <meta name="description" content="Guia de estadia do Recanto das Hortências: chegada, Wi-Fi, cozinha, churrasqueira, piscina, rio e o que fazer antes de partir.">
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate, max-snippet:0, max-image-preview:none, max-video-preview:0">
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot-news" content="noindex, nofollow">
+<meta name="bingbot" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="rating" content="general">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Guia do Hóspede | Recanto das Hortências</title>
+<style>
+/* Skip artifact shell — fixed styles served beside every artifact.
+   Tokens, utilities and components (basecoat 1.0 markup, no CDN); artifacts
+   override --accent for their own identity. */
+:root {
+  color-scheme: light dark;
+  --accent: #2563eb;
+  --accent-contrast: #ffffff;
+  --accent-text: color-mix(in srgb, var(--accent) 72%, #000);
+  --bg: #f8f9fb;
+  --surface: #ffffff;
+  --text: #14171f;
+  --text-muted: #5b6472;
+  --border: rgba(20, 23, 31, 0.10);
+  --radius: 10px;
+  --shadow: 0 1px 3px rgba(20, 23, 31, 0.08);
+  --space: 16px;
+  --success: #0a7a35;
+  --danger: #c0262d;
+  --warning: #8a5300;
+}
+/* Theme resolution. Without data-theme the viewer's system preference decides,
+   as it always did. With it, the artifact's own choice wins in BOTH directions:
+   a page that hardcodes one palette must not be handed the opposite set of
+   tokens by the machine it happens to be opened on. The dark values appear
+   twice because a media query cannot be folded into a selector list.
+   The attribute sits inside :where() so these blocks keep the specificity of a
+   bare :root — the page's own <style> is linked after this file and must go on
+   overriding any token it wants, exactly as it could before. */
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    --accent-text: color-mix(in srgb, var(--accent) 78%, #fff);
+    --bg: #101318;
+    --surface: #181c23;
+    --text: #eef1f6;
+    --text-muted: #9aa4b2;
+    --border: rgba(238, 241, 246, 0.12);
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    --success: #4ade80;
+    --danger: #f87171;
+    --warning: #fbbf24;
+  }
+}
+:root:where([data-theme="dark"]) {
+  color-scheme: dark;
+  --accent-text: color-mix(in srgb, var(--accent) 78%, #fff);
+  --bg: #101318;
+  --surface: #181c23;
+  --text: #eef1f6;
+  --text-muted: #9aa4b2;
+  --border: rgba(238, 241, 246, 0.12);
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --success: #4ade80;
+  --danger: #f87171;
+  --warning: #fbbf24;
+}
+:root:where([data-theme="light"]) { color-scheme: light; }
+/* Pages generated before the shell had its own components still link the
+   basecoat CDN, which reads its own tokens and switches theme only on a
+   .dark class. Bridged to the shell's, whatever of it those pages use takes
+   the page's accent and follows the declared theme. Its --accent token is a
+   hover tint, renamed in its theme as --color-accent; the shell's --accent is
+   the brand colour, so the tint is derived from it here. */
+:root {
+  --background: var(--bg);
+  --foreground: var(--text);
+  --card: var(--surface);
+  --card-foreground: var(--text);
+  --popover: var(--surface);
+  --popover-foreground: var(--text);
+  --primary: var(--accent);
+  --primary-foreground: var(--accent-contrast);
+  --secondary: color-mix(in srgb, var(--text) 7%, var(--surface));
+  --secondary-foreground: var(--text);
+  --muted: color-mix(in srgb, var(--text) 5%, var(--surface));
+  --muted-foreground: var(--text-muted);
+  --color-accent: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  --color-accent-foreground: var(--text);
+  --destructive: var(--danger);
+  --input: var(--border);
+  --ring: var(--accent);
+}
+* { box-sizing: border-box; }
+/* The reset the pages were written against: they all linked basecoat, which
+   ships Tailwind's. Its components now live here, so the reset does too. */
+*, ::before, ::after, ::backdrop { margin: 0; padding: 0; border: 0 solid; }
+/* Preflight's rule too: without it a component class that sets display
+   (.alert, .card, .btn…) beats the hidden attribute and shows the element. */
+[hidden]:where(:not([hidden="until-found"])) { display: none !important; }
+.hidden { display: none !important; }
+h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; }
+a { color: inherit; text-decoration: inherit; }
+b, strong { font-weight: bolder; }
+ol, ul, menu { list-style: none; }
+svg, video, canvas, iframe { display: block; vertical-align: middle; }
+button, input, select, textarea { color: inherit; background-color: transparent; border-radius: 0; }
+table { border-collapse: collapse; }
+hr { height: 0; color: inherit; border-top-width: 1px; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
 
-    <meta property="og:type" content="website">
-    <meta property="og:locale" content="pt_BR">
-    <meta property="og:title" content="Bem-vindo ao Recanto das Hortências">
-    <meta property="og:description" content="Seu guia de estadia: chegada, Wi-Fi, piscina, rio, churrasqueira e o que fazer antes de partir.">
-    <meta property="og:image" content="https://sitiorecantodashortencias.com.br/assets/images/fachada.webp">
+.shell-container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+.shell-section { padding: calc(var(--space) * 2) 0; }
+.shell-grid { display: grid; gap: var(--space); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.shell-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: var(--space); }
+.shell-footer { padding: 24px 0 40px; color: var(--text-muted); font-size: 13px; }
 
-    <link rel="stylesheet" href="manual.css">
+.shell-hero { padding: calc(var(--space) * 3) 0 calc(var(--space) * 2); }
+.shell-hero h1 { font-size: clamp(26px, 4vw, 40px); line-height: 1.15; margin: 0 0 10px; text-wrap: balance; }
+.shell-hero p { color: var(--text-muted); max-width: 60ch; margin: 0; }
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: var(--space);
+}
+
+.kpi { display: flex; flex-direction: column; gap: 4px; }
+.kpi .kpi-value { font-size: clamp(22px, 2.3vw, 28px); font-weight: 650; line-height: 1.1; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.kpi .kpi-label { font-size: 13px; color: var(--text-muted); }
+.kpi .kpi-delta { font-size: 12.5px; font-weight: 600; }
+.kpi .kpi-delta.up { color: var(--success); }
+.kpi .kpi-delta.down { color: var(--danger); }
+
+table.shell-table { border-collapse: collapse; width: 100%; font-size: 14px; }
+table.shell-table th {
+  text-align: left; font-size: 11.5px; letter-spacing: 0.05em; text-transform: uppercase;
+  color: var(--text-muted); font-weight: 600;
+}
+table.shell-table th, table.shell-table td { padding: 9px 12px 9px 0; border-bottom: 1px solid var(--border); }
+table.shell-table td.num, table.shell-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+
+.chart-box { width: 100%; min-height: 220px; }
+.chart-box svg { width: 100%; height: auto; display: block; }
+.chart-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; margin-top: 12px; font-size: 12.5px; color: var(--text-muted); }
+.chart-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.chart-legend i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.chart-legend b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.muted { color: var(--text-muted); }
+.accent { color: var(--accent-text); }
+.shell-badge, .eyebrow {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent-text);
+}
+/* A pill keeps its content width inside flex and grid columns, which would
+   otherwise stretch it across the card; a centred parent still centres it. */
+.shell-badge, .eyebrow, .badge { width: fit-content; max-width: 100%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .shell-fade { animation: shell-fade 400ms ease both; }
+  @keyframes shell-fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+}
+
+/* Layout and type utilities: what the pages kept spelling in style="".
+   Spacing and type sizes follow Tailwind's scale; there is no Tailwind. */
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.stack { display: flex; flex-direction: column; gap: var(--space); }
+.between { justify-content: space-between; }
+.grow { flex: 1 1 0; min-width: 0; }
+.cols-2, .cols-3, .cols-4, .cols-5 { display: grid; gap: var(--space); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 720px) {
+  .cols-2, .cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cols-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1000px) { .cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.gap-1 { gap: 4px; } .gap-2 { gap: 8px; } .gap-3 { gap: 12px; } .gap-4 { gap: 16px; } .gap-6 { gap: 24px; }
+.m-0 { margin: 0; }
+.mt-1 { margin-top: 4px; } .mt-2 { margin-top: 8px; } .mt-3 { margin-top: 12px; } .mt-4 { margin-top: 16px; } .mt-6 { margin-top: 24px; }
+.mb-1 { margin-bottom: 4px; } .mb-2 { margin-bottom: 8px; } .mb-3 { margin-bottom: 12px; } .mb-4 { margin-bottom: 16px; } .mb-6 { margin-bottom: 24px; }
+.p-2 { padding: 8px; } .p-3 { padding: 12px; } .p-4 { padding: 16px; } .p-6 { padding: 24px; }
+.text-xs { font-size: 12px; } .text-sm { font-size: 14px; } .text-base { font-size: 16px; }
+.text-lg { font-size: 18px; } .text-xl { font-size: 20px; line-height: 1.35; }
+.text-2xl { font-size: 24px; line-height: 1.25; } .text-3xl { font-size: 30px; line-height: 1.2; }
+.font-medium { font-weight: 500; } .font-semibold { font-weight: 600; } .font-bold { font-weight: 700; }
+.text-right { text-align: right; } .text-center { text-align: center; }
+.nowrap { white-space: nowrap; }
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
+.w-full { width: 100%; }
+.text-success { color: var(--success); } .text-danger { color: var(--danger); } .text-warning { color: var(--warning); }
+
+/* Components, with basecoat 1.0 markup (variants and sizes are data
+   attributes) and the shell tokens, so a page needs neither component CSS
+   nor a CSS framework. An older page that also links basecoat gets these
+   rules after it, over the same properties. */
+button, input, select, textarea { font: inherit; }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 36px; padding: 0 14px; border: 1px solid transparent; border-radius: calc(var(--radius) - 2px);
+  background: var(--accent); color: var(--accent-contrast);
+  font-size: 14px; font-weight: 500; line-height: 1; white-space: nowrap; text-decoration: none; cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+.btn:hover { background: color-mix(in srgb, var(--accent) 86%, #000); }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: 0.5; pointer-events: none; }
+.btn[data-variant="secondary"] { background: color-mix(in srgb, var(--text) 8%, var(--surface)); color: var(--text); }
+.btn[data-variant="secondary"]:hover { background: color-mix(in srgb, var(--text) 14%, var(--surface)); }
+.btn[data-variant="outline"] { background: var(--surface); color: var(--text); border-color: var(--border); }
+.btn[data-variant="ghost"] { background: transparent; color: var(--text); }
+.btn[data-variant="outline"]:hover, .btn[data-variant="ghost"]:hover { background: color-mix(in srgb, var(--accent) 10%, var(--surface)); }
+.btn[data-variant="destructive"] { background: var(--danger); color: var(--bg); }
+.btn[data-variant="destructive"]:hover { background: color-mix(in srgb, var(--danger) 86%, var(--text)); }
+.btn[data-variant="link"] { height: auto; padding: 0; background: none; color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+.btn[data-size="sm"] { height: 30px; padding: 0 10px; font-size: 13px; }
+.btn[data-size="lg"] { height: 42px; padding: 0 20px; font-size: 15px; }
+.btn[data-size="icon"] { width: 36px; padding: 0; }
+
+.badge {
+  display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px;
+  border: 1px solid transparent; border-radius: 999px; background: var(--accent); color: var(--accent-contrast);
+  font-size: 12px; font-weight: 600; line-height: 1.5; white-space: nowrap;
+}
+.badge[data-variant="secondary"] { background: color-mix(in srgb, var(--text) 8%, var(--surface)); color: var(--text); }
+.badge[data-variant="outline"] { background: transparent; color: var(--text); border-color: var(--border); }
+.badge[data-variant="destructive"] { background: color-mix(in srgb, var(--danger) 14%, var(--surface)); color: var(--danger); }
+
+.alert {
+  display: grid; gap: 4px; padding: 12px 16px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--surface); color: var(--text); font-size: 14px;
+}
+.alert h2, .alert h3 { margin: 0; font-size: 14px; font-weight: 600; }
+.alert p, .alert section { margin: 0; color: var(--text-muted); }
+.alert[data-variant="destructive"] { border-color: color-mix(in srgb, var(--danger) 45%, var(--border)); background: color-mix(in srgb, var(--danger) 7%, var(--surface)); color: var(--danger); }
+
+.card {
+  display: flex; flex-direction: column; gap: 16px; padding: 20px 0;
+  border: 1px solid var(--border); border-radius: calc(var(--radius) + 2px);
+  background: var(--surface); color: var(--text); box-shadow: var(--shadow);
+}
+.card > header, .card > section, .card > footer { padding: 0 20px; }
+.card > header { display: grid; gap: 4px; }
+.card > header h2, .card > header h3 { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.3; }
+.card > header p { margin: 0; color: var(--text-muted); font-size: 14px; }
+.card > footer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+.input {
+  width: 100%; min-height: 36px; padding: 6px 12px; border: 1px solid var(--border); border-radius: calc(var(--radius) - 2px);
+  background: var(--surface); color: var(--text); font-size: 14px;
+}
+textarea.input { min-height: 84px; resize: vertical; }
+.input::placeholder { color: var(--text-muted); }
+.input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+.field { display: grid; gap: 6px; }
+.field label { font-size: 14px; font-weight: 500; }
+.field [role="alert"] { color: var(--danger); font-size: 13px; }
+
+dialog.dialog {
+  width: min(520px, calc(100vw - 32px)); max-height: calc(100vh - 32px); margin: auto; padding: 0;
+  border: 1px solid var(--border); border-radius: calc(var(--radius) + 4px);
+  background: var(--surface); color: var(--text); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+dialog.dialog::backdrop { background: rgba(0, 0, 0, 0.5); }
+dialog.dialog > div { display: grid; gap: 16px; padding: 24px; }
+dialog.dialog header { display: grid; gap: 4px; }
+dialog.dialog header h2 { margin: 0; font-size: 18px; font-weight: 600; }
+dialog.dialog header p { margin: 0; color: var(--text-muted); font-size: 14px; }
+dialog.dialog footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+
+.tabs { display: grid; gap: 12px; }
+.tabs > [role="tablist"] {
+  display: inline-flex; gap: 4px; width: fit-content; max-width: 100%; padding: 4px; overflow-x: auto;
+  border-radius: var(--radius); background: color-mix(in srgb, var(--text) 6%, var(--surface));
+}
+.tabs [role="tab"] {
+  padding: 6px 12px; border: 0; border-radius: calc(var(--radius) - 4px); background: transparent;
+  color: var(--text-muted); font-size: 14px; font-weight: 500; white-space: nowrap; cursor: pointer;
+}
+.tabs [role="tab"][aria-selected="true"] { background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
+.tabs [role="tabpanel"][hidden] { display: none; }
+
+.accordion > details { border-bottom: 1px solid var(--border); }
+.accordion > details > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 14px 0; font-weight: 500; list-style: none; cursor: pointer;
+}
+.accordion > details > summary::-webkit-details-marker { display: none; }
+.accordion > details > summary::after { content: "+"; color: var(--text-muted); font-size: 18px; line-height: 1; }
+.accordion > details[open] > summary::after { content: "\2212"; }
+.accordion > details > :not(summary) { margin: 0 0 14px; color: var(--text-muted); }
+
+.toaster {
+  position: fixed; right: 16px; bottom: 16px; z-index: 50; display: flex; flex-direction: column-reverse; gap: 8px;
+  width: min(360px, calc(100vw - 32px)); pointer-events: none;
+}
+.toaster .toast { pointer-events: auto; transition: opacity 200ms ease, transform 200ms ease; }
+.toaster .toast[aria-hidden="true"] { opacity: 0; transform: translateY(8px); }
+.toaster .toast-content {
+  padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--surface); color: var(--text); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); font-size: 13px;
+}
+.toaster .toast-content h2 { margin: 0 0 2px; font-size: 14px; font-weight: 600; }
+.toaster .toast-content p { margin: 0; color: var(--text-muted); }
+
+/* skipUI building blocks. */
+.skip-table-search { max-width: 320px; margin-bottom: 12px; }
+.skip-table-wrap { overflow-x: auto; }
+table.shell-table th[data-sort] { cursor: pointer; user-select: none; }
+table.shell-table th[aria-sort="ascending"]::after { content: " \25B2"; font-size: 9px; }
+table.shell-table th[aria-sort="descending"]::after { content: " \25BC"; font-size: 9px; }
+table.shell-table td.skip-table-empty { color: var(--text-muted); text-align: center; padding: 24px 0; }
+.skip-pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; font-size: 13px; color: var(--text-muted); }
+.toaster .toast[data-type="success"] .toast-content { border-left: 3px solid var(--success); }
+.toaster .toast[data-type="error"] .toast-content { border-left: 3px solid var(--danger); }
+
+</style>
+<script>
+/* Skip artifact shell — fixed helpers served beside every artifact. */
+(function () {
+  "use strict";
+
+  var fmt = {
+    num: function (v, opts) { return new Intl.NumberFormat("pt-BR", opts || {}).format(v); },
+    brl: function (v) { return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(v); },
+    pct: function (v) { return new Intl.NumberFormat("pt-BR", { style: "percent", maximumFractionDigits: 1 }).format(v); },
+    compact: function (v) { return new Intl.NumberFormat("pt-BR", { notation: "compact", maximumFractionDigits: 1 }).format(v); },
+    brlCompact: function (v) { return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", notation: "compact", maximumFractionDigits: 1 }).format(v); }
+  };
+
+  // axisLabels formats the five y-axis ticks in the unit the chart declared
+  // (percent, BRL or plain numbers), compact so long values never clip, with
+  // the fewest decimals that still print every tick exactly (1,5 mi, not 2 mi).
+  function axisLabels(format, ticks) {
+    function at(digits) {
+      var opts = { notation: "compact", maximumFractionDigits: digits };
+      if (format === "pct") opts = { style: "percent", maximumFractionDigits: digits };
+      else if (format === "brl") opts = { style: "currency", currency: "BRL", notation: "compact", maximumFractionDigits: digits };
+      var nf = new Intl.NumberFormat("pt-BR", opts);
+      return ticks.map(function (t) { return nf.format(t); });
+    }
+    for (var digits = 0; digits < 2; digits++) {
+      if (at(digits).join("|") === at(digits + 1).join("|")) return at(digits);
+    }
+    return at(2);
+  }
+
+  // yAxisPad formats the ticks and measures the left padding they need from
+  // the longest one; drawYAxis then draws the grid and the labels.
+  function yAxisPad(format, max) {
+    var labels = axisLabels(format, [0, max / 4, max / 2, (max * 3) / 4, max]);
+    var longest = labels.reduce(function (m, l) { return Math.max(m, l.length); }, 0);
+    return { labels: labels, padL: Math.max(40, Math.round(longest * 6.2) + 14) };
+  }
+  function drawYAxis(svg, axis, W, padR, padT, plotH) {
+    for (var g = 0; g <= 4; g++) {
+      var gy = padT + plotH - (plotH * g) / 4;
+      svg.appendChild(svgEl("line", { x1: axis.padL, y1: gy, x2: W - padR, y2: gy, stroke: "currentColor", "stroke-opacity": 0.08 }));
+      var lbl = svgEl("text", { x: axis.padL - 8, y: gy + 4, "text-anchor": "end", "font-size": 10, fill: mutedColor() });
+      lbl.textContent = axis.labels[g];
+      svg.appendChild(lbl);
+    }
+  }
+
+  // xLabelStep: show every k-th category label so labels never overlap, and
+  // always the last one (counted back from the end).
+  function xLabelStep(labels, step) {
+    var longest = labels.reduce(function (m, l) { return Math.max(m, String(l).length); }, 0);
+    return Math.max(1, Math.ceil((longest * 6.4 + 8) / Math.max(step, 1)));
+  }
+  function drawXLabel(svg, text, x, y, W, edgeGuard) {
+    var anchor = "middle";
+    var half = String(text).length * 3.2;
+    if (edgeGuard && x - half < 4) anchor = "start";
+    if (edgeGuard && x + half > W - 4) anchor = "end";
+    var tx = svgEl("text", { x: x, y: y, "text-anchor": anchor, "font-size": 11, fill: mutedColor() });
+    tx.textContent = text;
+    svg.appendChild(tx);
+  }
+  // categoryLines fits a bar's category name in its slot: one line, two lines
+  // split at a space, or cut with "…". A bar without its name can't be read, so
+  // categories are never skipped; null when the slot is too narrow for that.
+  function categoryLines(text, slot) {
+    var fit = Math.floor((slot - 6) / 6.4);
+    var s = String(text);
+    if (fit < 4) return null;
+    if (s.length <= fit) return [s];
+    var cut = function (t) { return t.length <= fit ? t : t.slice(0, fit - 1).trimEnd() + "…"; };
+    var best = -1;
+    for (var i = 0; i < s.length; i++) {
+      if (s[i] === " " && (best < 0 || Math.abs(s.length / 2 - i) < Math.abs(s.length / 2 - best))) best = i;
+    }
+    if (best < 0) return [cut(s)];
+    return [cut(s.slice(0, best)), cut(s.slice(best + 1))];
+  }
+  function legend(el, items) {
+    var box = document.createElement("div");
+    box.className = "chart-legend";
+    items.forEach(function (it) {
+      var row = document.createElement("span");
+      var dot = document.createElement("i");
+      dot.style.background = it.color;
+      row.appendChild(dot);
+      row.appendChild(document.createTextNode((it.label || "") + (it.value ? " " : "")));
+      if (it.value) {
+        var v = document.createElement("b");
+        v.textContent = it.value;
+        row.appendChild(v);
+      }
+      box.appendChild(row);
+    });
+    resolve(el).appendChild(box);
+  }
+  var seriesPalette = ["#1baf7a", "#eda100", "#e34948", "#4a3aa7", "#e87ba4", "#0ea5b7"];
+
+  // format accepts a function OR one of the fmt names ("num" | "brl" | "pct").
+  // A page's function may return nothing or throw: the chart prints its
+  // number instead of taking the rest of the page script down with it.
+  function coerceFormat(spec) {
+    if (typeof spec === "function") {
+      return function (v) {
+        try {
+          var out = spec(v);
+          return out == null ? "" : String(out);
+        } catch (e) {
+          return fmt.num(v);
+        }
+      };
+    }
+    if (typeof spec === "string" && fmt[spec]) return fmt[spec];
+    return function (v) { return fmt.num(v); };
+  }
+
+  function accent() {
+    return getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#2563eb";
+  }
+  function mutedColor() {
+    return getComputedStyle(document.documentElement).getPropertyValue("--text-muted").trim() || "#5b6472";
+  }
+  function svgEl(tag, attrs) {
+    var el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (var k in attrs) el.setAttribute(k, attrs[k]);
+    return el;
+  }
+  function frame(el, w, h) {
+    var svg = svgEl("svg", { viewBox: "0 0 " + w + " " + h, role: "img" });
+    el = resolve(el);
+    el.innerHTML = "";
+    el.appendChild(svg);
+    return svg;
+  }
+
+  // maxOf guards the axis scale: empty values would give -Infinity (truthy,
+  // so "|| 1" can't catch it) and a non-positive max would flip the chart.
+  // finite reads a chart value as a number, 0 when it is not one (NaN,
+  // Infinity, a stray string), so one bad value cannot blank the axis.
+  function finite(v) {
+    var n = +v;
+    return isFinite(n) ? n : 0;
+  }
+
+  function maxOf(values) {
+    var m = values.length ? Math.max.apply(null, values.map(finite)) : 0;
+    return m > 0 ? m : 1;
+  }
+
+  // labelsFor pads or trims the category names to the n points drawn: pages
+  // pass labels and values of different lengths, and one throw here loses
+  // every section the page renders after the chart.
+  function labelsFor(cfg, n) {
+    var out = [];
+    for (var i = 0; i < n; i++) out.push(cfg.labels && cfg.labels[i] != null ? String(cfg.labels[i]) : "");
+    return out;
+  }
+
+  // niceMax rounds the scale up so the four grid steps land on round values
+  // (1, 1.5, 2, 2.5, 3, 4, 5, 6 or 8 × 10^k) and the tick labels read exactly.
+  function niceMax(max) {
+    var raw = max / 4;
+    var mag = Math.pow(10, Math.floor(Math.log10(raw)));
+    var res = raw / mag;
+    var steps = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10];
+    var nice = steps.filter(function (s) { return s >= res - 1e-9; })[0];
+    return nice * mag * 4;
+  }
+
+  // bar(el, {labels:[], values:[], color?, format?}) — vertical bar chart.
+  function bar(el, cfg) {
+    var W = 640, H = 280, padB = 30, padT = 12, padR = 12;
+    var max = niceMax(maxOf(cfg.values));
+    var axis = yAxisPad(cfg.format, max);
+    var svg = frame(el, W, H);
+    var n = cfg.values.length;
+    var labels = labelsFor(cfg, n);
+    var plotW = W - axis.padL - padR;
+    var step = plotW / n, bw = Math.min(step * 0.62, 64);
+    var names = labels.map(function (l) { return categoryLines(l, step); });
+    var named = names.every(Boolean);
+    if (named && names.some(function (l) { return l.length > 1; })) padB = 42;
+    var plotH = H - padT - padB;
+    var color = cfg.color || accent();
+    var f = coerceFormat(cfg.format);
+    var every = xLabelStep(labels, step);
+    drawYAxis(svg, axis, W, padR, padT, plotH);
+    cfg.values.forEach(function (v, i) {
+      var bh = Math.max(0, (finite(v) / max) * plotH);
+      var x = axis.padL + i * step + (step - bw) / 2;
+      var y = padT + plotH - bh;
+      var r = svgEl("rect", { x: x, y: y, width: bw, height: bh, rx: 4, fill: (cfg.colors && cfg.colors[i]) || color });
+      var t = svgEl("title", {});
+      t.textContent = labels[i] + ": " + f(v);
+      r.appendChild(t);
+      svg.appendChild(r);
+      if (named) {
+        names[i].forEach(function (text, li) {
+          drawXLabel(svg, text, x + bw / 2, padT + plotH + 18 + li * 13, W, false);
+        });
+      } else if ((n - 1 - i) % every === 0) {
+        drawXLabel(svg, labels[i], x + bw / 2, H - 10, W, false);
+      }
+    });
+  }
+
+  // line(el, {labels:[], values:[] | series:[{label, values, color?}], color?, format?})
+  // — one line, or several series on one scale with a legend under the chart.
+  function line(el, cfg) {
+    var W = 640, H = 280, padB = 30, padT = 12, padR = 16;
+    var series = cfg.series && cfg.series.length
+      ? cfg.series
+      : [{ label: "", values: cfg.values || [], color: cfg.color }];
+    var all = [];
+    series.forEach(function (s) { all = all.concat(s.values || []); });
+    var max = niceMax(maxOf(all));
+    var axis = yAxisPad(cfg.format, max);
+    var svg = frame(el, W, H);
+    var n = series.reduce(function (m, s) { return Math.max(m, (s.values || []).length); }, 0);
+    var labels = labelsFor(cfg, n);
+    var plotW = W - axis.padL - padR, plotH = H - padT - padB;
+    var f = coerceFormat(cfg.format);
+    drawYAxis(svg, axis, W, padR, padT, plotH);
+    var xs = labels.map(function (_, i) { return axis.padL + (n === 1 ? plotW / 2 : (plotW * i) / (n - 1)); });
+    var every = xLabelStep(labels, n > 1 ? plotW / (n - 1) : plotW);
+    labels.forEach(function (label, i) {
+      if ((n - 1 - i) % every === 0) drawXLabel(svg, label, xs[i], H - 10, W, true);
+    });
+    var colors = series.map(function (s, si) {
+      return s.color || (si === 0 ? (cfg.color || accent()) : seriesPalette[(si - 1) % seriesPalette.length]);
+    });
+    series.forEach(function (s, si) {
+      var color = colors[si];
+      var pts = (s.values || []).map(function (v, i) { return [xs[i], padT + plotH - (finite(v) / max) * plotH]; });
+      var d = pts.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" ");
+      svg.appendChild(svgEl("path", { d: d, fill: "none", stroke: color, "stroke-width": 2, "stroke-linejoin": "round" }));
+      pts.forEach(function (p, i) {
+        var c = svgEl("circle", { cx: p[0], cy: p[1], r: 3.5, fill: color });
+        var t = svgEl("title", {});
+        t.textContent = (s.label ? s.label + " · " : "") + labels[i] + ": " + f(s.values[i]);
+        c.appendChild(t);
+        svg.appendChild(c);
+      });
+    });
+    if (series.length > 1) {
+      legend(el, series.map(function (s, si) { return { label: s.label, color: colors[si] }; }));
+    }
+  }
+
+  // donut(el, {labels:[], values:[], colors?, format?, center?, centerLabel?, legend?})
+  // — donut with a short total in the centre (compact, in the declared unit)
+  // and, with legend: true, the labels and shares listed under it.
+  function donut(el, cfg) {
+    var W = 320, H = 280, cx = W / 2, cy = H / 2, R = 92, r = 58;
+    var svg = frame(el, W, H);
+    // At 100% of a wide container the donut outgrows the height pages give
+    // the box and spills over the next section: keep it at its own size.
+    svg.style.maxWidth = W + "px";
+    svg.style.margin = "0 auto";
+    var values = cfg.values.map(finite);
+    var labels = labelsFor(cfg, values.length);
+    var sum = values.reduce(function (a, b) { return a + b; }, 0);
+    var total = sum || 1;
+    var palette = cfg.colors || [accent()].concat(seriesPalette);
+    // The hover keeps the full value; the centre has room for a short one.
+    var full = coerceFormat(cfg.format);
+    var short = typeof cfg.format === "function" ? full : cfg.format === "brl" ? fmt.brlCompact : fmt.compact;
+    var a0 = -Math.PI / 2;
+    values.forEach(function (v, i) {
+      var a1 = a0 + (v / total) * Math.PI * 2;
+      var large = a1 - a0 > Math.PI ? 1 : 0;
+      var p = ["M", cx + R * Math.cos(a0), cy + R * Math.sin(a0),
+        "A", R, R, 0, large, 1, cx + R * Math.cos(a1), cy + R * Math.sin(a1),
+        "L", cx + r * Math.cos(a1), cy + r * Math.sin(a1),
+        "A", r, r, 0, large, 0, cx + r * Math.cos(a0), cy + r * Math.sin(a0), "Z"].join(" ");
+      var path = svgEl("path", { d: p, fill: palette[i % palette.length] });
+      var t = svgEl("title", {});
+      t.textContent = labels[i] + ": " + full(v) + " (" + fmt.pct(v / total) + ")";
+      path.appendChild(t);
+      svg.appendChild(path);
+      a0 = a1;
+    });
+    // A share chart has no total worth printing: without its own centre text
+    // the caption alone takes the middle.
+    var text = cfg.center != null ? String(cfg.center) : (cfg.format === "pct" ? "" : short(sum));
+    if (text) {
+      var size = text.length > 9 ? 14 : text.length > 7 ? 17 : 20;
+      var center = svgEl("text", { x: cx, y: cfg.centerLabel ? cy + 1 : cy + 6, "text-anchor": "middle", "font-size": size, "font-weight": 650, fill: "currentColor" });
+      center.textContent = text;
+      svg.appendChild(center);
+    }
+    if (cfg.centerLabel) {
+      var cap = svgEl("text", { x: cx, y: text ? cy + 19 : cy + 5, "text-anchor": "middle", "font-size": 11, fill: mutedColor() });
+      cap.textContent = cfg.centerLabel;
+      svg.appendChild(cap);
+    }
+    if (cfg.legend) {
+      legend(el, labels.map(function (label, i) {
+        return { label: label, color: palette[i % palette.length], value: fmt.pct(values[i] / total) };
+      }));
+    }
+  }
+
+  // ---- Page building blocks: what dashboards and small systems kept
+  // re-implementing — a searchable sortable table, a KPI row, tabs, toasts,
+  // dialogs, saved state and mock data. Every call is opt-in, so a page that
+  // brings its own versions keeps them.
+
+  function resolve(target) {
+    return typeof target === "string" ? document.querySelector(target) : target;
+  }
+
+  function node(tag, className, text) {
+    var el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text != null) el.textContent = text;
+    return el;
+  }
+
+  function isNumberColumn(col) {
+    return col.align === "right" || col.format === "num" || col.format === "brl" || col.format === "pct";
+  }
+
+  function cellText(col, row) {
+    var value = row[col.key];
+    if (value == null) return "";
+    return col.format ? coerceFormat(col.format)(value) : String(value);
+  }
+
+  function compareValues(a, b) {
+    if (typeof a === "number" && typeof b === "number") return a - b;
+    return String(a == null ? "" : a).localeCompare(String(b == null ? "" : b), "pt-BR", { numeric: true });
+  }
+
+  // table(el, {columns, rows, search?, pageSize?, empty?, onRowClick?}) — a
+  // table.shell-table with sortable headers, an optional search box and
+  // pager. A column is {key, label, format?, align?, sortable? (true),
+  // render?(value, row) returning a Node (data set as text); a returned string
+  // is written with innerHTML, so only for fixed markup with no data}. Plain
+  // values are always set as text.
+  // Returns {setRows, rows}.
+  function table(target, cfg) {
+    var root = resolve(target);
+    var cols = cfg.columns || [];
+    var pageSize = cfg.pageSize || 0;
+    var state = { rows: (cfg.rows || []).slice(), query: "", key: null, dir: 1, page: 0 };
+    root.innerHTML = "";
+    if (cfg.search) {
+      var search = node("input", "input skip-table-search");
+      search.type = "search";
+      search.placeholder = typeof cfg.search === "string" ? cfg.search : "Buscar…";
+      search.setAttribute("aria-label", search.placeholder);
+      search.addEventListener("input", function () {
+        state.query = search.value.trim().toLowerCase();
+        state.page = 0;
+        draw();
+      });
+      root.appendChild(search);
+    }
+    var tableEl = node("table", "shell-table");
+    var headRow = node("tr");
+    var heads = cols.map(function (col) {
+      var th = node("th", isNumberColumn(col) ? "num" : "", col.label == null ? col.key : col.label);
+      th.scope = "col";
+      if (col.sortable !== false) {
+        var toggle = function () {
+          state.dir = state.key === col.key ? -state.dir : 1;
+          state.key = col.key;
+          draw();
+        };
+        th.setAttribute("data-sort", col.key);
+        th.tabIndex = 0;
+        th.addEventListener("click", toggle);
+        th.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
+        });
+      }
+      headRow.appendChild(th);
+      return th;
+    });
+    var thead = node("thead");
+    var tbody = node("tbody");
+    var wrap = node("div", "skip-table-wrap");
+    var pager = node("div", "skip-pager");
+    thead.appendChild(headRow);
+    tableEl.appendChild(thead);
+    tableEl.appendChild(tbody);
+    wrap.appendChild(tableEl);
+    root.appendChild(wrap);
+    if (pageSize) root.appendChild(pager);
+
+    function visibleRows() {
+      var rows = state.rows;
+      if (state.query) {
+        rows = rows.filter(function (row) {
+          return cols.some(function (col) { return cellText(col, row).toLowerCase().indexOf(state.query) >= 0; });
+        });
+      }
+      if (state.key) {
+        var key = state.key, dir = state.dir;
+        rows = rows.slice().sort(function (a, b) { return dir * compareValues(a[key], b[key]); });
+      }
+      return rows;
+    }
+
+    function drawRow(row) {
+      var tr = node("tr");
+      cols.forEach(function (col) {
+        var td = node("td", isNumberColumn(col) ? "num" : "");
+        if (!col.render) {
+          td.textContent = cellText(col, row);
+        } else {
+          var content = col.render(row[col.key], row);
+          if (content instanceof Node) td.appendChild(content);
+          else td.innerHTML = content == null ? "" : String(content);
+        }
+        tr.appendChild(td);
+      });
+      // The row stays a row (no role) and takes focus, so a keyboard reaches
+      // the same action; keys pressed on a control inside a cell are its own.
+      if (cfg.onRowClick) {
+        tr.style.cursor = "pointer";
+        tr.tabIndex = 0;
+        tr.addEventListener("click", function () { cfg.onRowClick(row); });
+        tr.addEventListener("keydown", function (e) {
+          if (e.target !== tr || (e.key !== "Enter" && e.key !== " ")) return;
+          e.preventDefault();
+          cfg.onRowClick(row);
+        });
+      }
+      return tr;
+    }
+
+    function pagerButton(label, disabled, step) {
+      var button = node("button", "btn", label);
+      button.type = "button";
+      button.setAttribute("data-variant", "outline");
+      button.setAttribute("data-size", "sm");
+      button.disabled = disabled;
+      button.addEventListener("click", function () { state.page += step; draw(); });
+      return button;
+    }
+
+    function draw() {
+      var rows = visibleRows();
+      heads.forEach(function (th, i) {
+        if (cols[i].key === state.key) th.setAttribute("aria-sort", state.dir > 0 ? "ascending" : "descending");
+        else th.removeAttribute("aria-sort");
+      });
+      var pages = pageSize ? Math.max(1, Math.ceil(rows.length / pageSize)) : 1;
+      state.page = Math.min(state.page, pages - 1);
+      var shown = pageSize ? rows.slice(state.page * pageSize, (state.page + 1) * pageSize) : rows;
+      tbody.innerHTML = "";
+      if (!shown.length) {
+        var empty = node("td", "skip-table-empty", cfg.empty || "Nenhum registro encontrado.");
+        empty.colSpan = cols.length;
+        tbody.appendChild(node("tr")).appendChild(empty);
+      }
+      shown.forEach(function (row) { tbody.appendChild(drawRow(row)); });
+      if (!pageSize) return;
+      pager.innerHTML = "";
+      var from = rows.length ? state.page * pageSize + 1 : 0;
+      pager.appendChild(node("span", "", from + "–" + Math.min(rows.length, (state.page + 1) * pageSize) + " de " + rows.length));
+      var nav = node("div", "row gap-2");
+      nav.appendChild(pagerButton("Anterior", state.page === 0, -1));
+      nav.appendChild(pagerButton("Próxima", state.page >= pages - 1, 1));
+      pager.appendChild(nav);
+    }
+
+    draw();
+    return {
+      setRows: function (rows) { state.rows = rows.slice(); draw(); },
+      rows: visibleRows
+    };
+  }
+
+  // kpis(el, [{label, value, format?, delta?, hint?}]) — KPI cards in a
+  // responsive grid; delta is a fraction (0.12 renders as ▲ 12%).
+  function kpis(target, items) {
+    var root = resolve(target);
+    root.innerHTML = "";
+    root.classList.add("shell-grid");
+    items.forEach(function (item) {
+      var card = node("div", "panel kpi");
+      card.appendChild(node("span", "kpi-label", item.label));
+      // Large money values go compact ("R$ 27,5 mi"): the full amount does
+      // not fit a KPI card at four per row.
+      var kpiFormat = item.format === "brl" && Math.abs(item.value) >= 1e6 ? fmt.brlCompact : (item.format ? coerceFormat(item.format) : null);
+      card.appendChild(node("span", "kpi-value", kpiFormat ? kpiFormat(item.value) : String(item.value)));
+      if (typeof item.delta === "number") {
+        var up = item.delta >= 0;
+        card.appendChild(node("span", "kpi-delta " + (up ? "up" : "down"), (up ? "▲ " : "▼ ") + fmt.pct(Math.abs(item.delta))));
+      }
+      if (item.hint) card.appendChild(node("span", "kpi-label", item.hint));
+      root.appendChild(card);
+    });
+  }
+
+  // badge(text, variant?) — a .badge node for table cells and lists;
+  // variant is "secondary" | "outline" | "destructive" (default: primary).
+  function badge(text, variant) {
+    var el = node("span", "badge", text);
+    if (variant) el.setAttribute("data-variant", variant);
+    return el;
+  }
+
+  // tabs(el) — wires one .tabs block: [role=tab] buttons inside
+  // [role=tablist], each with aria-controls naming its [role=tabpanel].
+  function tabs(target) {
+    var root = resolve(target);
+    var buttons = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
+    function select(chosen) {
+      buttons.forEach(function (b) {
+        var on = b === chosen;
+        b.setAttribute("aria-selected", on ? "true" : "false");
+        b.tabIndex = on ? 0 : -1;
+        var panel = document.getElementById(b.getAttribute("aria-controls"));
+        if (panel) panel.hidden = !on;
+      });
+    }
+    buttons.forEach(function (b, i) {
+      b.addEventListener("click", function () { select(b); });
+      b.addEventListener("keydown", function (e) {
+        var step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (!step) return;
+        var next = buttons[(i + step + buttons.length) % buttons.length];
+        next.focus();
+        select(next);
+      });
+    });
+    select(buttons.filter(function (b) { return b.getAttribute("aria-selected") === "true"; })[0] || buttons[0]);
+  }
+
+  // toast(message, {type?: "success" | "error", title?, duration?}) — a
+  // .toast in a shared .toaster at the bottom of the page.
+  function toast(message, opts) {
+    opts = opts || {};
+    var toaster = document.querySelector(".toaster") || document.body.appendChild(node("div", "toaster"));
+    var item = node("div", "toast");
+    item.setAttribute("role", opts.type === "error" ? "alert" : "status");
+    item.setAttribute("aria-hidden", "true");
+    if (opts.type) item.setAttribute("data-type", opts.type);
+    var content = node("div", "toast-content");
+    var section = node("section");
+    if (opts.title) section.appendChild(node("h2", "", opts.title));
+    section.appendChild(node("p", "", message));
+    content.appendChild(section);
+    item.appendChild(content);
+    toaster.appendChild(item);
+    requestAnimationFrame(function () { item.setAttribute("aria-hidden", "false"); });
+    setTimeout(function () {
+      item.setAttribute("aria-hidden", "true");
+      setTimeout(function () { item.remove(); }, 400);
+    }, opts.duration || 3000);
+  }
+
+  // Dialogs are native <dialog class="dialog">: a [data-dialog-open="id"]
+  // anywhere opens one, a [data-dialog-close] inside closes it, and a click on
+  // its backdrop closes it too. Plain dialog.showModal()/close() still work.
+  document.addEventListener("click", function (e) {
+    var target = e.target;
+    if (!(target instanceof Element)) return;
+    var opener = target.closest("[data-dialog-open]");
+    if (opener) {
+      var dialog = document.getElementById(opener.getAttribute("data-dialog-open"));
+      if (dialog && dialog.showModal && !dialog.open) dialog.showModal();
+      return;
+    }
+    var closer = target.closest("[data-dialog-close]");
+    if (closer && closer.closest("dialog")) {
+      closer.closest("dialog").close();
+      return;
+    }
+    if (target.tagName === "DIALOG" && target.classList.contains("dialog") && target.open) target.close();
+  });
+
+  // store(key, fallback) — JSON state in localStorage that never throws (a
+  // private window or a full quota falls back to memory): {get, set, update}.
+  function store(key, fallback) {
+    var memory;
+    // Set while the last write did not reach localStorage: what is stored
+    // there is older than memory until a write goes through again.
+    var unsaved = false;
+    var initial = function () { return fallback === undefined ? undefined : JSON.parse(JSON.stringify(fallback)); };
+    function get() {
+      if (!unsaved) {
+        try {
+          var raw = localStorage.getItem(key);
+          if (raw != null) return JSON.parse(raw);
+        } catch (e) { /* storage unavailable: memory below */ }
+      }
+      return memory !== undefined ? memory : initial();
+    }
+    function set(value) {
+      memory = value;
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+        unsaved = false;
+      } catch (e) {
+        unsaved = true;
+      }
+      return value;
+    }
+    return { get: get, set: set, update: function (fn) { return set(fn(get())); } };
+  }
+
+  // mock — seeded random data, so a page asks for 90 days of numbers in one
+  // line instead of writing them out; the same seed gives the same data.
+  var FIRST = ["Ana", "Bruno", "Carla", "Diego", "Eduarda", "Felipe", "Gabriela", "Henrique", "Isabela", "João",
+    "Larissa", "Marcos", "Natália", "Otávio", "Paula", "Rafael", "Sofia", "Thiago", "Vanessa", "Lucas"];
+  var LAST = ["Silva", "Santos", "Oliveira", "Souza", "Pereira", "Costa", "Rodrigues", "Almeida", "Nascimento", "Lima",
+    "Araújo", "Fernandes", "Carvalho", "Gomes", "Martins", "Rocha", "Ribeiro", "Barbosa"];
+  var INITIALS = "ABCDEFGHIJLMNOPRSTV".split("");
+  var CITIES = ["São Paulo, SP", "Rio de Janeiro, RJ", "Belo Horizonte, MG", "Curitiba, PR", "Porto Alegre, RS",
+    "Salvador, BA", "Recife, PE", "Fortaleza, CE", "Brasília, DF", "Goiânia, GO", "Campinas, SP", "Florianópolis, SC",
+    "Manaus, AM", "Belém, PA", "Vitória, ES", "Natal, RN"];
+
+  function createMock(seed) {
+    var state = seed >>> 0;
+    var names = 0;
+    function random() {
+      state = (state + 0x6d2b79f5) >>> 0;
+      var t = state;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    }
+    function int(min, max) { return min + Math.floor(random() * (max - min + 1)); }
+    function pick(list) { return list[Math.floor(random() * list.length)]; }
+    var mock = {
+      seed: function (value) { state = value >>> 0; names = 0; return mock; },
+      random: random,
+      int: int,
+      float: function (min, max, decimals) {
+        var factor = Math.pow(10, decimals == null ? 2 : decimals);
+        return Math.round((min + random() * (max - min)) * factor) / factor;
+      },
+      pick: pick,
+      chance: function (p) { return random() < p; },
+      // There are 360 first/last pairs. A page that draws until the name is
+      // new (do { … } while (used.has(name))) froze the tab past them, so
+      // later draws widen the space: a second surname after 200 (6,480), a
+      // middle initial after 4,000.
+      name: function () {
+        names++;
+        var middle = names > 4000 ? pick(INITIALS) + ". " : "";
+        return pick(FIRST) + " " + middle + (names > 200 ? pick(LAST) + " " : "") + pick(LAST);
+      },
+      city: function () { return pick(CITIES); },
+      // series(n, {start, trend, noise, min, decimals}) — a walk: each value
+      // moves by trend (fraction per step) plus up to ±noise of itself.
+      series: function (n, opts) {
+        opts = opts || {};
+        var value = opts.start == null ? 100 : opts.start;
+        var factor = Math.pow(10, opts.decimals || 0);
+        var out = [];
+        for (var i = 0; i < n; i++) {
+          out.push(Math.max(opts.min == null ? 0 : opts.min, Math.round(value * factor) / factor));
+          value = value * (1 + (opts.trend || 0)) * (1 + (random() * 2 - 1) * (opts.noise == null ? 0.08 : opts.noise));
+        }
+        return out;
+      },
+      // dates(n, {end?, step?: "day" | "week" | "month"}) — ISO dates
+      // (YYYY-MM-DD), oldest first, ending at end (default: today).
+      dates: function (n, opts) {
+        opts = opts || {};
+        var end = opts.end ? new Date(opts.end) : new Date();
+        var out = [];
+        for (var i = n - 1; i >= 0; i--) {
+          var d = new Date(end.getTime());
+          if (opts.step === "month") d.setMonth(d.getMonth() - i);
+          else d.setDate(d.getDate() - i * (opts.step === "week" ? 7 : 1));
+          out.push(d.toISOString().slice(0, 10));
+        }
+        return out;
+      },
+      // rows(n, spec) — n objects; each spec value is a function(i), a list
+      // to pick from, or a constant.
+      rows: function (n, spec) {
+        var out = [];
+        for (var i = 0; i < n; i++) {
+          var row = {};
+          for (var key in spec) {
+            var value = spec[key];
+            row[key] = typeof value === "function" ? value(i) : Array.isArray(value) ? pick(value) : value;
+          }
+          out.push(row);
+        }
+        return out;
+      }
+    };
+    return mock;
+  }
+
+  window.skipShell = { fmt: fmt };
+  window.skipChart = { bar: bar, line: line, donut: donut };
+  window.skipUI = { table: table, kpis: kpis, badge: badge, tabs: tabs, toast: toast };
+  window.skipStore = store;
+  window.skipMock = createMock(20261022);
+})();
+
+</script>
+<script>
+var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this.parsedData=[];for(var b=[],d=0,e=this.data.length;e>d;d++){var f=this.data.charCodeAt(d);f>65536?(b[0]=240|(1835008&f)>>>18,b[1]=128|(258048&f)>>>12,b[2]=128|(4032&f)>>>6,b[3]=128|63&f):f>2048?(b[0]=224|(61440&f)>>>12,b[1]=128|(4032&f)>>>6,b[2]=128|63&f):f>128?(b[0]=192|(1984&f)>>>6,b[1]=128|63&f):b[0]=f,this.parsedData=this.parsedData.concat(b)}this.parsedData.length!=this.data.length&&(this.parsedData.unshift(191),this.parsedData.unshift(187),this.parsedData.unshift(239))}function b(a,b){this.typeNumber=a,this.errorCorrectLevel=b,this.modules=null,this.moduleCount=0,this.dataCache=null,this.dataList=[]}function i(a,b){if(void 0==a.length)throw new Error(a.length+"/"+b);for(var c=0;c<a.length&&0==a[c];)c++;this.num=new Array(a.length-c+b);for(var d=0;d<a.length-c;d++)this.num[d]=a[d+c]}function j(a,b){this.totalCount=a,this.dataCount=b}function k(){this.buffer=[],this.length=0}function m(){return"undefined"!=typeof CanvasRenderingContext2D}function n(){var a=!1,b=navigator.userAgent;return/android/i.test(b)&&(a=!0,aMat=b.toString().match(/android ([0-9]\.[0-9])/i),aMat&&aMat[1]&&(a=parseFloat(aMat[1]))),a}function r(a,b){for(var c=1,e=s(a),f=0,g=l.length;g>=f;f++){var h=0;switch(b){case d.L:h=l[f][0];break;case d.M:h=l[f][1];break;case d.Q:h=l[f][2];break;case d.H:h=l[f][3]}if(h>=e)break;c++}if(c>l.length)throw new Error("Too long data");return c}function s(a){var b=encodeURI(a).toString().replace(/\%[0-9a-fA-F]{2}/g,"a");return b.length+(b.length!=a?3:0)}a.prototype={getLength:function(){return this.parsedData.length},write:function(a){for(var b=0,c=this.parsedData.length;c>b;b++)a.put(this.parsedData[b],8)}},b.prototype={addData:function(b){var c=new a(b);this.dataList.push(c),this.dataCache=null},isDark:function(a,b){if(0>a||this.moduleCount<=a||0>b||this.moduleCount<=b)throw new Error(a+","+b);return this.modules[a][b]},getModuleCount:function(){return this.moduleCount},make:function(){this.makeImpl(!1,this.getBestMaskPattern())},makeImpl:function(a,c){this.moduleCount=4*this.typeNumber+17,this.modules=new Array(this.moduleCount);for(var d=0;d<this.moduleCount;d++){this.modules[d]=new Array(this.moduleCount);for(var e=0;e<this.moduleCount;e++)this.modules[d][e]=null}this.setupPositionProbePattern(0,0),this.setupPositionProbePattern(this.moduleCount-7,0),this.setupPositionProbePattern(0,this.moduleCount-7),this.setupPositionAdjustPattern(),this.setupTimingPattern(),this.setupTypeInfo(a,c),this.typeNumber>=7&&this.setupTypeNumber(a),null==this.dataCache&&(this.dataCache=b.createData(this.typeNumber,this.errorCorrectLevel,this.dataList)),this.mapData(this.dataCache,c)},setupPositionProbePattern:function(a,b){for(var c=-1;7>=c;c++)if(!(-1>=a+c||this.moduleCount<=a+c))for(var d=-1;7>=d;d++)-1>=b+d||this.moduleCount<=b+d||(this.modules[a+c][b+d]=c>=0&&6>=c&&(0==d||6==d)||d>=0&&6>=d&&(0==c||6==c)||c>=2&&4>=c&&d>=2&&4>=d?!0:!1)},getBestMaskPattern:function(){for(var a=0,b=0,c=0;8>c;c++){this.makeImpl(!0,c);var d=f.getLostPoint(this);(0==c||a>d)&&(a=d,b=c)}return b},createMovieClip:function(a,b,c){var d=a.createEmptyMovieClip(b,c),e=1;this.make();for(var f=0;f<this.modules.length;f++)for(var g=f*e,h=0;h<this.modules[f].length;h++){var i=h*e,j=this.modules[f][h];j&&(d.beginFill(0,100),d.moveTo(i,g),d.lineTo(i+e,g),d.lineTo(i+e,g+e),d.lineTo(i,g+e),d.endFill())}return d},setupTimingPattern:function(){for(var a=8;a<this.moduleCount-8;a++)null==this.modules[a][6]&&(this.modules[a][6]=0==a%2);for(var b=8;b<this.moduleCount-8;b++)null==this.modules[6][b]&&(this.modules[6][b]=0==b%2)},setupPositionAdjustPattern:function(){for(var a=f.getPatternPosition(this.typeNumber),b=0;b<a.length;b++)for(var c=0;c<a.length;c++){var d=a[b],e=a[c];if(null==this.modules[d][e])for(var g=-2;2>=g;g++)for(var h=-2;2>=h;h++)this.modules[d+g][e+h]=-2==g||2==g||-2==h||2==h||0==g&&0==h?!0:!1}},setupTypeNumber:function(a){for(var b=f.getBCHTypeNumber(this.typeNumber),c=0;18>c;c++){var d=!a&&1==(1&b>>c);this.modules[Math.floor(c/3)][c%3+this.moduleCount-8-3]=d}for(var c=0;18>c;c++){var d=!a&&1==(1&b>>c);this.modules[c%3+this.moduleCount-8-3][Math.floor(c/3)]=d}},setupTypeInfo:function(a,b){for(var c=this.errorCorrectLevel<<3|b,d=f.getBCHTypeInfo(c),e=0;15>e;e++){var g=!a&&1==(1&d>>e);6>e?this.modules[e][8]=g:8>e?this.modules[e+1][8]=g:this.modules[this.moduleCount-15+e][8]=g}for(var e=0;15>e;e++){var g=!a&&1==(1&d>>e);8>e?this.modules[8][this.moduleCount-e-1]=g:9>e?this.modules[8][15-e-1+1]=g:this.modules[8][15-e-1]=g}this.modules[this.moduleCount-8][8]=!a},mapData:function(a,b){for(var c=-1,d=this.moduleCount-1,e=7,g=0,h=this.moduleCount-1;h>0;h-=2)for(6==h&&h--;;){for(var i=0;2>i;i++)if(null==this.modules[d][h-i]){var j=!1;g<a.length&&(j=1==(1&a[g]>>>e));var k=f.getMask(b,d,h-i);k&&(j=!j),this.modules[d][h-i]=j,e--,-1==e&&(g++,e=7)}if(d+=c,0>d||this.moduleCount<=d){d-=c,c=-c;break}}}},b.PAD0=236,b.PAD1=17,b.createData=function(a,c,d){for(var e=j.getRSBlocks(a,c),g=new k,h=0;h<d.length;h++){var i=d[h];g.put(i.mode,4),g.put(i.getLength(),f.getLengthInBits(i.mode,a)),i.write(g)}for(var l=0,h=0;h<e.length;h++)l+=e[h].dataCount;if(g.getLengthInBits()>8*l)throw new Error("code length overflow. ("+g.getLengthInBits()+">"+8*l+")");for(g.getLengthInBits()+4<=8*l&&g.put(0,4);0!=g.getLengthInBits()%8;)g.putBit(!1);for(;;){if(g.getLengthInBits()>=8*l)break;if(g.put(b.PAD0,8),g.getLengthInBits()>=8*l)break;g.put(b.PAD1,8)}return b.createBytes(g,e)},b.createBytes=function(a,b){for(var c=0,d=0,e=0,g=new Array(b.length),h=new Array(b.length),j=0;j<b.length;j++){var k=b[j].dataCount,l=b[j].totalCount-k;d=Math.max(d,k),e=Math.max(e,l),g[j]=new Array(k);for(var m=0;m<g[j].length;m++)g[j][m]=255&a.buffer[m+c];c+=k;var n=f.getErrorCorrectPolynomial(l),o=new i(g[j],n.getLength()-1),p=o.mod(n);h[j]=new Array(n.getLength()-1);for(var m=0;m<h[j].length;m++){var q=m+p.getLength()-h[j].length;h[j][m]=q>=0?p.get(q):0}}for(var r=0,m=0;m<b.length;m++)r+=b[m].totalCount;for(var s=new Array(r),t=0,m=0;d>m;m++)for(var j=0;j<b.length;j++)m<g[j].length&&(s[t++]=g[j][m]);for(var m=0;e>m;m++)for(var j=0;j<b.length;j++)m<h[j].length&&(s[t++]=h[j][m]);return s};for(var c={MODE_NUMBER:1,MODE_ALPHA_NUM:2,MODE_8BIT_BYTE:4,MODE_KANJI:8},d={L:1,M:0,Q:3,H:2},e={PATTERN000:0,PATTERN001:1,PATTERN010:2,PATTERN011:3,PATTERN100:4,PATTERN101:5,PATTERN110:6,PATTERN111:7},f={PATTERN_POSITION_TABLE:[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],G15:1335,G18:7973,G15_MASK:21522,getBCHTypeInfo:function(a){for(var b=a<<10;f.getBCHDigit(b)-f.getBCHDigit(f.G15)>=0;)b^=f.G15<<f.getBCHDigit(b)-f.getBCHDigit(f.G15);return(a<<10|b)^f.G15_MASK},getBCHTypeNumber:function(a){for(var b=a<<12;f.getBCHDigit(b)-f.getBCHDigit(f.G18)>=0;)b^=f.G18<<f.getBCHDigit(b)-f.getBCHDigit(f.G18);return a<<12|b},getBCHDigit:function(a){for(var b=0;0!=a;)b++,a>>>=1;return b},getPatternPosition:function(a){return f.PATTERN_POSITION_TABLE[a-1]},getMask:function(a,b,c){switch(a){case e.PATTERN000:return 0==(b+c)%2;case e.PATTERN001:return 0==b%2;case e.PATTERN010:return 0==c%3;case e.PATTERN011:return 0==(b+c)%3;case e.PATTERN100:return 0==(Math.floor(b/2)+Math.floor(c/3))%2;case e.PATTERN101:return 0==b*c%2+b*c%3;case e.PATTERN110:return 0==(b*c%2+b*c%3)%2;case e.PATTERN111:return 0==(b*c%3+(b+c)%2)%2;default:throw new Error("bad maskPattern:"+a)}},getErrorCorrectPolynomial:function(a){for(var b=new i([1],0),c=0;a>c;c++)b=b.multiply(new i([1,g.gexp(c)],0));return b},getLengthInBits:function(a,b){if(b>=1&&10>b)switch(a){case c.MODE_NUMBER:return 10;case c.MODE_ALPHA_NUM:return 9;case c.MODE_8BIT_BYTE:return 8;case c.MODE_KANJI:return 8;default:throw new Error("mode:"+a)}else if(27>b)switch(a){case c.MODE_NUMBER:return 12;case c.MODE_ALPHA_NUM:return 11;case c.MODE_8BIT_BYTE:return 16;case c.MODE_KANJI:return 10;default:throw new Error("mode:"+a)}else{if(!(41>b))throw new Error("type:"+b);switch(a){case c.MODE_NUMBER:return 14;case c.MODE_ALPHA_NUM:return 13;case c.MODE_8BIT_BYTE:return 16;case c.MODE_KANJI:return 12;default:throw new Error("mode:"+a)}}},getLostPoint:function(a){for(var b=a.getModuleCount(),c=0,d=0;b>d;d++)for(var e=0;b>e;e++){for(var f=0,g=a.isDark(d,e),h=-1;1>=h;h++)if(!(0>d+h||d+h>=b))for(var i=-1;1>=i;i++)0>e+i||e+i>=b||(0!=h||0!=i)&&g==a.isDark(d+h,e+i)&&f++;f>5&&(c+=3+f-5)}for(var d=0;b-1>d;d++)for(var e=0;b-1>e;e++){var j=0;a.isDark(d,e)&&j++,a.isDark(d+1,e)&&j++,a.isDark(d,e+1)&&j++,a.isDark(d+1,e+1)&&j++,(0==j||4==j)&&(c+=3)}for(var d=0;b>d;d++)for(var e=0;b-6>e;e++)a.isDark(d,e)&&!a.isDark(d,e+1)&&a.isDark(d,e+2)&&a.isDark(d,e+3)&&a.isDark(d,e+4)&&!a.isDark(d,e+5)&&a.isDark(d,e+6)&&(c+=40);for(var e=0;b>e;e++)for(var d=0;b-6>d;d++)a.isDark(d,e)&&!a.isDark(d+1,e)&&a.isDark(d+2,e)&&a.isDark(d+3,e)&&a.isDark(d+4,e)&&!a.isDark(d+5,e)&&a.isDark(d+6,e)&&(c+=40);for(var k=0,e=0;b>e;e++)for(var d=0;b>d;d++)a.isDark(d,e)&&k++;var l=Math.abs(100*k/b/b-50)/5;return c+=10*l}},g={glog:function(a){if(1>a)throw new Error("glog("+a+")");return g.LOG_TABLE[a]},gexp:function(a){for(;0>a;)a+=255;for(;a>=256;)a-=255;return g.EXP_TABLE[a]},EXP_TABLE:new Array(256),LOG_TABLE:new Array(256)},h=0;8>h;h++)g.EXP_TABLE[h]=1<<h;for(var h=8;256>h;h++)g.EXP_TABLE[h]=g.EXP_TABLE[h-4]^g.EXP_TABLE[h-5]^g.EXP_TABLE[h-6]^g.EXP_TABLE[h-8];for(var h=0;255>h;h++)g.LOG_TABLE[g.EXP_TABLE[h]]=h;i.prototype={get:function(a){return this.num[a]},getLength:function(){return this.num.length},multiply:function(a){for(var b=new Array(this.getLength()+a.getLength()-1),c=0;c<this.getLength();c++)for(var d=0;d<a.getLength();d++)b[c+d]^=g.gexp(g.glog(this.get(c))+g.glog(a.get(d)));return new i(b,0)},mod:function(a){if(this.getLength()-a.getLength()<0)return this;for(var b=g.glog(this.get(0))-g.glog(a.get(0)),c=new Array(this.getLength()),d=0;d<this.getLength();d++)c[d]=this.get(d);for(var d=0;d<a.getLength();d++)c[d]^=g.gexp(g.glog(a.get(d))+b);return new i(c,0).mod(a)}},j.RS_BLOCK_TABLE=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],j.getRSBlocks=function(a,b){var c=j.getRsBlockTable(a,b);if(void 0==c)throw new Error("bad rs block @ typeNumber:"+a+"/errorCorrectLevel:"+b);for(var d=c.length/3,e=[],f=0;d>f;f++)for(var g=c[3*f+0],h=c[3*f+1],i=c[3*f+2],k=0;g>k;k++)e.push(new j(h,i));return e},j.getRsBlockTable=function(a,b){switch(b){case d.L:return j.RS_BLOCK_TABLE[4*(a-1)+0];case d.M:return j.RS_BLOCK_TABLE[4*(a-1)+1];case d.Q:return j.RS_BLOCK_TABLE[4*(a-1)+2];case d.H:return j.RS_BLOCK_TABLE[4*(a-1)+3];default:return void 0}},k.prototype={get:function(a){var b=Math.floor(a/8);return 1==(1&this.buffer[b]>>>7-a%8)},put:function(a,b){for(var c=0;b>c;c++)this.putBit(1==(1&a>>>b-c-1))},getLengthInBits:function(){return this.length},putBit:function(a){var b=Math.floor(this.length/8);this.buffer.length<=b&&this.buffer.push(0),a&&(this.buffer[b]|=128>>>this.length%8),this.length++}};var l=[[17,14,11,7],[32,26,20,14],[53,42,32,24],[78,62,46,34],[106,84,60,44],[134,106,74,58],[154,122,86,64],[192,152,108,84],[230,180,130,98],[271,213,151,119],[321,251,177,137],[367,287,203,155],[425,331,241,177],[458,362,258,194],[520,412,292,220],[586,450,322,250],[644,504,364,280],[718,560,394,310],[792,624,442,338],[858,666,482,382],[929,711,509,403],[1003,779,565,439],[1091,857,611,461],[1171,911,661,511],[1273,997,715,535],[1367,1059,751,593],[1465,1125,805,625],[1528,1190,868,658],[1628,1264,908,698],[1732,1370,982,742],[1840,1452,1030,790],[1952,1538,1112,842],[2068,1628,1168,898],[2188,1722,1228,958],[2303,1809,1283,983],[2431,1911,1351,1051],[2563,1989,1423,1093],[2699,2099,1499,1139],[2809,2213,1579,1219],[2953,2331,1663,1273]],o=function(){var a=function(a,b){this._el=a,this._htOption=b};return a.prototype.draw=function(a){function g(a,b){var c=document.createElementNS("http://www.w3.org/2000/svg",a);for(var d in b)b.hasOwnProperty(d)&&c.setAttribute(d,b[d]);return c}var b=this._htOption,c=this._el,d=a.getModuleCount();Math.floor(b.width/d),Math.floor(b.height/d),this.clear();var h=g("svg",{viewBox:"0 0 "+String(d)+" "+String(d),width:"100%",height:"100%",fill:b.colorLight});h.setAttributeNS("http://www.w3.org/2000/xmlns/","xmlns:xlink","http://www.w3.org/1999/xlink"),c.appendChild(h),h.appendChild(g("rect",{fill:b.colorDark,width:"1",height:"1",id:"template"}));for(var i=0;d>i;i++)for(var j=0;d>j;j++)if(a.isDark(i,j)){var k=g("use",{x:String(i),y:String(j)});k.setAttributeNS("http://www.w3.org/1999/xlink","href","#template"),h.appendChild(k)}},a.prototype.clear=function(){for(;this._el.hasChildNodes();)this._el.removeChild(this._el.lastChild)},a}(),p="svg"===document.documentElement.tagName.toLowerCase(),q=p?o:m()?function(){function a(){this._elImage.src=this._elCanvas.toDataURL("image/png"),this._elImage.style.display="block",this._elCanvas.style.display="none"}function d(a,b){var c=this;if(c._fFail=b,c._fSuccess=a,null===c._bSupportDataURI){var d=document.createElement("img"),e=function(){c._bSupportDataURI=!1,c._fFail&&_fFail.call(c)},f=function(){c._bSupportDataURI=!0,c._fSuccess&&c._fSuccess.call(c)};return d.onabort=e,d.onerror=e,d.onload=f,d.src="data:image/gif;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAYAAACNbyblAAAAHElEQVQI12P4//8/w38GIAXDIBKE0DHxgljNBAAO9TXL0Y4OHwAAAABJRU5ErkJggg==",void 0}c._bSupportDataURI===!0&&c._fSuccess?c._fSuccess.call(c):c._bSupportDataURI===!1&&c._fFail&&c._fFail.call(c)}if(this._android&&this._android<=2.1){var b=1/window.devicePixelRatio,c=CanvasRenderingContext2D.prototype.drawImage;CanvasRenderingContext2D.prototype.drawImage=function(a,d,e,f,g,h,i,j){if("nodeName"in a&&/img/i.test(a.nodeName))for(var l=arguments.length-1;l>=1;l--)arguments[l]=arguments[l]*b;else"undefined"==typeof j&&(arguments[1]*=b,arguments[2]*=b,arguments[3]*=b,arguments[4]*=b);c.apply(this,arguments)}}var e=function(a,b){this._bIsPainted=!1,this._android=n(),this._htOption=b,this._elCanvas=document.createElement("canvas"),this._elCanvas.width=b.width,this._elCanvas.height=b.height,a.appendChild(this._elCanvas),this._el=a,this._oContext=this._elCanvas.getContext("2d"),this._bIsPainted=!1,this._elImage=document.createElement("img"),this._elImage.style.display="none",this._el.appendChild(this._elImage),this._bSupportDataURI=null};return e.prototype.draw=function(a){var b=this._elImage,c=this._oContext,d=this._htOption,e=a.getModuleCount(),f=d.width/e,g=d.height/e,h=Math.round(f),i=Math.round(g);b.style.display="none",this.clear();for(var j=0;e>j;j++)for(var k=0;e>k;k++){var l=a.isDark(j,k),m=k*f,n=j*g;c.strokeStyle=l?d.colorDark:d.colorLight,c.lineWidth=1,c.fillStyle=l?d.colorDark:d.colorLight,c.fillRect(m,n,f,g),c.strokeRect(Math.floor(m)+.5,Math.floor(n)+.5,h,i),c.strokeRect(Math.ceil(m)-.5,Math.ceil(n)-.5,h,i)}this._bIsPainted=!0},e.prototype.makeImage=function(){this._bIsPainted&&d.call(this,a)},e.prototype.isPainted=function(){return this._bIsPainted},e.prototype.clear=function(){this._oContext.clearRect(0,0,this._elCanvas.width,this._elCanvas.height),this._bIsPainted=!1},e.prototype.round=function(a){return a?Math.floor(1e3*a)/1e3:a},e}():function(){var a=function(a,b){this._el=a,this._htOption=b};return a.prototype.draw=function(a){for(var b=this._htOption,c=this._el,d=a.getModuleCount(),e=Math.floor(b.width/d),f=Math.floor(b.height/d),g=['<table style="border:0;border-collapse:collapse;">'],h=0;d>h;h++){g.push("<tr>");for(var i=0;d>i;i++)g.push('<td style="border:0;border-collapse:collapse;padding:0;margin:0;width:'+e+"px;height:"+f+"px;background-color:"+(a.isDark(h,i)?b.colorDark:b.colorLight)+';"></td>');g.push("</tr>")}g.push("</table>"),c.innerHTML=g.join("");var j=c.childNodes[0],k=(b.width-j.offsetWidth)/2,l=(b.height-j.offsetHeight)/2;k>0&&l>0&&(j.style.margin=l+"px "+k+"px")},a.prototype.clear=function(){this._el.innerHTML=""},a}();QRCode=function(a,b){if(this._htOption={width:256,height:256,typeNumber:4,colorDark:"#000000",colorLight:"#ffffff",correctLevel:d.H},"string"==typeof b&&(b={text:b}),b)for(var c in b)this._htOption[c]=b[c];"string"==typeof a&&(a=document.getElementById(a)),this._android=n(),this._el=a,this._oQRCode=null,this._oDrawing=new q(this._el,this._htOption),this._htOption.text&&this.makeCode(this._htOption.text)},QRCode.prototype.makeCode=function(a){this._oQRCode=new b(r(a,this._htOption.correctLevel),this._htOption.correctLevel),this._oQRCode.addData(a),this._oQRCode.make(),this._el.title=a,this._oDrawing.draw(this._oQRCode),this.makeImage()},QRCode.prototype.makeImage=function(){"function"==typeof this._oDrawing.makeImage&&(!this._android||this._android>=3)&&this._oDrawing.makeImage()},QRCode.prototype.clear=function(){this._oDrawing.clear()},QRCode.CorrectLevel=d}();
+</script>
+<style>
+:root {
+  --accent: #2C4128;
+  --accent-text: #2C4128;
+  --accent-contrast: #ffffff;
+  --gold: #B08D4F;
+  --gold-light: #D2B777;
+  --beige: #F7F4ED;
+  --offwhite: #FDFCF9;
+  --ink: #2A3028;
+  --ink-soft: #666B62;
+  --green: #2C4128;
+  --canvas-bg: #16281A;
+  --glass-light: rgba(250, 248, 242, 0.82);
+  --glass-butter: rgba(252, 247, 240, 0.84);
+  --glass-dark: rgba(26, 44, 30, 0.88);
+  --acc-gold: #C9A24E;
+  --acc-moss: #6E8F5E;
+  --acc-terra: #B4704A;
+  --acc-river: #4E7C8A;
+}
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--canvas-bg);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Helvetica, sans-serif;
+  max-width: 100%;
+  -webkit-font-smoothing: antialiased;
+}
+.serif { font-family: Georgia, "Times New Roman", serif; }
+#viewport {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--canvas-bg);
+  background-image:
+    radial-gradient(ellipse at 20% 15%, #2E4A34 0%, transparent 55%),
+    radial-gradient(ellipse at 82% 78%, #1E3A28 0%, transparent 60%),
+    radial-gradient(ellipse at 55% 45%, #3A5A3E 0%, transparent 70%);
+  touch-action: pan-y;
+}
+#viewport::before, #viewport::after {
+  content: ""; position: absolute; pointer-events: none; z-index: 0;
+  background-size: cover; background-position: center;
+}
+#viewport::before {
+  inset: 0 0 auto auto; width: 60%; height: 60%;
+  background-image: url('https://sitiorecantodashortencias.com.br/assets/images/rio2.webp');
+  opacity: 0.10; filter: blur(14px) saturate(0.85); mix-blend-mode: luminosity;
+}
+#viewport::after {
+  inset: auto auto 0 0; width: 50%; height: 50%;
+  background-image: url('https://sitiorecantodashortencias.com.br/assets/images/jardim2.webp');
+  opacity: 0.08; filter: blur(20px); mix-blend-mode: soft-light;
+}
+#vignette {
+  position: fixed; inset: 0; pointer-events: none; z-index: 1;
+  box-shadow: inset 0 0 220px rgba(8, 18, 12, 0.55);
+}
+.aura {
+  position: absolute; border-radius: 50%; filter: blur(90px); pointer-events: none; opacity: 0.13;
+}
+.aura-gold { background: radial-gradient(circle, var(--acc-gold), transparent 70%); }
+.aura-moss { background: radial-gradient(circle, var(--acc-moss), transparent 70%); }
+.aura-terra { background: radial-gradient(circle, var(--acc-terra), transparent 70%); }
+.aura-river { background: radial-gradient(circle, var(--acc-river), transparent 70%); }
+#canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 6280px;
+  height: 4100px;
+  transform-origin: 0 0;
+  transition: transform 1100ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  background-color: var(--canvas-bg);
+  will-change: transform;
+}
+#connectors {
+  position: absolute;
+  left: 0; top: 0;
+  width: 6280px; height: 4100px;
+  pointer-events: none;
+  filter: drop-shadow(0 0 4px rgba(176,141,79,0.35));
+}
+.frame {
+  position: absolute;
+  width: 1280px;
+  height: 760px;
+  box-sizing: border-box;
+  border-radius: 28px;
+  background: var(--glass-light);
+  backdrop-filter: blur(18px) saturate(1.1);
+  -webkit-backdrop-filter: blur(18px) saturate(1.1);
+  border: 1px solid rgba(176, 141, 79, 0.35);
+  box-shadow: 0 8px 24px rgba(20, 35, 22, 0.10), 0 30px 80px rgba(20, 35, 22, 0.22);
+  padding: 72px 80px;
+  overflow: hidden;
+  opacity: 1;
+  transition: opacity 600ms ease, box-shadow 600ms ease, filter 600ms ease;
+  cursor: default;
+  z-index: 2;
+}
+.frame:nth-of-type(odd) { --tilt: 0.4deg; }
+.frame:nth-of-type(even) { --tilt: -0.4deg; }
+#canvas.map-mode .frame { opacity: 0.45; filter: saturate(0.7) blur(0.5px); cursor: pointer; }
+#canvas.map-mode .frame:hover { opacity: 0.8; }
+#canvas .frame.active {
+  opacity: 1; filter: none;
+  box-shadow: 0 8px 24px rgba(20,35,22,0.10), 0 30px 80px rgba(20,35,22,0.22),
+    0 0 0 1.5px rgba(201,162,78,0.55), 0 0 40px rgba(201,162,78,0.18);
+}
+.frame.dark {
+  background: var(--glass-dark); color: #fff; border: 1.5px solid var(--acc-gold);
+}
+.frame.beige { background: var(--glass-butter); }
+.frame.g-gold .eyebrow-gold, .frame.g-gold .num-gold { color: var(--acc-gold); }
+.frame.g-moss .eyebrow-gold, .frame.g-moss .num-gold { color: var(--acc-moss); }
+.frame.g-terra .eyebrow-gold, .frame.g-terra .num-gold { color: var(--acc-terra); }
+.frame.g-river .eyebrow-gold, .frame.g-river .num-gold { color: var(--acc-river); }
+.frame.g-terra { background: var(--glass-butter); }
+.frame.v-wide { width: 1320px; height: 780px; }
+.frame.v-vert { width: 1240px; height: 860px; }
+.frame.v-tall { width: 1180px; height: 800px; }
+.frame.v-compact { width: 1120px; height: 700px; }
+.frame-tilt { transform: rotate(var(--tilt, 0deg)); }
+@media (max-width: 800px) {
+  .frame { border-radius: 20px; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  .frame-tilt { transform: none; }
+}
+.frame-inner { position: relative; height: 100%; display: flex; flex-direction: column; }
+.frame .gold-frame {
+  position: absolute; inset: 24px;
+  border: 2px solid var(--gold);
+  border-radius: 6px;
+  pointer-events: none;
+}
+.eyebrow-gold {
+  font-size: 13px; letter-spacing: 0.28em; text-transform: uppercase;
+  color: var(--gold); font-weight: 600;
+}
+.frame h2.title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 46px; font-weight: 400; color: var(--green);
+  margin: 10px 0 8px; line-height: 1.15;
+}
+.frame.dark h2.title { color: #fff; }
+.sub { font-size: 18px; color: var(--ink-soft); margin: 0 0 28px; line-height: 1.5; }
+.frame.dark .sub { color: rgba(255,255,255,0.8); }
+.body-text { font-size: 17px; line-height: 1.65; color: var(--ink); margin: 0 0 14px; }
+.card-beige {
+  background: rgba(255,255,255,0.55);
+  border-radius: 16px;
+  padding: 22px 24px;
+  border: 1px solid rgba(176,141,79,0.45);
+}
+.card-label {
+  font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--gold); font-weight: 700; margin-bottom: 8px;
+}
+.card-text { font-size: 16px; line-height: 1.55; color: var(--ink); margin: 0; }
+.card-text strong { color: var(--green); }
+.num-gold {
+  font-family: Georgia, serif; color: var(--gold); font-size: 28px; margin-right: 10px;
+}
+.diamond-list { list-style: none; padding: 0; margin: 0; }
+.diamond-list li {
+  position: relative; padding-left: 28px; margin-bottom: 14px;
+  font-size: 17px; line-height: 1.55;
+}
+.diamond-list li::before {
+  content: ""; position: absolute; left: 4px; top: 8px;
+  width: 9px; height: 9px; background: var(--gold); transform: rotate(45deg);
+}
+.gold-link {
+  color: var(--gold); text-decoration: underline; text-underline-offset: 4px;
+  font-weight: 600; font-size: 16px;
+}
+.gold-link:focus-visible, .btn-gold:focus-visible, .ctrl:focus-visible {
+  outline: 2px solid var(--gold); outline-offset: 3px;
+}
+.btn-gold {
+  display: inline-block; background: var(--gold-light); color: var(--green);
+  font-weight: 700; font-size: 17px; padding: 14px 30px; border-radius: 999px;
+  text-decoration: none; border: none; cursor: pointer;
+  transition: transform 200ms ease, background 200ms ease;
+}
+.btn-gold:hover { transform: translateY(-2px); background: #e2c98c; }
+.img-slot {
+  width: 100%; height: 100%;
+  object-fit: cover; border-radius: 6px; display: block;
+}
+.img-fallback {
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  background: var(--beige); border: 2px dashed var(--gold); border-radius: 6px;
+  color: var(--ink-soft); font-size: 14px; padding: 16px; box-sizing: border-box;
+  width: 100%; height: 100%;
+}
+.thumb-grid {
+  display: grid; grid-template-columns: repeat(3, 200px); gap: 22px 26px;
+}
+.thumb-cell { display: flex; flex-direction: column; gap: 8px; }
+.thumb-cell .thumb { width: 200px; height: 133px; border-radius: 14px; transition: transform 300ms ease; }
+.thumb-cell .thumb:hover { transform: scale(1.04); }
+.thumb-cell span { font-size: 14px; color: var(--ink-soft); }
+.divider { height: 1px; background: rgba(176,141,79,0.35); margin: 18px 0; }
+.wifi-box {
+  background: rgba(255,255,255,0.55);
+  border: 2px solid var(--gold); border-radius: 16px; padding: 26px 28px;
+  font-size: 24px; line-height: 1.8; color: var(--green);
+}
+.wifi-box strong { color: var(--green); }
+.qr-frame {
+  background: rgba(255,255,255,0.55); padding: 14px; width: 260px; height: 260px; box-sizing: border-box;
+  border-radius: 20px; box-shadow: 0 6px 20px rgba(44,65,40,0.12);
+  display: flex; align-items: center; justify-content: center;
+}
+.qr-frame img, .qr-frame canvas { width: 232px !important; height: 232px !important; }
+.check-item {
+  display: flex; gap: 14px; align-items: flex-start; font-size: 19px; color: #fff; margin-bottom: 18px;
+}
+.check-box {
+  width: 22px; height: 22px; border: 2px solid var(--gold); flex-shrink: 0; margin-top: 2px;
+}
+.hl-note {
+  border-left: 3px solid var(--gold); padding: 6px 0 6px 18px; font-weight: 700; color: var(--green); font-size: 17px; line-height: 1.6;
+}
+.cols-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; height: 100%; }
+.cols-2.left-text { grid-template-columns: 1fr 1fr; }
+.frame-scroll { height: 100%; overflow: hidden; }
+.two-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.frame-footer-note {
+  position: absolute; left: 80px; bottom: 60px; font-style: italic; color: var(--gold); font-size: 17px;
+}
+.capa-title { font-size: 74px; font-family: Georgia, serif; font-style: italic; color: #fff; margin: 24px 0; line-height: 1.05; font-weight: 400; }
+.capa-brand { font-size: 14px; letter-spacing: 0.4em; text-transform: uppercase; color: var(--gold-light); }
+.index-list { list-style: none; padding: 0; margin: 0; }
+.index-list li { display: flex; align-items: baseline; gap: 14px; font-size: 22px; margin-bottom: 18px; color: var(--green); }
+.index-list li span.n { font-family: Georgia, serif; color: var(--gold); font-size: 26px; min-width: 42px; }
+
+/* Fixed UI */
+#brand-fixed {
+  position: fixed; top: 18px; left: 22px; z-index: 30;
+  font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold);
+  font-weight: 700; pointer-events: none;
+}
+#nav-pill {
+  position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 30;
+  display: flex; align-items: center; gap: 8px;
+  background: rgba(247,244,237,0.82); backdrop-filter: blur(8px);
+  border: 1px solid var(--gold); border-radius: 999px; padding: 6px 8px;
+}
+.ctrl {
+  width: 40px; height: 40px; border-radius: 999px; border: none; background: transparent;
+  color: var(--green); font-size: 20px; cursor: pointer; font-family: inherit;
+}
+.ctrl:hover { background: rgba(176,141,79,0.15); }
+#counter { font-size: 14px; color: var(--green); min-width: 64px; text-align: center; font-weight: 600; }
+#map-toggle {
+  position: fixed; bottom: 22px; right: 22px; z-index: 30;
+  background: var(--green); color: #fff; border: 1px solid var(--gold);
+  padding: 10px 18px; border-radius: 999px; font-size: 14px; cursor: pointer; font-family: inherit;
+}
+#map-toggle:hover { background: #1f2e1c; }
+#hint {
+  position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%); z-index: 29;
+  background: rgba(44,65,40,0.9); color: #fff; font-size: 14px; padding: 10px 18px; border-radius: 999px;
+  transition: opacity 900ms ease; white-space: nowrap; pointer-events: none;
+}
+#hint.hidden { opacity: 0; }
+
+/* Mobile: scale frames layout via JS; reduce text */
+@media (max-width: 800px) {
+  #nav-pill { bottom: 12px; }
+  #map-toggle { bottom: 74px; right: 14px; font-size: 13px; padding: 8px 14px; }
+  #hint { bottom: 124px; font-size: 12px; white-space: normal; width: 80%; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #canvas { transition-duration: 0ms !important; }
+  .frame, #hint { transition-duration: 0ms !important; }
+  .frame-tilt { transform: none !important; }
+}
+</style>
+<!-- Página privada de hóspedes. Não indexar, não arquivar, não rastrear.
+     Acesso apenas por link direto. Repassar o endereço somente a hóspedes
+     com reserva confirmada. Contém a senha da rede Wi-Fi do Recanto. -->
 </head>
 <body>
+<div id="viewport" role="application" aria-label="Guia do hóspede em navegação de mapa">
+  <div id="canvas">
+    <div class="aura aura-gold" style="left:500px;top:300px;width:3200px;height:1400px;"></div>
+    <div class="aura aura-moss" style="left:2800px;top:1100px;width:4200px;height:1900px;"></div>
+    <div class="aura aura-terra" style="left:3000px;top:2000px;width:3000px;height:2000px;"></div>
+    <div class="aura aura-river" style="left:4200px;top:3000px;width:2400px;height:1500px;"></div>
+    <svg id="connectors" viewBox="0 0 6280 4100" aria-hidden="true">
+      <polyline fill="none" stroke="#B08D4F" stroke-width="1" stroke-opacity="0.25" stroke-dasharray="8 8"
+        points="800,540 2360,540 3920,540 5480,1540 4840,1540 3280,1540 1720,1540 160,1540 160,2540 1720,2540 3280,2540 4840,2540 4840,3540 3280,3540 1720,3540 800,3540"/>
+    </svg>
 
-<main class="manual-hospede">
+    <!-- F1 CAPA -->
+    <article class="frame dark v-tall-capa" data-i="0" style="left:160px;top:160px;">
+      <div class="gold-frame"></div>
+      <div class="frame-inner" style="align-items:center;justify-content:center;text-align:center;">
+        <div class="capa-brand">Recanto das Hortências</div>
+        <h1 class="capa-title">Guia do Hóspede</h1>
+        <div style="width:70px;height:2px;background:var(--gold);margin:6px auto 18px;"></div>
+        <div style="color:#fff;font-style:italic;font-size:20px;">Natureza • tranquilidade • boas memórias</div>
+        <div style="color:#fff;font-size:14px;letter-spacing:0.28em;margin-top:22px;">JUQUITIBA • SÃO PAULO</div>
+        <div class="frame-footer-note" style="left:0;right:0;text-align:center;bottom:52px;">Preparado para a sua chegada.</div>
+      </div>
+    </article>
 
-    <!-- ============================================================
-         CAPA
-         ============================================================ -->
-    <section class="manual-capa">
-        <div class="manual-capa-conteudo">
-            <span class="section-tag">Manual de boas-vindas</span>
-            <h1>Bem-vindo ao Recanto</h1>
-            <p class="manual-capa-destaque">É um prazer receber você.</p>
-            <p>
-                Preparamos este guia para que sua estadia seja simples do começo
-                ao fim: o caminho até aqui, o que existe em cada espaço e o que
-                fazer antes de partir.
-            </p>
+    <!-- F2 ESSENCIAL -->
+    <article class="frame g-gold v-tall" data-i="1" style="left:1720px;top:160px;">
+      <div class="frame-inner">
+        <div class="eyebrow-gold">Informações básicas</div>
+        <h2 class="title">O essencial</h2>
+        <p class="sub">Tudo o que você mais vai precisar, em um lugar só.</p>
+        <div class="two-cards" style="grid-template-rows:1fr 1fr;flex:1;">
+          <div class="card-beige">
+            <div class="card-label">Endereço</div>
+            <p class="card-text">Estrada Santo Sudário, 800, bairro dos Camargos, Juquitiba/SP.</p>
+          </div>
+          <div class="card-beige">
+            <div class="card-label">Wi-Fi</div>
+            <p class="card-text">Rede: <strong>recanto-das-hortencias</strong><br>Senha: <strong>recantodashortencias</strong></p>
+          </div>
+          <div class="card-beige">
+            <div class="card-label">Contato</div>
+            <p class="card-text">WhatsApp <strong>(11) 91064-3715</strong><br><span style="font-size:14px;color:var(--ink-soft);">A mensagem já chega identificada como dúvida sobre o guia.</span></p>
+          </div>
+          <div class="card-beige">
+            <div class="card-label">Chegada</div>
+            <p class="card-text">O horário foi combinado na sua reserva. Se o grupo estiver atrasado ou chegar antes, mande uma mensagem.</p>
+          </div>
         </div>
-        <figure class="manual-capa-foto">
-            <img
-                src="assets/images/fachada.webp"
-                alt="Fachada do Recanto das Hortências, com a varanda e o gramado em primeiro plano"
-                width="1200" height="800"
-                fetchpriority="high" decoding="async"
-            >
-        </figure>
-    </section>
+      </div>
+    </article>
 
-    <!-- ============================================================
-         ÍNDICE
-         ============================================================ -->
-    <nav class="manual-indice" aria-label="Índice do manual">
-        <h2 class="manual-indice-titulo">O que você encontra aqui</h2>
-        <ul class="manual-indice-lista">
-            <li><a href="#antes-de-chegar"><span>01</span> Antes de chegar</a></li>
-            <li><a href="#chegada"><span>02</span> Na chegada</a></li>
-            <li><a href="#durante"><span>03</span> Durante a estadia</a></li>
-            <li><a href="#saida"><span>04</span> Antes de ir embora</a></li>
-        </ul>
-    </nav>
-
-    <!-- ============================================================
-         PARTE 1 — ANTES DE CHEGAR
-         ============================================================ -->
-    <section class="manual-parte" id="antes-de-chegar">
-        <header class="manual-parte-cabecalho">
-            <span class="section-tag">Parte 1</span>
-            <h2>Antes de chegar</h2>
-            <p>O caminho e o que trazer.</p>
-        </header>
-
-        <article class="manual-bloco">
-            <div class="manual-bloco-conteudo">
-                <span class="manual-icone" aria-hidden="true">📍</span>
-                <h3>Como chegar</h3>
-                <p>
-                    O Recanto fica na Estrada Santo Sudário, 800, bairro dos Camargos,
-                    em Juquitiba — cerca de 1h30 de São Paulo.
-                </p>
-                <p>
-                    Programe a rota antes de sair. No trecho final, a estrada é de
-                    terra e o sinal de celular oscila.
-                </p>
-                <a
-                    href="https://www.google.com/maps/dir/?api=1&amp;destination=-23.9330812,-47.1073672"
-                    class="btn-primario"
-                    target="_blank"
-                    rel="noopener"
-                >
-                    Abrir trajeto no Google Maps →
-                </a>
-            </div>
-        </article>
-
-        <article class="manual-bloco manual-bloco-alt">
-            <div class="manual-bloco-conteudo">
-                <span class="manual-icone" aria-hidden="true">🎒</span>
-                <h3>O que trazer</h3>
-                <p>
-                    A lenha e o carvão não fazem parte dos itens fornecidos. Se pretende
-                    usar o fogão a lenha, a fogueira ou a churrasqueira, traga ou adquira
-                    a quantidade que o grupo vai precisar.
-                </p>
-                <p>
-                    Vale trazer também o que for de consumo próprio: alimentos, bebidas
-                    roupas de cama, banho e itens de higiene pessoal.
-                </p>
-            </div>
-        </article>
-    </section>
-
-    <!-- ============================================================
-         PARTE 2 — NA CHEGADA
-         ============================================================ -->
-    <section class="manual-parte" id="chegada">
-        <header class="manual-parte-cabecalho">
-            <span class="section-tag">Parte 2</span>
-            <h2>Na chegada</h2>
-            <p>Quem recebe você, onde ficam as chaves e como se conectar.</p>
-        </header>
-
-        <article class="manual-bloco">
-            <div class="manual-bloco-conteudo">
-                <span class="manual-icone" aria-hidden="true">🔑</span>
-                <h3>Chegada e chaves</h3>
-                <p>
-                    Você será recebido pelos anfitriões. 
-                        <p>Não há chave em caixa nem
-                            código de portão: estaremos aqui para receber o grupo, entregar
-                            as chaves, mostrar a propriedade e explicar o funcionamento de
-                            cada espaço.</p>
-                </p>
-                <div class="manual-aviso">
-                    <strong>Confirme o horário da chegada</strong>
-                    <span>
-                        O horário foi combinado na sua reserva. Se o grupo estiver
-                        atrasado ou chegar antes, mande uma mensagem para que
-                        possamos receber você sem espera.
-                    </span>
-                </div>
-                <p>
-                    Deixem os carros na área indicada, para não atrapalhar o acesso de outros veículos.
-                </p>
-                <div class="manual-aviso manual-aviso-neutro">
-                    <strong>Se algo não funcionar</strong>
-                    <span>
-                        Caso perceba algo que não esteja funcionando como deveria, chame no WhatsApp e relate o problema.
-                    </span>
-                </div>
-                <a
-                    href="https://wa.me/5511910643715?text=Ol%C3%A1%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20a%20minha%20chegada%20ao%20Recanto%20das%20Hort%C3%AAncias."
-                    class="btn-secundario"
-                    target="_blank"
-                    rel="noopener"
-                >
-                    Falar sobre a chegada →
-                </a>
-            </div>
-            <figure class="manual-bloco-foto">
-                <img
-                    src="assets/images/portaoentrada.webp"
-                    alt="Portão de entrada do Recanto das Hortências, visto da estrada"
-                    width="900" height="675" loading="lazy" decoding="async"
-                >
-                <figcaption>O portão de entrada, para você reconhecer a chegada.</figcaption>
-            </figure>
-        </article>
-
-        <article class="manual-bloco manual-bloco-alt">
-            <div class="manual-bloco-conteudo">
-                <span class="manual-icone" aria-hidden="true">📶</span>
-                <h3>Wi-Fi</h3>
-                <p>
-                    Durante sua estadia, você pode utilizar gratuitamente a rede
-                    Wi-Fi do Recanto.
-                </p>
-                <div class="manual-wifi">
-                    <div class="manual-wifi-dado">
-                        <span>Rede</span>
-                        <strong>recanto-das-hortencias</strong>
-                    </div>
-                    <div class="manual-wifi-dado">
-                        <span>Senha</span>
-                        <strong>recantodashortencias</strong>
-                    </div>
-                    <div class="manual-wifi-qrcode">
-                        <img
-                            src="assets/images/qrcode-wifi-recanto.png"
-                            alt="QR Code para conectar ao Wi-Fi do Recanto"
-                            width="220" height="220" loading="lazy" decoding="async"
-                        >
-                        <div class="manual-wifi-qrcode-texto">
-                            <strong>Conecte pelo QR Code</strong>
-                            <span>
-                                Aponte a câmera do celular para o código
-                                e conecte-se à rede do Recanto.
-                            </span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </article>
-    </section>
-
-    <!-- ============================================================
-         PARTE 3 — DURANTE A ESTADIA
-         ============================================================ -->
-    <section class="manual-parte" id="durante">
-        <header class="manual-parte-cabecalho">
-            <span class="section-tag">Parte 3</span>
-            <h2>Durante a estadia</h2>
-            <p>Os espaços da casa, um por um, com o cuidado que cada um pede.</p>
-        </header>
-
-        <section class="manual-galeria" aria-labelledby="galeria-titulo">
-            <span class="section-tag">O Recanto</span>
-            <h3 id="galeria-titulo">Um pouco do que espera por você</h3>
-            <div class="manual-galeria-grade">
-                <figure>
-                    <img src="assets/images/piscina4.webp" alt="Piscina externa do Recanto, cercada pelo gramado e pela mata"
-                         width="800" height="600" loading="lazy" decoding="async">
-                    <figcaption>A piscina, de frente para a mata</figcaption>
-                </figure>
-                <figure>
-                    <img src="assets/images/rio2.webp" alt="Margem do Rio Juquiá, com pedras e árvores ao redor"
-                         width="800" height="600" loading="lazy" decoding="async">
-                    <figcaption>O Rio Juquiá, no fim do caminho</figcaption>
-                </figure>
-                <figure>
-                    <img src="assets/images/churrasqueira1.webp" alt="Churrasqueira de alvenaria na área externa do sítio"
-                         width="800" height="600" loading="lazy" decoding="async">
-                    <figcaption>A churrasqueira da área externa</figcaption>
-                </figure>
-                <figure>
-                    <img src="assets/images/cozinhacaipira1.webp" alt="Cozinha caipira com fogão a lenha e bancada de madeira"
-                         width="800" height="600" loading="lazy" decoding="async">
-                    <figcaption>A cozinha caipira, com o fogão a lenha</figcaption>
-                </figure>
-                <figure>
-                    <img src="assets/images/areadeconvivencia4.webp" alt="Área de convivência coberta, com mesa grande"
-                         width="800" height="600" loading="lazy" decoding="async">
-                    <figcaption>A área de convivência, onde o grupo se encontra</figcaption>
-                </figure>
-                <figure>
-                    <img src="assets/images/jardim2.webp" alt="Jardim do Recanto, com flores e caminho de pedra"
-                         width="800" height="600" loading="lazy" decoding="async">
-                    <figcaption>Os jardins que levam até o rio</figcaption>
-                </figure>
-            </div>
-        </section>
-
-        <article class="manual-bloco">
-            <div class="manual-bloco-conteudo">
-                <span class="manual-icone" aria-hidden="true">🍖</span>
-                <h3>Churrasqueira</h3>
-                <p>
-                    São duas churrasqueiras, uma delas junto à cozinha caipira, e
-                    ambas ficam à disposição do grupo durante toda a estadia.
-                </p>
-                <div class="manual-aviso">
-                    <strong>O carvão não está incluído</strong>
-                    <span>
-                        Traga o carvão e o acendedor que pretende usar.
-                        O mesmo vale para a lenha.
-                    </span>
-                </div>
-                <p>
-                    Depois do uso, retire as cinzas para o local indicado e deixe a
-                    grelha limpa para a próxima refeição. Perto do fogo, as crianças
-                    precisam de um adulto por perto.
-                </p>
-            </div>
-        </article>
-
-        <article class="manual-bloco manual-bloco-alt">
-            <div class="manual-bloco-conteudo">
-                <span class="manual-icone" aria-hidden="true">🍳</span>
-                <h3>Cozinha</h3>
-                <p>
-                    A cozinha interna está equipada com duas geladeiras, micro-ondas,
-                    fogão e utensílios de uso comum. A cozinha caipira, com fogão
-                    a lenha, fica na área externa.
-                </p>
-                <div class="manual-aviso manual-aviso-neutro">
-                    <strong>Se algum equipamento falhar</strong>
-                    <span>
-                        Avise os anfitriões em vez de tentar desmontar ou consertar.
-                        Quase sempre é algo simples, e a gente resolve na hora.
-                    </span>
-                </div>
-                <p>
-                    Deixe os utensílios organizados nos lugares em que encontrou.
-                    A limpeza final já está incluída na hospedagem.
-                </p>
-            </div>
-        </article>
-
-        <article class="manual-bloco">
-            <div class="manual-bloco-conteudo">
-                <span class="manual-icone" aria-hidden="true">🔥</span>
-                <h3>Fogão a lenha e fogueiras</h3>
-                <p>
-                    O fogão a lenha está disponível para uso durante a sua estadia.
-                    Também é possível fazer fogueiras nas áreas apropriadas do Recanto.
-                </p>
-                <div class="manual-aviso">
-                    <strong>Atenção à lenha</strong>
-                    <span>
-                        A lenha não faz parte dos itens fornecidos na hospedagem.
-                        Caso pretenda utilizar o fogão a lenha ou fazer uma fogueira,
-                        lembre-se de trazer ou adquirir a quantidade necessária.
-                    </span>
-                </div>
-                <p>
-                    Ao utilizar fogo, mantenha sempre uma pessoa responsável por perto
-                    e certifique-se de que esteja completamente apagado após o uso.
-                </p>
-            </div>
-        </article>
-
-        <article class="manual-bloco manual-bloco-alt">
-            <div class="manual-bloco-conteudo">
-                <span class="manual-icone" aria-hidden="true">💧</span>
-                <h3>Piscina, lago e Rio Juquiá</h3>
-                <p>
-                    O contato com a água faz parte da experiência do Recanto,
-                    mas esses espaços exigem atenção.
-                </p>
-                <div class="manual-aviso">
-                    <strong>Atenção especial às crianças</strong>
-                    <span>
-                        Crianças devem permanecer sempre acompanhadas e sob supervisão
-                        de um adulto nas áreas da piscina, lago e Rio Juquiá.
-                    </span>
-                </div>
-                <p>
-                    Adultos também devem utilizar essas áreas com cuidado, especialmente
-                    o rio e o lago, que são ambientes naturais e podem apresentar
-                    variações de profundidade, correnteza e condições do terreno.
-                </p>
-                <p class="manual-destaque">
-                    Cuide de você e de quem está com você. Aproveite com segurança.
-                </p>
-            </div>
-        </article>
-
-        <article class="manual-bloco">
-            <div class="manual-bloco-conteudo">
-                <span class="manual-icone" aria-hidden="true">🔊</span>
-                <h3>Som e convivência</h3>
-                <p>
-                    Pedimos apenas atenção com o volume. A mata tem vida, e o silêncio
-                    daqui é o que faz este lugar ser o que é — o mesmo que você veio buscar.
-                </p>
-                <div class="manual-aviso">
-                    <strong>À noite, mantenha o som baixo</strong>
-                    <span>
-                        O volume precisa ser baixo o suficiente para não alcançar as
-                        propriedades vizinhas. É uma gentileza que garante o sossego
-                        de todos, inclusive o seu.
-                    </span>
-                </div>
-                <p>
-                    Confraternizações são bem-vindas, desde que fiquem dentro do grupo
-                    hospedado. Se vier alguém além das pessoas da reserva, avise os
-                    anfitriões antes.
-                </p>
-            </div>
-        </article>
-
-        <article class="manual-bloco manual-bloco-alt">
-            <div class="manual-bloco-conteudo">
-                <span class="manual-icone" aria-hidden="true">🌿</span>
-                <h3>Natureza e animais</h3>
-                <p>
-                    Você está em uma propriedade rural, cercada por natureza e com
-                    animais que fazem parte do dia a dia do Recanto.
-                </p>
-                <div class="manual-aviso manual-aviso-neutro">
-                    <strong>Respeite o espaço dos animais</strong>
-                    <span>
-                        Aproveite para conhecer e observar, mas evite alimentar ou
-                        manusear os animais sem orientação dos anfitriões.
-                    </span>
-                </div>
-                <p>
-                    Ao caminhar pela propriedade, principalmente em áreas de mata,
-                    trilhas ou terrenos menos utilizados, tenha atenção ao caminho
-                    e às condições naturais do local.
-                </p>
-            </div>
-        </article>
-
-        <article class="manual-bloco">
-            <div class="manual-bloco-conteudo">
-                <span class="manual-icone" aria-hidden="true">📺</span>
-                <h3>TV e streaming</h3>
-                <p>
-                    A TV do Recanto já possui acesso a Netflix, Prime Video e Globoplay.
-                </p>
-                <div class="manual-aviso manual-aviso-neutro">
-                    <strong>As contas já estão conectadas</strong>
-                    <span>
-                        Basta escolher o conteúdo e aproveitar. Por favor, não saia
-                        das contas, altere senhas ou substitua os perfis configurados.
-                    </span>
-                </div>
-            </div>
-        </article>
-
-        <article class="manual-bloco manual-bloco-alt">
-            <div class="manual-bloco-conteudo">
-                <span class="manual-icone" aria-hidden="true">🍽️</span>
-                <h3>Refeições</h3>
-                <p>
-                    Quer aproveitar o Recanto sem se preocupar com a cozinha?
-                </p>
-                <div class="manual-aviso manual-aviso-neutro">
-                    <strong>Podemos preparar as refeições para o seu grupo</strong>
-                    <span>
-                        O serviço deve ser combinado previamente com os anfitriões
-                        e está sujeito à disponibilidade.
-                    </span>
-                </div>
-                <p>
-                    Se tiver interesse, consulte a disponibilidade antes da sua estadia.
-                </p>
-            </div>
-        </article>
-    </section>
-
-    <!-- ============================================================
-         PARTE 4 — ANTES DE IR EMBORA
-         ============================================================ -->
-    <section class="manual-parte" id="saida">
-        <header class="manual-parte-cabecalho">
-            <span class="section-tag">Parte 4</span>
-            <h2>Antes de ir embora</h2>
-            <p>Quatro cuidados rápidos e o caminho de volta.</p>
-        </header>
-
-        <article class="manual-bloco">
-            <div class="manual-bloco-conteudo">
-                <span class="manual-icone" aria-hidden="true">🧳</span>
-                <p>
-                    Esperamos que você tenha aproveitado cada momento no Recanto.
-                    Antes de partir, pedimos apenas alguns cuidados.
-                </p>
-                <div class="manual-lista">
-                    <div class="manual-lista-item">
-                        <strong>Confira seus pertences</strong>
-                        <span>
-                            Dê uma última olhada nos quartos, banheiros, cozinha e
-                            áreas de lazer. Objetos esquecidos ficam guardados por um
-                            tempo, e o envio corre por conta do hóspede.
-                        </span>
-                    </div>
-                    <div class="manual-lista-item">
-                        <strong>Desligue o que não estiver utilizando</strong>
-                        <span>
-                            Confira luzes, ventiladores, TV e demais equipamentos.
-                        </span>
-                    </div>
-                    <div class="manual-lista-item">
-                        <strong>Organize os utensílios de cozinha</strong>
-                        <span>
-                            Deixe louças e utensílios utilizados limpos e organizados
-                            em seus lugares. A limpeza final é nossa.
-                        </span>
-                    </div>
-                    <div class="manual-lista-item">
-                        <strong>Recolha o seu lixo</strong>
-                        <span>
-                            Reúna os resíduos produzidos durante a estadia e deixe-os
-                            na área sinalizada para o descarte.
-                        </span>
-                    </div>
-                </div>
-            </div>
-        </article>
-    </section>
-
-    <!-- ============================================================
-         CONTATO
-         ============================================================ -->
-    <section class="manual-contato">
-        <div class="manual-contato-conteudo">
-            <span class="manual-icone" aria-hidden="true">💬</span>
-            <span class="section-tag">Conte com a gente</span>
-            <h2>Precisa de ajuda?</h2>
-            <p>
-                Durante sua estadia, estaremos por perto para ajudar sempre que
-                necessário. Se tiver alguma dúvida ou precisar de alguma coisa,
-                fale conosco pelo WhatsApp.
-            </p>
-            <a
-                href="https://wa.me/5511910643715?text=Ol%C3%A1%21%20Estou%20no%20Recanto%20das%20Hort%C3%AAncias%20e%20tenho%20uma%20d%C3%BAvida%20sobre%20o%20manual%20de%20boas-vindas."
-                class="manual-contato-botao"
-                target="_blank"
-                rel="noopener"
-            >
-                Falar com os anfitriões →
-            </a>
-            <p class="manual-contato-observacao">
-                Ainda tem dúvida sobre alguma coisa do manual? Mande uma mensagem e vamos esclarecer.
-            </p>
+    <!-- F3 Índice -->
+    <article class="frame g-gold v-tall" data-i="2" style="left:3280px;top:160px;">
+      <div class="frame-inner">
+        <div class="eyebrow-gold">Sumário</div>
+        <h2 class="title">Neste guia</h2>
+        <p class="sub">Quatro etapas, da estrada à partida.</p>
+        <div class="cols-2" style="grid-template-columns: 1fr 480px; gap:50px;">
+          <ul class="index-list">
+            <li><span class="n">01</span>Antes de chegar</li>
+            <li><span class="n">02</span>Na chegada</li>
+            <li><span class="n">03</span>Durante a estadia</li>
+            <li><span class="n">04</span>Antes de ir embora</li>
+          </ul>
+          <div style="width:480px;height:320px;">
+            <img class="img-slot" src="https://sitiorecantodashortencias.com.br/assets/images/piscina4.webp" alt="Piscina do Recanto das Hortências"
+              onerror="this.outerHTML='<div class=&quot;img-fallback&quot;>Imagem da piscina do Recanto</div>'" style="width:480px;height:320px;">
+          </div>
         </div>
-    </section>
+      </div>
+    </article>
 
-    <footer class="manual-rodape">
-        <p>Aproveite sua estadia.</p>
-        <strong>Sítio Recanto das Hortências</strong>
-    </footer>
+    <!-- F4 Antes de chegar (row 2) -->
+    <article class="frame g-moss frame-tilt" data-i="3" style="left:160px;top:1160px;">
+      <div class="frame-inner">
+        <div class="row" style="display:flex;align-items:baseline;gap:14px;"><span class="num-gold">01</span><span class="eyebrow-gold">Antes de chegar</span></div>
+        <h2 class="title">Antes de chegar</h2>
+        <p class="sub">O caminho e o que trazer.</p>
+        <div class="cols-2">
+          <div>
+            <div class="card-label">Como chegar</div>
+            <p class="body-text">O Recanto fica na Estrada Santo Sudário, 800, bairro dos Camargos, em Juquitiba — cerca de 1h30 de São Paulo.</p>
+            <p class="body-text">Programe a rota antes de sair. No trecho final, a estrada é de terra e o sinal de celular oscila.</p>
+            <a class="gold-link" href="https://www.google.com/maps/dir/?api=1&destination=-23.9330812,-47.1073672" target="_blank" rel="noopener">Abrir trajeto no Google Maps →</a>
+          </div>
+          <img class="img-slot" src="https://sitiorecantodashortencias.com.br/assets/images/portaoentrada.webp" alt="Portão de entrada do Recanto"
+            onerror="this.outerHTML='<div class=&quot;img-fallback&quot;>Portão de entrada do Recanto</div>'" style="width:560px;height:373px;">
+        </div>
+      </div>
+    </article>
 
-</main>
+    <!-- F5 O que trazer -->
+    <article class="frame g-moss frame-tilt" data-i="4" style="left:1720px;top:1160px;">
+      <div class="frame-inner">
+        <div class="eyebrow-gold">Preparação</div>
+        <h2 class="title">O que trazer</h2>
+        <p class="sub">Itens que ajudam a aproveitar a estadia desde o primeiro dia.</p>
+        <div class="cols-2">
+          <div>
+            <ul class="diamond-list">
+              <li>Lenha e carvão, se pretende usar o fogão a lenha, a fogueira ou a churrasqueira.</li>
+              <li>Roupa de cama e banho — as camas e colchões são fornecidos, mas a roupa de cama e as toalhas não estão incluídas.</li>
+              <li>Toalha para piscina e rio.</li>
+              <li>Alimentos, bebidas e itens de higiene pessoal.</li>
+            </ul>
+            <div class="card-beige" style="margin-top:8px;">
+              <div class="card-label">Vale saber</div>
+              <p class="card-text">A lenha e o carvão não fazem parte dos itens fornecidos.</p>
+            </div>
+          </div>
+          <img class="img-slot" src="https://sitiorecantodashortencias.com.br/assets/images/varanda1.webp" alt="Varanda do Recanto"
+            onerror="this.outerHTML='<div class=&quot;img-fallback&quot;>Varanda do Recanto</div>'" style="width:560px;height:373px;">
+        </div>
+      </div>
+    </article>
 
+    <!-- F6 Na chegada -->
+    <article class="frame g-moss frame-tilt" data-i="5" style="left:3280px;top:1160px;">
+      <div class="frame-inner">
+        <div style="display:flex;align-items:baseline;gap:14px;"><span class="num-gold">02</span><span class="eyebrow-gold">Na chegada</span></div>
+        <h2 class="title">Na chegada</h2>
+        <p class="sub">Quem recebe você, onde ficam as chaves e como se conectar.</p>
+        <div class="cols-2">
+          <div>
+            <p class="body-text">Você será recebido pelos anfitriões. Não há chave em caixa nem código de portão: estaremos aqui para receber o grupo, entregar as chaves, mostrar a propriedade e explicar o funcionamento de cada espaço.</p>
+            <p class="body-text">Deixe o carro na área que os anfitriões indicarem.</p>
+            <div class="card-beige" style="margin-top:10px;">
+              <div class="card-label">Se algo não funcionar</div>
+              <p class="card-text">Quedas de energia podem acontecer na região. Se a luz cair, chame os anfitriões pelo WhatsApp: indicamos o disjuntor e ajudamos a religar.</p>
+            </div>
+          </div>
+          <img class="img-slot" src="https://sitiorecantodashortencias.com.br/assets/images/fachada.webp" alt="Fachada do Recanto"
+            onerror="this.outerHTML='<div class=&quot;img-fallback&quot;>Fachada do Recanto</div>'" style="width:560px;height:373px;">
+        </div>
+      </div>
+    </article>
+
+    <!-- F7 Wi-Fi -->
+    <article class="frame g-moss beige v-compact frame-tilt" data-i="6" style="left:4840px;top:1160px;">
+      <div class="frame-inner">
+        <div class="eyebrow-gold">Conectividade</div>
+        <h2 class="title">Wi-Fi</h2>
+        <p class="sub">A rede Wi-Fi do Recanto é gratuita durante a estadia.</p>
+        <div class="cols-2">
+          <div>
+            <div class="wifi-box">
+              Rede: <strong>recanto-das-hortencias</strong><br>
+              Senha: <strong>recantodashortencias</strong>
+            </div>
+            <p style="font-size:14px;color:var(--ink-soft);margin-top:16px;">Aponte a câmera do celular para o código e conecte-se à rede do Recanto.</p>
+          </div>
+          <div>
+            <div class="qr-frame" id="qr-wifi">
+              <img src="https://sitiorecantodashortencias.com.br/assets/images/qrcode-wifi-recanto.png" alt="QR Code da rede Wi-Fi"
+                onerror="this.outerHTML='<div class=&quot;img-fallback&quot; style=&quot;width:232px;height:232px;&quot;>QR Code do Wi-Fi</div>'" style="width:232px;height:232px;">
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Row 3 -->
+    <!-- F8 Durante a estadia -->
+    <article class="frame g-terra v-wide frame-tilt" data-i="7" style="left:160px;top:2160px;">
+      <div class="frame-inner">
+        <div style="display:flex;align-items:baseline;gap:14px;"><span class="num-gold">03</span><span class="eyebrow-gold">Durante a estadia</span></div>
+        <h2 class="title">Durante a estadia</h2>
+        <p class="sub">Os espaços da casa, um por um, com o cuidado que cada um pede.</p>
+        <div class="thumb-grid">
+          <div class="thumb-cell"><img class="img-slot thumb" src="https://sitiorecantodashortencias.com.br/assets/images/piscina4.webp" alt="Piscina" onerror="this.outerHTML='<div class=&quot;img-fallback&quot;>Piscina</div>'"><span>Piscina</span></div>
+          <div class="thumb-cell"><img class="img-slot thumb" src="https://sitiorecantodashortencias.com.br/assets/images/rio2.webp" alt="Rio Juquiá" onerror="this.outerHTML='<div class=&quot;img-fallback&quot;>Rio Juquiá</div>'"><span>Rio Juquiá</span></div>
+          <div class="thumb-cell"><img class="img-slot thumb" src="https://sitiorecantodashortencias.com.br/assets/images/churrasqueira1.webp" alt="Churrasqueira" onerror="this.outerHTML='<div class=&quot;img-fallback&quot;>Churrasqueira</div>'"><span>Churrasqueira</span></div>
+          <div class="thumb-cell"><img class="img-slot thumb" src="https://sitiorecantodashortencias.com.br/assets/images/cozinhacaipira1.webp" alt="Cozinha caipira" onerror="this.outerHTML='<div class=&quot;img-fallback&quot;>Cozinha caipira</div>'"><span>Cozinha caipira</span></div>
+          <div class="thumb-cell"><img class="img-slot thumb" src="https://sitiorecantodashortencias.com.br/assets/images/areadeconvivencia4.webp" alt="Convivência" onerror="this.outerHTML='<div class=&quot;img-fallback&quot;>Convivência</div>'"><span>Convivência</span></div>
+          <div class="thumb-cell"><img class="img-slot thumb" src="https://sitiorecantodashortencias.com.br/assets/images/jardim2.webp" alt="Jardins" onerror="this.outerHTML='<div class=&quot;img-fallback&quot;>Jardins</div>'"><span>Jardins</span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- F9 Churrasqueira -->
+    <article class="frame g-terra frame-tilt" data-i="8" style="left:1720px;top:2160px;">
+      <div class="frame-inner">
+        <div class="eyebrow-gold">Área de convivência</div>
+        <h2 class="title">Churrasqueira</h2>
+        <p class="sub">Espaço para as refeições ao ar livre.</p>
+        <div class="cols-2">
+          <div>
+            <p class="body-text">São duas churrasqueiras, uma delas junto à cozinha caipira, e ambas ficam à disposição do grupo durante toda a estadia.</p>
+            <p class="body-text">Depois do uso, retire as cinzas para o local indicado e deixe a grelha limpa para a próxima refeição. Perto do fogo, as crianças precisam de um adulto por perto.</p>
+            <div class="card-beige" style="margin-top:8px;">
+              <div class="card-label">O carvão não está incluído</div>
+              <p class="card-text">Traga o carvão e o acendedor que pretende usar. O mesmo vale para a lenha.</p>
+            </div>
+          </div>
+          <img class="img-slot" src="https://sitiorecantodashortencias.com.br/assets/images/churrasqueira1.webp" alt="Área com churrasqueira"
+            onerror="this.outerHTML='<div class=&quot;img-fallback&quot;>Área de convivência com churrasqueira</div>'" style="width:560px;height:373px;">
+        </div>
+      </div>
+    </article>
+
+    <!-- F10 Cozinha -->
+    <article class="frame g-terra frame-tilt" data-i="9" style="left:3280px;top:2160px;">
+      <div class="frame-inner">
+        <div class="eyebrow-gold">Cozinha</div>
+        <h2 class="title">Cozinha</h2>
+        <p class="sub">Equipamentos de uso comum e a cozinha caipira.</p>
+        <div class="cols-2">
+          <img class="img-slot" src="https://sitiorecantodashortencias.com.br/assets/images/cozinha4.webp" alt="Cozinha interna"
+            onerror="this.outerHTML='<div class=&quot;img-fallback&quot;>Cozinha interna</div>'" style="width:560px;height:373px;">
+          <div>
+            <p class="body-text">A cozinha interna está equipada com duas geladeiras, micro-ondas, fogão e utensílios de uso comum. A cozinha caipira, com fogão a lenha, fica na área externa.</p>
+            <p class="body-text">Deixe os utensílios organizados nos lugares em que encontrou. A limpeza final já está incluída na hospedagem.</p>
+            <div class="card-beige" style="margin-top:8px;">
+              <div class="card-label">Se algum equipamento falhar</div>
+              <p class="card-text">Avise os anfitriões em vez de tentar desmontar ou consertar.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- F11 Fogão a lenha -->
+    <article class="frame g-terra frame-tilt" data-i="10" style="left:4840px;top:2160px;">
+      <div class="frame-inner">
+        <div class="eyebrow-gold">Fogo com cuidado</div>
+        <h2 class="title">Fogão a lenha e fogueiras</h2>
+        <p class="sub">Use o fogo com atenção e responsabilidade.</p>
+        <div class="cols-2">
+          <div>
+            <p class="body-text">O fogão a lenha está disponível para uso durante a sua estadia. Também é possível fazer fogueiras nas áreas apropriadas do Recanto.</p>
+            <div class="hl-note" style="margin-top:14px;">Ao utilizar fogo, mantenha sempre uma pessoa responsável por perto e certifique-se de que esteja completamente apagado após o uso. É proibido utilizar gasolina, álcool ou produtos altamente inflamáveis.</div>
+          </div>
+          <img class="img-slot" src="https://sitiorecantodashortencias.com.br/assets/images/cozinhacaipira1.webp" alt="Fogão a lenha"
+            onerror="this.outerHTML='<div class=&quot;img-fallback&quot;>Fogão a lenha</div>'" style="width:560px;height:373px;">
+        </div>
+      </div>
+    </article>
+
+    <!-- Row 4 -->
+    <!-- F12 Piscina, lago e rio -->
+    <article class="frame g-terra beige v-vert frame-tilt" data-i="11" style="left:160px;top:3160px;">
+      <div class="frame-inner">
+        <div class="eyebrow-gold">Segurança na água</div>
+        <h2 class="title">Piscina, lago e Rio Juquiá</h2>
+        <p class="hl-note" style="margin:6px 0 10px;">Crianças devem permanecer sempre acompanhadas e sob supervisão de um adulto nas áreas da piscina, lago e Rio Juquiá.</p>
+        <p class="body-text" style="font-size:16px;">Adultos também devem utilizar essas áreas com cuidado, especialmente o rio e o lago, que são ambientes naturais e podem apresentar variações de profundidade, correnteza e condições do terreno.</p>
+        <img class="img-slot" src="https://sitiorecantodashortencias.com.br/assets/images/pordosol-piscina.webp" alt="Piscina ao pôr do sol"
+          onerror="this.outerHTML='<div class=&quot;img-fallback&quot;>Piscina ao pôr do sol</div>'" style="width:880px;height:300px;margin-top:14px;">
+      </div>
+    </article>
+
+    <!-- F13 Convivência e natureza -->
+    <article class="frame g-river frame-tilt" data-i="12" style="left:1720px;top:3160px;">
+      <div class="frame-inner">
+        <div class="eyebrow-gold">Convivência</div>
+        <h2 class="title">Convivência e natureza</h2>
+        <p class="sub">Um espaço tranquilo, que depende do cuidado de todos.</p>
+        <div class="cols-2">
+          <div>
+            <div>
+              <div class="card-label">Som e convivência</div>
+              <p class="card-text" style="font-size:15px;">Pedimos apenas atenção com o volume. A mata tem vida, e o silêncio daqui é o que faz este lugar ser o que é. À noite, mantenha o som baixo o suficiente para não alcançar as propriedades vizinhas.</p>
+            </div>
+            <div class="divider"></div>
+            <div>
+              <div class="card-label">Natureza e animais</div>
+              <p class="card-text" style="font-size:15px;">Aproveite para conhecer e observar, mas evite alimentar ou manusear os animais sem orientação dos anfitriões.</p>
+            </div>
+            <div class="divider"></div>
+            <div>
+              <div class="card-label">TV e refeições</div>
+              <p class="card-text" style="font-size:15px;">A TV já possui Netflix, Prime Video e Globoplay — não saia das contas nem altere senhas. Podemos preparar as refeições para o seu grupo, mediante combinação prévia.</p>
+            </div>
+          </div>
+          <img class="img-slot" src="https://sitiorecantodashortencias.com.br/assets/images/jardim2.webp" alt="Jardins do Recanto"
+            onerror="this.outerHTML='<div class=&quot;img-fallback&quot;>Jardins do Recanto</div>'" style="width:480px;height:320px;">
+        </div>
+      </div>
+    </article>
+
+    <!-- F14 Saída -->
+    <article class="frame dark g-gold frame-tilt" data-i="13" style="left:3280px;top:3160px;">
+      <div class="gold-frame"></div>
+      <div class="frame-inner">
+        <div style="display:flex;align-items:baseline;gap:14px;"><span class="num-gold">04</span><span class="eyebrow-gold" style="color:var(--gold-light);">Antes de ir embora</span></div>
+        <h2 class="title">Antes de ir embora</h2>
+        <p class="sub">Quatro cuidados rápidos.</p>
+        <div style="margin-top:10px;">
+          <div class="check-item"><span class="check-box"></span>Conferir pertences nos quartos e áreas de lazer</div>
+          <div class="check-item"><span class="check-box"></span>Desligar luzes, ventiladores e TV</div>
+          <div class="check-item"><span class="check-box"></span>Deixar louças limpas e organizadas</div>
+          <div class="check-item"><span class="check-box"></span>Recolher o lixo na área sinalizada</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- F15 Contato -->
+    <article class="frame dark g-gold frame-tilt" data-i="14" style="left:4840px;top:3160px;">
+      <div class="frame-inner" style="align-items:center;justify-content:center;text-align:center;">
+        <h2 class="title" style="font-size:52px;">Precisa de ajuda?</h2>
+        <p class="sub" style="max-width:620px;margin:0 auto 30px;">Durante sua estadia, estaremos por perto. Se tiver qualquer dúvida ou precisar de alguma coisa, fale conosco pelo WhatsApp.</p>
+        <a class="btn-gold" href="https://wa.me/5511910643715?text=Ol%C3%A1%21%20Estou%20no%20Recanto%20das%20Hort%C3%AAncias%20e%20tenho%20uma%20d%C3%BAvida%20sobre%20o%20guia%20do%20h%C3%B3spede." target="_blank" rel="noopener">Falar com os anfitriões</a>
+        <div style="margin-top:34px;font-style:italic;color:#fff;font-size:20px;">Aproveite sua estadia.</div>
+        <div style="margin-top:8px;color:rgba(255,255,255,0.75);font-size:13px;">Recanto das Hortências • Juquitiba/SP</div>
+      </div>
+    </article>
+  </div>
+</div>
+
+<div id="vignette" aria-hidden="true"></div>
+<div id="brand-fixed">Recanto das Hortências</div>
+
+<div id="nav-pill" role="navigation" aria-label="Navegação entre telas">
+  <button class="ctrl" id="btn-prev" aria-label="Tela anterior">←</button>
+  <span id="counter" aria-live="polite">1 / 15</span>
+  <button class="ctrl" id="btn-next" aria-label="Próxima tela">→</button>
+</div>
+<button id="map-toggle" aria-label="Ver o mapa geral">Ver o mapa</button>
+<div id="hint" role="status">Use as setas, o scroll ou deslize para navegar</div>
+
+<script>
+(function () {
+  const TOTAL = 15;
+  const FW = 1280, FH = 760, CW = 6280, CH = 4100;
+  const canvas = document.getElementById('canvas');
+  const frames = Array.from(document.querySelectorAll('.frame'));
+  const counter = document.getElementById('counter');
+  const mapBtn = document.getElementById('map-toggle');
+  const hint = document.getElementById('hint');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const pos = frames.map(f => ({ x: parseFloat(f.style.left), y: parseFloat(f.style.top) }));
+
+  let current = 0;
+  let mapMode = false;
+  let wheelLock = false;
+  let wheelTimer = null;
+
+  function vw() { return window.innerWidth; }
+  function vh() { return window.innerHeight; }
+
+  function transformFor(i) {
+    const fx = pos[i].x, fy = pos[i].y;
+    const S = Math.min(vw() / FW, vh() / FH) * 0.9;
+    const X = (vw() - FW * S) / 2 - fx * S;
+    const Y = (vh() - FH * S) / 2 - fy * S;
+    return { X, Y, S };
+  }
+
+  function mapTransform() {
+    const S = Math.min(vw() / CW, vh() / CH) * 0.92;
+    const X = (vw() - CW * S) / 2;
+    const Y = (vh() - CH * S) / 2;
+    return { X, Y, S };
+  }
+
+  function apply(t, animate) {
+    canvas.style.transition = (animate && !reduceMotion) ? 'transform 1100ms cubic-bezier(0.22, 0.61, 0.36, 1)' : 'none';
+    canvas.style.transform = `translate(${t.X}px, ${t.Y}px) scale(${t.S})`;
+  }
+
+  function updateFrameStates() {
+    frames.forEach((f, idx) => {
+      f.classList.toggle('active', !mapMode && idx === current);
+    });
+    canvas.classList.toggle('map-mode', mapMode);
+  }
+
+  function updateUI() {
+    counter.textContent = (current + 1) + ' / ' + TOTAL;
+    mapBtn.textContent = mapMode ? 'Voltar ao guia' : 'Ver o mapa';
+    mapBtn.setAttribute('aria-label', mapMode ? 'Voltar ao guia' : 'Ver o mapa geral');
+    document.getElementById('btn-prev').disabled = !mapMode && current === 0;
+    document.getElementById('btn-next').disabled = !mapMode && current === TOTAL - 1;
+  }
+
+  function goTo(i, animate = true) {
+    current = Math.max(0, Math.min(TOTAL - 1, i));
+    mapMode = false;
+    apply(transformFor(current), animate);
+    updateFrameStates();
+    updateUI();
+  }
+
+  function showMap(animate = true) {
+    mapMode = true;
+    apply(mapTransform(), animate);
+    updateFrameStates();
+    updateUI();
+  }
+
+  function toggleMap() {
+    if (mapMode) goTo(current); else showMap();
+  }
+
+  function next() { goTo(current + 1); }
+  function prev() { goTo(current - 1); }
+
+  frames.forEach((f, idx) => {
+    f.addEventListener('click', () => {
+      if (mapMode) goTo(idx);
+    });
+  });
+
+  document.getElementById('btn-next').addEventListener('click', next);
+  document.getElementById('btn-prev').addEventListener('click', prev);
+  mapBtn.addEventListener('click', toggleMap);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+      if (e.key === ' ' && e.target.matches && e.target.matches('a, button')) return;
+      e.preventDefault(); if (!mapMode) next(); else goTo(current);
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault(); if (!mapMode) prev(); else goTo(current);
+    } else if (e.key === 'Escape') {
+      toggleMap();
+    }
+  });
+
+  window.addEventListener('wheel', (e) => {
+    if (mapMode) return;
+    e.preventDefault();
+    if (wheelLock) return;
+    const delta = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+    if (Math.abs(delta) < 4) return;
+    wheelLock = true;
+    if (delta > 0) next(); else prev();
+    clearTimeout(wheelTimer);
+    wheelTimer = setTimeout(() => { wheelLock = false; }, 700);
+  }, { passive: false });
+
+  let touchX = null, touchY = null;
+  const vp = document.getElementById('viewport');
+  vp.addEventListener('touchstart', (e) => {
+    touchX = e.touches[0].clientX; touchY = e.touches[0].clientY;
+  }, { passive: true });
+  vp.addEventListener('touchend', (e) => {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    const dy = e.changedTouches[0].clientY - touchY;
+    if (!mapMode && Math.abs(dx) >= 60 && Math.abs(dx) > Math.abs(dy)) {
+      if (dx < 0) next(); else prev();
+    }
+    touchX = null; touchY = null;
+  }, { passive: true });
+
+  let resizeTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      if (mapMode) showMap(false); else goTo(current, false);
+    }, 120);
+  });
+
+  setTimeout(() => hint.classList.add('hidden'), 5000);
+
+  goTo(0, false);
+})();
+</script>
 </body>
 </html>
