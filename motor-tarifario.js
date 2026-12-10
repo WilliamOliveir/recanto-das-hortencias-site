@@ -362,25 +362,35 @@ const RECANTO_MOTOR = (() => {
             const classificacao = classificarDiaria(data);
             const categoria = classificacao.categoria;
 
-            if (categoria === "pacote") {
+           if (categoria === "pacote") {
 
-                const pacote = classificacao.pacote;
+    const pacote = classificacao.pacote;
 
-                if (!pacotesCobrados.has(pacote.id)) {
+            if (!pacotesCobrados.has(pacote.id)) {
 
-                    subtotal += pacote.valor;
+                const valorPacote = pacote.cobrancaProporcional
+                    ? Math.max(
+                        pacote.valorMinimo,
+                        Math.max(
+                            hospedesPagantes,
+                            pacote.minimoHospedesTarifarios
+                        ) * pacote.valorPorHospede
+                    )
+                    : pacote.valor;
 
-                    detalhamento.push({
-                        data: pacote.entrada,
-                        saida: pacote.saida,
-                        categoria: "pacote",
-                        nome: pacote.nome,
-                        diarias: pacote.noites,
-                        valor: pacote.valor
-                    });
+                subtotal += valorPacote;
 
-                    pacotesCobrados.add(pacote.id);
-                }
+                detalhamento.push({
+                    data: pacote.entrada,
+                    saida: pacote.saida,
+                    categoria: "pacote",
+                    nome: pacote.nome,
+                    diarias: pacote.noites,
+                    valor: valorPacote
+                });
+
+                pacotesCobrados.add(pacote.id);
+            }
 
             } else {
 

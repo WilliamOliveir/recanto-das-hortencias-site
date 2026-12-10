@@ -178,7 +178,12 @@ const RECANTO_TARIFAS = {
             noites: 5,
             valor: 6000,
             maximoHospedes: 20,
-            permiteDesconto: false
+            permiteDesconto: false,
+
+            cobrancaProporcional: true,
+            minimoHospedesTarifarios: 10,
+            valorPorHospede: 300,
+            valorMinimo: 3000
         },
         {
             id: "natal-2027",
