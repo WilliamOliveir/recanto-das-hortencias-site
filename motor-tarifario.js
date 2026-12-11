@@ -1,8 +1,7 @@
-
 /* =========================================================
    SÍTIO RECANTO DAS HORTÊNCIAS
    Motor Tarifário 2027
-   Versão: 1.0
+   Versão: 1.1
 
    Dependência: tarifas.js
    ========================================================= */
@@ -100,14 +99,14 @@ const RECANTO_MOTOR = (() => {
         );
 
         if (periodo) {
-            return periodo.nome;
+            return periodo;
         }
 
         const feriado = config.feriados.find(item =>
             item.data === data
         );
 
-        return feriado ? feriado.nome : null;
+        return feriado || null;
     }
 
     // 5. CLASSIFICAÇÃO DA DIÁRIA
@@ -132,8 +131,8 @@ const RECANTO_MOTOR = (() => {
 
         if (feriado) {
             return {
-                categoria: "feriado",
-                nome: feriado
+                categoria: feriado.categoria,
+                nome: feriado.nome
             };
         }
 
@@ -275,9 +274,34 @@ const RECANTO_MOTOR = (() => {
             );
         }
 
-        // Validação da vigência comercial
+                // Identificação dos pacotes especiais
 
         const pacotes = obterPacotesNoPeriodo(entrada, saida);
+
+        // Validação dos pacotes fechados
+
+        for (const pacote of pacotes) {
+
+            if (
+                entrada > pacote.entrada ||
+                saida < pacote.saida
+            ) {
+                return erro(
+                    "PACOTE_INCOMPLETO",
+                    `${pacote.nome} exige contratação do período completo.`,
+                    { pacote }
+                );
+            }
+
+            if (totalHospedes > pacote.maximoHospedes) {
+                return erro(
+                    "CAPACIDADE_PACOTE",
+                    "A capacidade do pacote foi excedida."
+                );
+            }
+        }
+
+        // Validação da vigência comercial
 
         const ultimoDia = converterData(saida);
         ultimoDia.setUTCDate(ultimoDia.getUTCDate() - 1);
@@ -303,29 +327,6 @@ const RECANTO_MOTOR = (() => {
                 "FORA_DA_VIGENCIA",
                 "O período está fora da política comercial disponível."
             );
-        }
-
-        // Validação dos pacotes fechados
-
-        for (const pacote of pacotes) {
-
-            if (
-                entrada > pacote.entrada ||
-                saida < pacote.saida
-            ) {
-                return erro(
-                    "PACOTE_INCOMPLETO",
-                    `${pacote.nome} exige contratação do período completo.`,
-                    { pacote }
-                );
-            }
-
-            if (totalHospedes > pacote.maximoHospedes) {
-                return erro(
-                    "CAPACIDADE_PACOTE",
-                    "A capacidade do pacote foi excedida."
-                );
-            }
         }
 
         // Seleção das faixas tarifárias
@@ -378,6 +379,10 @@ const RECANTO_MOTOR = (() => {
                     )
                     : pacote.valor;
 
+                if (!Number.isFinite(valorPacote) || valorPacote <= 0) {
+                    return erro("TARIFA_INVALIDA", "Não foi possível calcular o valor do pacote.");
+                }
+
                 subtotal += valorPacote;
 
                 detalhamento.push({
@@ -394,9 +399,13 @@ const RECANTO_MOTOR = (() => {
 
             } else {
 
-                const valor = categoria === "feriado"
-                    ? faixaFeriado.feriado
-                    : faixa[categoria];
+                const ehFeriado = categoria === "feriadoComum" ||
+                    categoria === "feriadoValorizado";
+                const valor = (ehFeriado ? faixaFeriado : faixa)[categoria];
+
+                if (!Number.isFinite(valor) || valor <= 0) {
+                    return erro("TARIFA_INVALIDA", "Não foi possível calcular a tarifa deste período.");
+                }
 
                 subtotal += valor;
 
@@ -436,6 +445,13 @@ const RECANTO_MOTOR = (() => {
             subtotal - valorDesconto
         );
 
+        const pagamento = calcularPagamento(total);
+        if (![subtotal, baseDesconto, percentualDesconto, valorDesconto,
+            total, pagamento.sinal, pagamento.saldo, pagamento.caucao,
+            pagamento.pagamentoInicial, pagamento.desembolsoTotal].every(Number.isFinite) || total <= 0) {
+            return erro("CALCULO_INVALIDO", "Não foi possível calcular o orçamento. Entre em contato conosco.");
+        }
+
         // Resultado final
 
         return {
@@ -457,7 +473,7 @@ const RECANTO_MOTOR = (() => {
             valorDesconto,
             total,
             mediaDiaria: arredondar(total / diarias),
-            pagamento: calcularPagamento(total)
+            pagamento
         };
     }
 
