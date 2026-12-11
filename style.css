@@ -122,7 +122,7 @@ a {
     display: flex;
     align-items: center;
     padding: 135px 7% 85px;
-    background-image: url("assets/images/casa-piscina.webp");
+    background-image: url("assets/images/fachada.webp");
     background-size: cover;
     background-position: center;
 }
@@ -1045,6 +1045,10 @@ a {
     width: 180px;
     height: auto;
     margin-bottom: 22px;
+    padding: 12px;
+    background-color: var(--bege);
+    border-radius: 10px;
+    box-sizing: border-box;
 }
 
 .footer-marca p {
@@ -3136,8 +3140,8 @@ body.lightbox-aberto {
     }
 
     .rsv-hero {
-        min-height: 300px;
-        padding: 130px 20px 45px;
+    min-height: 250px;
+    padding: 35px 20px 55px;
     }
 
     .rsv-hero-conteudo h1 {
@@ -4395,4 +4399,303 @@ body.lightbox-aberto {
         transition: none;
     }
 
+}
+
+/* ==================================================
+   HOME — EXPERIÊNCIAS E ACESSO À GALERIA
+   ================================================== */
+
+.home-experiencias {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 80px 30px;
+}
+
+.home-experiencias-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.home-experiencias-header h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 4vw, 46px);
+    color: var(--verde-900);
+    margin: 12px 0 16px;
+    line-height: 1.2;
+}
+
+.home-experiencias-header p {
+    color: var(--texto-suave);
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* Distribuição dos cartões */
+
+.home-experiencias-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* Cartões de experiências */
+
+.home-experiencia {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: 420px;
+    padding: 30px;
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #ffffff;
+    background-color: var(--verde-900);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.10);
+    transition: transform 0.35s ease,
+                box-shadow 0.35s ease;
+}
+
+/* Imagens de fundo */
+
+.home-experiencia::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background-image: var(--experiencia-imagem);
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.6s ease;
+}
+
+/* Camada de contraste */
+
+.home-experiencia::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+        180deg,
+        rgba(15, 25, 15, 0) 0%,
+        rgba(15, 25, 15, 0) 30%,
+        rgba(15, 25, 15, 0.35) 60%,
+        rgba(15, 25, 15, 0.85) 100%
+    );
+}
+
+.home-experiencia-piscina {
+    --experiencia-imagem:
+        url("assets/images/piscina4.webp");
+}
+
+.home-experiencia-convivencia {
+    --experiencia-imagem:
+        url("assets/images/churrasqueira1.webp");
+}
+
+.home-experiencia-natureza {
+    --experiencia-imagem:
+        url("assets/images/rio2.webp");
+}
+
+/* Conteúdo dos cartões */
+
+.home-experiencia-conteudo {
+    width: 100%;
+}
+
+.home-experiencia-conteudo span {
+    display: block;
+    color: var(--dourado);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.home-experiencia-conteudo h3 {
+    font-family: Georgia, serif;
+    font-size: clamp(26px, 3vw, 34px);
+    line-height: 1.15;
+    color: #ffffff;
+    margin-bottom: 12px;
+}
+
+.home-experiencia-conteudo p {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+/* Efeito de interação */
+
+@media (hover: hover) {
+    .home-experiencia:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.18);
+    }
+
+    .home-experiencia:hover::before {
+        transform: scale(1.06);
+    }
+}
+
+.home-experiencia:focus-visible,
+.home-galeria-botao:focus-visible {
+    outline: 3px solid var(--dourado-escuro);
+    outline-offset: 5px;
+}
+
+/* Chamada para a galeria */
+
+.home-experiencias-acao {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.home-experiencias-acao p {
+    color: var(--texto-suave);
+    margin-bottom: 18px;
+    font-size: 15px;
+}
+
+.home-galeria-botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 17px 32px;
+    border-radius: 8px;
+    background: var(--verde-800);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    transition: background 0.3s ease;
+}
+
+.home-galeria-botao:hover {
+    background: var(--verde-600);
+}
+
+/* Tablets */
+
+@media (max-width: 900px) {
+    .home-experiencias {
+        padding: 60px 24px;
+    }
+
+    .home-experiencias-grid {
+        gap: 14px;
+    }
+
+    .home-experiencia {
+        min-height: 340px;
+        padding: 22px;
+    }
+}
+
+/* Celulares */
+
+@media (max-width: 768px) {
+    .home-experiencias {
+        padding: 50px 20px;
+    }
+
+    .home-experiencias-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .home-experiencia {
+        min-height: 320px;
+        padding: 26px;
+    }
+
+    .home-experiencias-header {
+        margin-bottom: 28px;
+    }
+
+    .home-experiencias-acao {
+        margin-top: 30px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home-experiencia,
+    .home-experiencia::before,
+    .home-galeria-botao {
+        transition: none;
+    }
+
+    .home-experiencia:hover,
+    .home-experiencia:hover::before {
+        transform: none;
+    }
+}
+/* Apresentação principal do Recanto */
+
+.hero .hero-subtitulo {
+    font-family: Georgia, serif;
+    font-size: clamp(24px, 3vw, 36px);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--dourado);
+    margin: 16px 0 12px;
+}
+
+.hero .hero-descricao {
+    max-width: 650px;
+    font-size: clamp(15px, 1.5vw, 18px);
+    line-height: 1.7;
+    color: #ffffff;
+    margin: 0 0 24px;
+}
+/* Otimização da abertura em computadores */
+
+@media (min-width: 901px) {
+    .hero {
+        min-height: 78vh;
+        padding-top: 120px;
+        padding-bottom: 50px;
+    }
+
+    .hero h1 {
+        font-size: clamp(48px, 5.5vw, 76px);
+        line-height: 1.05;
+    }
+
+    .hero .hero-subtitulo {
+        margin: 12px 0 10px;
+    }
+
+    .hero .hero-descricao {
+        margin-bottom: 16px;
+    }
+
+    .hero .busca-inicial {
+        margin-top: 20px;
+    }
+
+    .hero .hero-buttons {
+        margin-top: 20px;
+    }
+}
+/* =========================================================
+   RESERVAS — POSICIONAMENTO DO CABEÇALHO
+   ========================================================= */
+
+.pagina-reservas .topo-interno {
+    position: relative;
+    top: auto;
+    background: var(--verde-900);
+}
+/* Cabeçalho compacto na página de reservas - Mobile */
+
+@media (max-width: 768px) {
+    .pagina-reservas .topo-interno {
+        padding: 10px 7%;
+    }
 }

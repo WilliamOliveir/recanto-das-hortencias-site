@@ -53,16 +53,13 @@
 
     <header class="topo">
 
-        <a class="logo" href="index.html"
-           aria-label="Sítio Recanto das Hortências - Início">
-
-            <img
-                src="assets/images/logo-recanto-hortencias.webp"
-                alt="Sítio Recanto das Hortências"
-                width="400"
-                height="267">
-
-        </a>
+        <div class="logo">
+    <a href="index.html" aria-label="Ir para o início">
+        <img src="assets/images/logo-recanto-hortencias.webp"
+             alt="Sítio Recanto das Hortências"
+             width="400" height="267">
+    </a>
+</div>
 
         <input type="checkbox"
                id="menu-abrir"
@@ -82,8 +79,8 @@
              aria-label="Menu principal">
 
             <a href="index.html">Início</a>
-            <a href="index.html#recanto">O Recanto</a>
-            <a href="galeria.html" aria-current="page">Galeria</a>
+            <a href="galeria.html" aria-current="page">Galeria de fotos</a>
+            <a href="index.html#estrutura">Espaços</a>
             <a href="index.html#comodidades">Comodidades</a>
             <a href="reservas.html">Reservas</a>
             <a href="perguntas-frequentes.html">Perguntas Frequentes</a>
@@ -588,49 +585,42 @@
 
     <!-- RODAPÉ -->
 
-    <footer class="galeria-rodape">
-
-        <img src="assets/images/logo-recanto-hortencias.webp"
-             alt="Sítio Recanto das Hortências"
-             width="400"
-             height="267"
-             loading="lazy">
-
-        <h2>Sítio Recanto das Hortências</h2>
-
-        <p>Juquitiba — São Paulo</p>
-
-        <nav aria-label="Menu do rodapé">
-
+    <footer class="footer">
+    <div class="footer-conteudo">
+        <div class="footer-marca">
+            <img src="assets/images/logo-recanto-hortencias.webp"
+                 alt="Sítio Recanto das Hortências" class="footer-logo"
+                 width="400" height="267" loading="lazy" decoding="async">
+            <p>
+                Um lugar para descansar, reunir quem você gosta
+                e aproveitar a natureza em Juquitiba.
+            </p>
+        </div>
+        <nav class="footer-links" aria-label="Links do rodapé">
             <a href="index.html">Início</a>
-
-            <a href="galeria.html"
-               aria-current="page">Galeria</a>
-
+            <a href="galeria.html">Galeria de fotos</a>
+            <a href="index.html#estrutura">Espaços</a>
+            <a href="index.html#comodidades">Comodidades</a>
             <a href="reservas.html">Reservas</a>
-
-            <a href="perguntas-frequentes.html">
-                Perguntas Frequentes
-            </a>
-
-            <a href="index.html#localizacao">
-                Localização
-            </a>
-
-            <a href="https://wa.me/5511910643715"
-               target="_blank"
-               rel="noopener noreferrer">
-                WhatsApp
-            </a>
-
+            <a href="perguntas-frequentes.html">Perguntas Frequentes</a>
+            <a href="index.html#localizacao">Localização</a>
         </nav>
-
-        <small>
-            Sítio Recanto das Hortências.
-            Todos os direitos reservados.
-        </small>
-
-    </footer>
+        <div class="footer-contato">
+            <strong>Fale conosco</strong>
+            <a href="https://wa.me/5511910643715?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20a%20disponibilidade%20do%20S%C3%ADtio%20Recanto%20das%20Hort%C3%AAncias."
+               target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a href="https://www.instagram.com/sitio.recanto.das.hortencias/"
+               target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://www.tiktok.com/@recanto.das.hortencias"
+               target="_blank" rel="noopener noreferrer">TikTok</a>
+            <span>Juquitiba • São Paulo</span>
+        </div>
+    </div>
+    <div class="footer-final">
+        <span>© 2026 Sítio Recanto das Hortências</span>
+        <a href="#inicio">Voltar ao topo ↑</a>
+    </div>
+</footer>
 
     <script src="script.js" defer></script>
 
