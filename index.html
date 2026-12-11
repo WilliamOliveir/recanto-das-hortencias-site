@@ -110,10 +110,108 @@
             <span class="hero-tag">Juquitiba • SP</span>
             <h1>Sítio Recanto das Hortências</h1>
             <p>Um lugar para descansar, reunir quem você gosta e aproveitar a natureza.</p>
-            <div class="hero-buttons">
-                <a href="reservas.html" class="btn-primary">Consultar datas e valores</a>
-                <a href="#recanto" class="btn-secondary">Conheça o Recanto</a>
+           <div class="busca-inicial">
+    <h2>Planeje sua estadia</h2>
+
+    <form id="busca-inicial-form"
+          action="reservas.html"
+          method="get">
+
+        <div class="busca-inicial-campos">
+
+            <div class="busca-campo">
+                <label for="busca-entrada">Entrada</label>
+                <input type="date"
+                       id="busca-entrada"
+                       name="entrada"
+                       required>
             </div>
+
+            <div class="busca-campo">
+                <label for="busca-saida">Saída</label>
+                <input type="date"
+                       id="busca-saida"
+                       name="saida"
+                       required>
+            </div>
+
+            <details class="busca-hospedes" id="busca-hospedes">
+                <summary>
+                    <span>Hóspedes</span>
+                    <strong id="busca-hospedes-resumo">
+                        2 adultos · 0 crianças
+                    </strong>
+                </summary>
+
+                <div class="busca-hospedes-painel">
+
+                    <div class="busca-hospede-item">
+                        <label for="busca-adultos">Adultos</label>
+                        <input type="number"
+                               id="busca-adultos"
+                               name="adultos"
+                               min="1" max="20" value="2"
+                               required>
+                    </div>
+
+                    <div class="busca-hospede-item">
+                        <label for="busca-criancas">
+                            Crianças de 6 anos ou mais
+                        </label>
+                        <input type="number"
+                               id="busca-criancas"
+                               name="criancas"
+                               min="0" max="19" value="0"
+                               required>
+                    </div>
+
+                    <div class="busca-hospede-item">
+                        <label for="busca-isentas">
+                            Crianças até 5 anos
+                        </label>
+                        <input type="number"
+                               id="busca-isentas"
+                               name="isentas"
+                               min="0" max="19" value="0"
+                               required>
+                    </div>
+
+                    <p class="busca-hospedes-nota">
+                        Crianças até 5 anos são isentas da tarifa,
+                        mas contam na capacidade da casa.
+                    </p>
+
+                    <button type="button"
+                            id="busca-hospedes-concluir">
+                        Concluir
+                    </button>
+
+                </div>
+            </details>
+
+            <button type="submit" class="busca-inicial-botao">
+                Consultar datas e valores
+            </button>
+
+        </div>
+
+        <p id="busca-inicial-aviso"
+           class="busca-inicial-aviso"
+           role="alert"
+           hidden></p>
+
+    </form>
+
+    <p class="busca-inicial-beneficios">
+        Uso exclusivo · Limpeza inclusa · Reserva direta
+    </p>
+</div>
+
+<div class="hero-buttons">
+    <a href="#recanto" class="btn-secondary">
+        Conheça o Recanto
+    </a>
+</div>
         </div>
     </section>
 
@@ -382,10 +480,6 @@
             </article>
         </div>
     </section>
-
-   ml
-
-html
 
 <section class="reserva-chamada" id="reservas">
     <div class="reserva-chamada-conteudo">

@@ -263,5 +263,40 @@
     } else {
         iniciarLightbox();
     }
+    /* Controle de fechamento do menu mobile */
 
+document.addEventListener('DOMContentLoaded', function () {
+    const menuCheck = document.getElementById('menu-abrir');
+    const menuPrincipal = document.getElementById('menu-principal');
+    const menuBotao = document.querySelector('.menu-botao');
+
+    if (!menuCheck || !menuPrincipal || !menuBotao) return;
+
+    // Fecha ao selecionar uma opção do menu
+    menuPrincipal.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+            menuCheck.checked = false;
+        });
+    });
+
+    // Fecha ao clicar fora do menu
+    document.addEventListener('pointerdown', function (event) {
+        if (
+            menuCheck.checked &&
+            !menuPrincipal.contains(event.target) &&
+            !menuBotao.contains(event.target) &&
+            event.target !== menuCheck
+        ) {
+            menuCheck.checked = false;
+        }
+    });
+
+    // Fecha ao pressionar Esc
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && menuCheck.checked) {
+            menuCheck.checked = false;
+            menuCheck.focus();
+        }
+    });
+});
 })();

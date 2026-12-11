@@ -562,9 +562,77 @@ var RSV_TOKEN = 'reserva-recanto-2027';
             if(typeof window.registrarEvento==='function')window.registrarEvento('consulta_reserva',{noites:r.diarias,pessoas:r.totalHospedes,valor_total:r.total,page_location:location.origin+location.pathname});
         });
     });
+
+    // Integração com o motor de busca da página inicial
+    function receberPesquisaInicial() {
+        const params = new URLSearchParams(window.location.search);
+
+        const campos = {
+            entrada: entrada,
+            saida: saida,
+            adultos: $('rsvAdultos'),
+            criancas: $('rsvCriancas'),
+            isentas: $('rsvCriancasIsentas')
+        };
+
+        // Mantém o funcionamento normal quando não há pesquisa
+        if (!Object.keys(campos).some(chave => params.has(chave))) {
+            return;
+        }
+
+        // Valida os parâmetros recebidos
+        const dadosValidos = Object.entries(campos).every(
+            ([chave, campo]) => {
+                const valor = params.get(chave);
+
+                if (valor === null) return false;
+
+                if (campo.type === 'date') {
+                    return valido(valor);
+                }
+
+                return Array.from(campo.options).some(
+                    opcao => opcao.value === valor
+                );
+            }
+        );
+
+        if (!dadosValidos) {
+            aviso(
+                'Revise sua consulta',
+                'Confira as datas e a quantidade de hóspedes.'
+            );
+            return;
+        }
+
+        // Preenche o formulário existente
+        Object.entries(campos).forEach(([chave, campo]) => {
+            campo.value = params.get(chave);
+        });
+
+        // Atualiza a data mínima de saída sem alterar a pesquisa
+        saida.min = adicionar(
+            entrada.value,
+            config.hospedagem.minimoDiarias
+        );
+
+        // Executa a consulta automaticamente
+        form.requestSubmit();
+
+        // Posiciona a página na área do resultado
+        $('rsvResultado').scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+        });
+    }
+
+    window.addEventListener(
+        'DOMContentLoaded',
+        receberPesquisaInicial,
+        { once: true }
+    );
+
 })();
 </script>
 
 <script src="script.js" defer></script>
-</body>
-</html>
