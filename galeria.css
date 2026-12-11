@@ -1,0 +1,554 @@
+
+/* =========================================================
+   GALERIA DE FOTOGRAFIAS
+   Sítio Recanto das Hortências
+   Versão 2.1
+   ========================================================= */
+
+.pagina-galeria {
+    background: var(--bege);
+}
+
+/* =========================================================
+   ABERTURA DA GALERIA
+   ========================================================= */
+
+.galeria-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 420px;
+    padding: 150px 6% 70px;
+
+    background-image:
+        linear-gradient(
+            rgba(20, 32, 20, .55),
+            rgba(20, 32, 20, .78)
+        ),
+        url("assets/images/casa-piscina.webp");
+
+    background-size: cover;
+    background-position: center;
+
+    text-align: center;
+    color: var(--branco);
+}
+
+.galeria-hero-conteudo {
+    position: relative;
+    max-width: 900px;
+    width: 100%;
+}
+
+.galeria-tag {
+    display: block;
+    margin-bottom: 18px;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--dourado-escuro);
+}
+
+.galeria-hero .galeria-tag {
+    color: var(--dourado);
+}
+
+.galeria-hero h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(38px, 6vw, 72px);
+    font-weight: 700;
+    line-height: 1.1;
+    margin: 0 0 20px;
+    color: var(--branco);
+}
+
+.galeria-hero p {
+    font-size: clamp(15px, 2vw, 19px);
+    line-height: 1.6;
+    color: rgba(255, 255, 255, .9);
+}
+
+/* =========================================================
+   FILTROS POR AMBIENTE
+   ========================================================= */
+
+.galeria-filtros {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 35px 5% 25px;
+}
+
+.galeria-filtro {
+    padding: 12px 24px;
+
+    border: 1px solid rgba(48, 69, 45, .2);
+    border-radius: 30px;
+
+    background: transparent;
+    color: var(--verde-700);
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background .25s ease,
+        color .25s ease,
+        border-color .25s ease;
+}
+
+.galeria-filtro:hover {
+    background: var(--bege-2);
+    border-color: var(--verde-700);
+}
+
+.galeria-filtro.ativo {
+    background: var(--verde-700);
+    border-color: var(--verde-700);
+    color: var(--branco);
+}
+
+.galeria-filtro:focus-visible {
+    outline: 3px solid var(--dourado-escuro);
+    outline-offset: 4px;
+}
+
+/* =========================================================
+   COLEÇÃO DE FOTOGRAFIAS
+   ========================================================= */
+
+.galeria-colecao {
+    width: 92%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 15px 0 65px;
+}
+
+.galeria-grupo {
+    margin-bottom: 65px;
+}
+
+.galeria-grupo:last-child {
+    margin-bottom: 0;
+}
+
+.galeria-grupo[hidden] {
+    display: none !important;
+}
+
+/* Títulos dos ambientes */
+
+.galeria-grupo-titulo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    margin-bottom: 22px;
+    padding-bottom: 15px;
+
+    border-bottom: 1px solid rgba(48, 69, 45, .15);
+}
+
+.galeria-grupo-titulo span {
+    font-family: Georgia, serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--dourado-escuro);
+}
+
+.galeria-grupo-titulo h2 {
+    margin: 0;
+
+    font-family: Georgia, serif;
+    font-size: clamp(25px, 3vw, 38px);
+    font-weight: 700;
+    color: var(--verde-900);
+}
+
+/* =========================================================
+   COMPOSIÇÃO EDITORIAL
+   ========================================================= */
+
+.galeria-grid {
+    display: grid;
+
+    grid-template-columns: 1.65fr 1fr;
+    grid-template-rows: repeat(3, 190px);
+
+    gap: 12px;
+}
+
+.galeria-foto {
+    position: relative;
+    display: block;
+
+    min-width: 0;
+    min-height: 0;
+
+    overflow: hidden;
+    border-radius: 10px;
+
+    background: var(--bege-2);
+
+    text-decoration: none;
+    cursor: zoom-in;
+}
+
+.galeria-foto-principal {
+    grid-column: 1;
+    grid-row: 1 / 4;
+}
+
+.galeria-foto img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    transition:
+        transform .55s ease,
+        filter .35s ease;
+}
+
+/* Alterna a posição da fotografia principal */
+
+.galeria-grupo:nth-child(even) .galeria-grid {
+    grid-template-columns: 1fr 1.65fr;
+}
+
+.galeria-grupo:nth-child(even)
+.galeria-foto-principal {
+    grid-column: 2;
+    grid-row: 1 / 4;
+}
+
+/* Efeito visual ao passar o mouse */
+
+.galeria-foto::after {
+    content: "+";
+
+    position: absolute;
+    right: 18px;
+    bottom: 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+
+    border: 1px solid rgba(255, 255, 255, .7);
+    border-radius: 50%;
+
+    background: rgba(31, 45, 31, .65);
+    color: var(--branco);
+
+    font-size: 25px;
+    font-weight: 300;
+
+    opacity: 0;
+    transform: translateY(8px);
+
+    transition:
+        opacity .3s ease,
+        transform .3s ease;
+
+    pointer-events: none;
+}
+
+@media (hover: hover) {
+
+    .galeria-foto:hover img {
+        transform: scale(1.045);
+        filter: brightness(.9);
+    }
+
+    .galeria-foto:hover::after {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+.galeria-foto:focus-visible {
+    outline: 3px solid var(--dourado-escuro);
+    outline-offset: 4px;
+}
+
+.galeria-foto:focus-visible::after {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =========================================================
+   CONVITE PARA RESERVA
+   ========================================================= */
+
+.galeria-reserva {
+    padding: 80px 6%;
+    text-align: center;
+    background: var(--bege-2);
+}
+
+.galeria-reserva h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 4vw, 48px);
+    color: var(--verde-900);
+    margin: 0 0 18px;
+}
+
+.galeria-reserva p {
+    color: var(--texto-suave);
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 28px;
+}
+
+.galeria-reserva-botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 17px 30px;
+    border-radius: 8px;
+
+    background: var(--dourado);
+    color: var(--verde-900);
+
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+
+    transition:
+        background .25s ease,
+        transform .25s ease;
+}
+
+.galeria-reserva-botao:hover {
+    background: #f3dca5;
+    transform: translateY(-2px);
+}
+
+/* =========================================================
+   RODAPÉ
+   ========================================================= */
+
+.galeria-rodape {
+    padding: 45px 6% 30px;
+
+    background: var(--verde-900);
+    color: var(--branco);
+
+    text-align: center;
+}
+
+.galeria-rodape img {
+    display: block;
+    width: 140px;
+    height: auto;
+    margin: 0 auto 20px;
+}
+
+.galeria-rodape h2 {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    margin-bottom: 10px;
+    color: var(--branco);
+}
+
+.galeria-rodape p {
+    color: rgba(255, 255, 255, .8);
+    font-size: 14px;
+}
+
+.galeria-rodape nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+
+    margin: 30px auto;
+}
+
+.galeria-rodape nav a {
+    color: var(--branco);
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.galeria-rodape nav a:hover {
+    color: var(--dourado);
+}
+
+.galeria-rodape small {
+    display: block;
+    padding-top: 25px;
+
+    border-top: 1px solid rgba(255, 255, 255, .15);
+
+    color: rgba(255, 255, 255, .65);
+    font-size: 12px;
+}
+
+/* =========================================================
+   TABLETS
+   ========================================================= */
+
+@media (max-width: 1024px) {
+
+    .galeria-hero {
+        min-height: 350px;
+    }
+
+    .galeria-grid {
+        grid-template-rows: repeat(3, 150px);
+    }
+
+    .galeria-grupo {
+        margin-bottom: 45px;
+    }
+
+    .galeria-filtro {
+        padding: 10px 18px;
+        font-size: 13px;
+    }
+
+}
+
+/* =========================================================
+   CELULARES
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    .galeria-hero {
+        min-height: 300px;
+        padding: 120px 5% 45px;
+    }
+
+    .galeria-hero h1 {
+        font-size: 38px;
+    }
+
+    .galeria-hero p {
+        font-size: 14px;
+    }
+
+    .galeria-tag {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .galeria-filtros {
+        gap: 8px;
+        padding: 25px 4% 20px;
+    }
+
+    .galeria-filtro {
+        padding: 9px 15px;
+        font-size: 12px;
+    }
+
+    .galeria-colecao {
+        width: 92%;
+        padding: 10px 0 40px;
+    }
+
+    .galeria-grupo {
+        margin-bottom: 38px;
+    }
+
+    .galeria-grupo-titulo {
+        gap: 10px;
+        margin-bottom: 15px;
+        padding-bottom: 12px;
+    }
+
+    .galeria-grupo-titulo h2 {
+        font-size: 25px;
+    }
+
+    .galeria-grupo-titulo span {
+        font-size: 16px;
+    }
+
+    .galeria-grid,
+    .galeria-grupo:nth-child(even) .galeria-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-rows: auto auto;
+        gap: 7px;
+    }
+
+    .galeria-foto-principal,
+    .galeria-grupo:nth-child(even)
+    .galeria-foto-principal {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        aspect-ratio: 4 / 3;
+    }
+
+    .galeria-foto:not(.galeria-foto-principal) {
+        aspect-ratio: 1 / 1;
+    }
+
+    .galeria-foto {
+        border-radius: 7px;
+    }
+
+    .galeria-foto::after {
+        display: none;
+    }
+
+    .galeria-reserva {
+        padding: 50px 6%;
+    }
+
+    .galeria-reserva p {
+        font-size: 14px;
+    }
+
+    .galeria-reserva-botao {
+        width: 100%;
+        max-width: 350px;
+        font-size: 14px;
+    }
+
+    .galeria-rodape nav {
+        gap: 15px;
+    }
+
+}
+
+/* =========================================================
+   ACESSIBILIDADE
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .galeria-foto img,
+    .galeria-foto::after,
+    .galeria-filtro,
+    .galeria-reserva-botao {
+        transition: none;
+    }
+
+    .galeria-foto:hover img {
+        transform: none;
+    }
+
+}

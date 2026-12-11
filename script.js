@@ -59,7 +59,9 @@
 
     function iniciarLightbox() {
 
-        var todasAsCartas = document.querySelectorAll(".espaco-cartas .carta");
+        var todasAsCartas = document.querySelectorAll(
+            ".espaco-cartas .carta, .galeria-foto img"
+        );
 
         if (!todasAsCartas.length) {
             return;
@@ -148,9 +150,21 @@
 
         function abrirNoIndice(indice) {
 
-            indiceAtual = indice;
+    var imagemSelecionada = todasAsCartas[indice];
 
-            elementoComFoco = document.activeElement;
+    galeria = Array.from(todasAsCartas).filter(function (imagem) {
+
+        return !imagem.closest(".galeria-grupo[hidden]");
+
+    });
+
+    indiceAtual = galeria.indexOf(imagemSelecionada);
+
+    if (indiceAtual === -1) {
+        return;
+    }
+
+    elementoComFoco = document.activeElement;
 
             mostrarImagem();
 
@@ -161,30 +175,43 @@
             botaoFechar.focus();
         }
 
-        galeria.forEach(function (imagem, indice) {
+        /* Torna a foto alcançável por Tab e anuncia a ação */
+           
+        todasAsCartas.forEach(function (imagem, indice) {
 
-            /* Torna a foto alcançável por Tab e anuncia a ação */
-            imagem.setAttribute("tabindex", "0");
-            imagem.setAttribute("role", "button");
-            imagem.setAttribute(
+            var link = imagem.closest("a.galeria-foto");
+            var acionador = link || imagem;
+
+            if (!link) {
+                acionador.setAttribute("tabindex", "0");
+                acionador.setAttribute("role", "button");
+            }
+
+            acionador.setAttribute(
                 "aria-label",
                 "Ampliar foto: " + (imagem.alt || "espaço do Recanto")
             );
 
-            imagem.addEventListener("click", function () {
+            acionador.setAttribute("aria-haspopup", "dialog");
+
+            acionador.addEventListener("click", function (evento) {
+
+                evento.preventDefault();
+
                 abrirNoIndice(indice);
             });
+            acionador.addEventListener("keydown", function (evento) {
 
-            imagem.addEventListener("keydown", function (evento) {
-
-                if (evento.key === "Enter" || evento.key === " " || evento.key === "Spacebar") {
+                if (
+                    evento.key === "Enter" ||
+                    evento.key === " " ||
+                    evento.key === "Spacebar"
+                ) {
                     evento.preventDefault();
                     abrirNoIndice(indice);
                 }
             });
         });
-
-
         /* ---------- fecha o lightbox ---------- */
 
         function fecharLightbox() {
@@ -828,5 +855,54 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
 })();
+
+/* =========================================================
+   GALERIA — FILTROS POR AMBIENTE
+   Versão 2.1
+   ========================================================= */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const filtros = document.querySelectorAll(".galeria-filtro");
+    const grupos = document.querySelectorAll(".galeria-grupo");
+
+    // Executa somente na página da galeria.
+    if (!filtros.length || !grupos.length) {
+        return;
+    }
+
+    filtros.forEach(function (botao) {
+
+        botao.addEventListener("click", function () {
+
+            const categoria = botao.dataset.filtro;
+
+            // Atualiza o filtro selecionado.
+            filtros.forEach(function (filtro) {
+
+                filtro.classList.remove("ativo");
+                filtro.setAttribute("aria-pressed", "false");
+
+            });
+
+            botao.classList.add("ativo");
+            botao.setAttribute("aria-pressed", "true");
+
+            // Exibe somente os ambientes correspondentes.
+            grupos.forEach(function (grupo) {
+
+                const exibir =
+                    categoria === "todas" ||
+                    grupo.dataset.categoria === categoria;
+
+                grupo.hidden = !exibir;
+
+            });
+
+        });
+
+    });
+
+});
 
 })();
