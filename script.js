@@ -299,4 +299,534 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 });
+
+/* =========================================================
+   CARROSSEL SAZONAL INFINITO
+   Versão 2.1
+   ========================================================= */
+
+(() => {
+
+    "use strict";
+
+    function inicializarCarrosselSazonal() {
+
+        const secao = document.querySelector(".datas-especiais");
+
+        if (!secao) return;
+
+        const trilho = secao.querySelector(".banners-sazonais");
+        const anterior = secao.querySelector(".carrossel-anterior");
+        const proximo = secao.querySelector(".carrossel-proximo");
+        const indicadores = secao.querySelector(".carrossel-indicadores");
+        const pausa = secao.querySelector(".carrossel-pausa");
+
+        if (!trilho || !anterior || !proximo ||
+            !indicadores || !pausa) return;
+
+        if (trilho.dataset.inicializado === "true") return;
+
+        const originais = Array.from(
+            trilho.querySelectorAll(".banner-sazonal")
+        );
+
+        const total = originais.length;
+
+        if (total < 2) return;
+
+        trilho.dataset.inicializado = "true";
+
+        const INTERVALO = 5000;
+
+        const movimentoReduzido = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        );
+
+        let pausado = movimentoReduzido.matches;
+        let mouseSobre = false;
+        let focoInterno = false;
+        let interagindo = false;
+        let visivel = true;
+        let temporizador = null;
+        let fimRolagem = null;
+        let indiceAtual = 0;
+        let reposicionando = false;
+
+        /* 1. Criar cópias nas extremidades */
+
+        function criarCopia(banner, indice) {
+
+            const copia = banner.cloneNode(true);
+
+            copia.dataset.indice = String(indice);
+            copia.dataset.clone = "true";
+
+            copia.setAttribute("aria-hidden", "true");
+            copia.setAttribute("tabindex", "-1");
+
+            return copia;
+        }
+
+        const copiasAntes = document.createDocumentFragment();
+        const copiasDepois = document.createDocumentFragment();
+
+        originais.forEach((banner, indice) => {
+
+            banner.dataset.indice = String(indice);
+
+            copiasAntes.appendChild(
+                criarCopia(banner, indice)
+            );
+
+            copiasDepois.appendChild(
+                criarCopia(banner, indice)
+            );
+
+        });
+
+        trilho.prepend(copiasAntes);
+        trilho.append(copiasDepois);
+
+        const banners = Array.from(trilho.children);
+
+        /* 2. Identificar posições */
+
+        function posicaoDoBanner(banner) {
+
+            return banner.getBoundingClientRect().left
+                - trilho.getBoundingClientRect().left
+                + trilho.scrollLeft
+                - trilho.clientLeft;
+        }
+
+        function obterPosicaoAtual() {
+
+            let maisProximo = 0;
+            let menorDistancia = Infinity;
+
+            banners.forEach((banner, indice) => {
+
+                const distancia = Math.abs(
+                    posicaoDoBanner(banner) - trilho.scrollLeft
+                );
+
+                if (distancia < menorDistancia) {
+
+                    menorDistancia = distancia;
+                    maisProximo = indice;
+
+                }
+
+            });
+
+            return maisProximo;
+        }
+
+        function irPara(posicao, animar = true) {
+
+            const banner = banners[posicao];
+
+            if (!banner) return;
+
+            trilho.scrollTo({
+                left: posicaoDoBanner(banner),
+                behavior: animar && !movimentoReduzido.matches
+                    ? "smooth"
+                    : "instant"
+            });
+
+        }
+
+        /* 3. Indicadores de navegação */
+
+        indicadores.replaceChildren();
+
+        const botoes = originais.map((banner, indice) => {
+
+            const botao = document.createElement("button");
+
+            const titulo = banner.querySelector("h3");
+
+            botao.type = "button";
+            botao.className = "carrossel-indicador";
+
+            botao.setAttribute(
+                "aria-label",
+                `Exibir ${titulo ? titulo.textContent : indice + 1}`
+            );
+
+            botao.addEventListener("click", () => {
+
+                normalizarPosicao();
+
+                irPara(total + indice);
+
+                reiniciarAutomatico();
+
+            });
+
+            indicadores.appendChild(botao);
+
+            return botao;
+
+        });
+
+        function atualizarIndicadores(indice) {
+
+            indiceAtual = indice;
+
+            botoes.forEach((botao, i) => {
+
+                const ativo = i === indice;
+
+                botao.classList.toggle("ativo", ativo);
+
+                if (ativo) {
+
+                    botao.setAttribute("aria-current", "true");
+
+                } else {
+
+                    botao.removeAttribute("aria-current");
+
+                }
+
+            });
+
+        }
+
+        /* 4. Normalizar o movimento infinito */
+
+        function normalizarPosicao() {
+
+            const posicao = obterPosicaoAtual();
+
+            const indice = Number(
+                banners[posicao].dataset.indice
+            );
+
+            if (posicao < total || posicao >= total * 2) {
+
+                reposicionando = true;
+
+                irPara(total + indice, false);
+
+                reposicionando = false;
+
+            }
+
+            atualizarIndicadores(indice);
+
+        }
+
+        /* 5. Avançar e retroceder */
+
+        function movimentar(direcao) {
+
+            normalizarPosicao();
+
+            const posicao = obterPosicaoAtual();
+
+            irPara(posicao + direcao);
+
+        }
+
+        anterior.addEventListener("click", () => {
+
+            movimentar(-1);
+
+            reiniciarAutomatico();
+
+        });
+
+        proximo.addEventListener("click", () => {
+
+            movimentar(1);
+
+            reiniciarAutomatico();
+
+        });
+
+        /* 6. Detectar o final da rolagem */
+
+        trilho.addEventListener("scroll", () => {
+
+            if (reposicionando) return;
+
+            clearTimeout(fimRolagem);
+
+            const posicao = obterPosicaoAtual();
+
+            atualizarIndicadores(
+                Number(banners[posicao].dataset.indice)
+            );
+
+            fimRolagem = setTimeout(() => {
+
+                if (!interagindo) {
+
+                    normalizarPosicao();
+
+                }
+
+            }, 180);
+
+        }, { passive: true });
+
+        /* 7. Reprodução automática */
+
+        function pararAutomatico() {
+
+            clearInterval(temporizador);
+
+            temporizador = null;
+
+        }
+
+        function iniciarAutomatico() {
+
+            pararAutomatico();
+
+            if (
+                pausado ||
+                mouseSobre ||
+                focoInterno ||
+                interagindo ||
+                !visivel ||
+                document.hidden ||
+                movimentoReduzido.matches
+            ) return;
+
+            temporizador = setInterval(() => {
+
+                movimentar(1);
+
+            }, INTERVALO);
+
+        }
+
+        function reiniciarAutomatico() {
+
+            pararAutomatico();
+
+            iniciarAutomatico();
+
+        }
+
+        /* 8. Botão de pausa */
+
+        function atualizarBotaoPausa() {
+
+            pausa.textContent = pausado
+                ? "Reproduzir"
+                : "Pausar";
+
+            pausa.setAttribute(
+                "aria-label",
+                pausado
+                    ? "Iniciar reprodução automática"
+                    : "Pausar reprodução automática"
+            );
+
+        }
+
+        pausa.addEventListener("click", () => {
+
+            pausado = !pausado;
+
+            atualizarBotaoPausa();
+
+            reiniciarAutomatico();
+
+        });
+
+        /* 9. Pausar durante a interação */
+
+        secao.addEventListener("mouseenter", () => {
+
+            mouseSobre = true;
+
+            pararAutomatico();
+
+        });
+
+        secao.addEventListener("mouseleave", () => {
+
+            mouseSobre = false;
+
+            iniciarAutomatico();
+
+        });
+
+        secao.addEventListener("focusin", () => {
+
+            focoInterno = true;
+
+            pararAutomatico();
+
+        });
+
+        secao.addEventListener("focusout", evento => {
+
+            if (!secao.contains(evento.relatedTarget)) {
+
+                focoInterno = false;
+
+                iniciarAutomatico();
+
+            }
+
+        });
+
+        trilho.addEventListener("pointerdown", () => {
+
+            interagindo = true;
+
+            pararAutomatico();
+
+        });
+
+        function finalizarInteracao() {
+
+            if (!interagindo) return;
+
+            interagindo = false;
+
+            clearTimeout(fimRolagem);
+
+            fimRolagem = setTimeout(() => {
+
+                normalizarPosicao();
+
+                iniciarAutomatico();
+
+            }, 250);
+
+        }
+
+        window.addEventListener(
+            "pointerup",
+            finalizarInteracao
+        );
+
+        window.addEventListener(
+            "pointercancel",
+            finalizarInteracao
+        );
+
+        /* 10. Navegação pelo teclado */
+
+        trilho.addEventListener("keydown", evento => {
+
+            if (evento.key === "ArrowRight") {
+
+                evento.preventDefault();
+
+                movimentar(1);
+
+            }
+
+            if (evento.key === "ArrowLeft") {
+
+                evento.preventDefault();
+
+                movimentar(-1);
+
+            }
+
+        });
+
+        /* 11. Visibilidade e desempenho */
+
+        document.addEventListener(
+            "visibilitychange",
+            reiniciarAutomatico
+        );
+
+        if ("IntersectionObserver" in window) {
+
+            const observador = new IntersectionObserver(
+                entradas => {
+
+                    visivel = entradas[0].isIntersecting;
+
+                    reiniciarAutomatico();
+
+                },
+                { threshold: 0.15 }
+            );
+
+            observador.observe(trilho);
+
+        }
+
+        /* 12. Ajuste após redimensionamento */
+
+        let ajusteTela;
+
+        window.addEventListener("resize", () => {
+
+            clearTimeout(ajusteTela);
+
+            ajusteTela = setTimeout(() => {
+
+                irPara(total + indiceAtual, false);
+
+            }, 150);
+
+        });
+
+        movimentoReduzido.addEventListener("change", () => {
+
+            pausado = movimentoReduzido.matches;
+
+            atualizarBotaoPausa();
+
+            reiniciarAutomatico();
+
+        });
+
+        /* 13. Inicialização */
+
+        atualizarBotaoPausa();
+
+        if (movimentoReduzido.matches) {
+
+            pausa.disabled = true;
+
+        }
+
+        movimentoReduzido.addEventListener("change", () => {
+
+            pausa.disabled = movimentoReduzido.matches;
+
+        });
+
+        requestAnimationFrame(() => {
+
+            irPara(total, false);
+
+            atualizarIndicadores(0);
+
+            iniciarAutomatico();
+
+        });
+
+    }
+
+    if (document.readyState === "loading") {
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            inicializarCarrosselSazonal
+        );
+
+    } else {
+
+        inicializarCarrosselSazonal();
+
+    }
+
+})();
+
 })();

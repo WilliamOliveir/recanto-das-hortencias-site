@@ -3919,3 +3919,480 @@ body.lightbox-aberto {
         display: none;
     }
 }
+
+/* =========================================================
+   DATAS ESPECIAIS — CARROSSEL PROMOCIONAL
+   Versão 2.1
+   ========================================================= */
+
+.datas-especiais {
+    width: 100%;
+    padding: 65px 5% 45px;
+    background: var(--bege);
+    overflow: hidden;
+}
+
+/* Cabeçalho da seção */
+
+.datas-especiais-cabecalho {
+    max-width: 850px;
+    margin: 0 auto 35px;
+    text-align: center;
+}
+
+.datas-especiais-tag {
+    display: block;
+    margin-bottom: 12px;
+    color: var(--dourado-escuro);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.datas-especiais-cabecalho h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 4vw, 46px);
+    color: var(--verde-900);
+    margin-bottom: 15px;
+}
+
+.datas-especiais-cabecalho p {
+    color: var(--texto-suave);
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* Estrutura horizontal */
+
+.banners-sazonais {
+    display: flex;
+    gap: 22px;
+    max-width: 1350px;
+    margin: 0 auto;
+    padding: 8px 0 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.banners-sazonais::-webkit-scrollbar {
+    display: none;
+}
+
+/* Estrutura individual dos banners */
+
+.banner-sazonal {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    flex: 0 0 calc((100% - 44px) / 3);
+    min-width: 0;
+    min-height: 440px;
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: 14px;
+    background-color: var(--verde-900);
+    background-size: cover;
+    background-position: center;
+    text-decoration: none;
+    color: #ffffff;
+    scroll-snap-align: start;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .15);
+    transition: box-shadow .3s ease;
+}
+
+/* Camada escura sobre as fotografias */
+
+.banner-sazonal::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+        180deg,
+        rgba(15, 25, 15, .08) 0%,
+        rgba(15, 25, 15, .48) 30%,
+        rgba(15, 25, 15, .88) 70%,
+        rgba(15, 25, 15, .97) 100%
+    );
+}
+
+.banner-sazonal:hover {
+    box-shadow: 0 12px 25px rgba(0, 0, 0, .25);
+}
+
+.banner-sazonal:focus-visible {
+    outline: 3px solid var(--dourado-escuro);
+    outline-offset: 3px;
+}
+
+/* Fotografias das campanhas */
+
+.banner-carnaval {
+    background-image: url("assets/images/piscina4.webp");
+}
+
+.banner-pascoa {
+    background-image: url("assets/images/cozinhacaipira3.webp");
+}
+
+.banner-corpus-christi {
+    background-image: url("assets/images/rio2.webp");
+}
+
+.banner-natal {
+    background-image: url("assets/images/areadeconvivencia4.webp");
+}
+
+.banner-reveillon {
+    background-image: url("assets/images/pordosol-piscina.webp");
+}
+
+/* Conteúdo dos banners */
+
+.banner-sazonal-conteudo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    padding: 26px;
+}
+
+.banner-periodo {
+    color: var(--dourado);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.banner-sazonal h3 {
+    font-family: Georgia, serif;
+    font-size: clamp(27px, 3vw, 38px);
+    color: #ffffff;
+    margin: 0 0 8px;
+    line-height: 1.15;
+}
+
+.banner-sazonal p {
+    color: rgba(255, 255, 255, .9);
+    font-size: 13px;
+    margin: 0 0 24px;
+}
+
+.banner-a-partir {
+    font-size: 13px;
+    color: #ffffff;
+}
+
+.banner-preco {
+    display: block;
+    font-family: Georgia, serif;
+    font-size: clamp(38px, 4vw, 52px);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--dourado);
+}
+
+.banner-unidade {
+    color: #ffffff;
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+.banner-sazonal small {
+    color: rgba(255, 255, 255, .85);
+    font-size: 11px;
+    line-height: 1.5;
+    margin-top: 10px;
+}
+
+.banner-cta {
+    display: block;
+    width: 100%;
+    padding: 14px 10px;
+    margin-top: 22px;
+    border-radius: 7px;
+    background: var(--dourado);
+    color: var(--verde-900);
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    transition: background .3s ease;
+}
+
+.banner-sazonal:hover .banner-cta {
+    background: #f3dca5;
+}
+
+/* Observação comercial */
+
+.datas-especiais-observacao {
+    max-width: 900px;
+    margin: 15px auto 0;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--texto-suave);
+}
+
+/* Corrige a sobreposição dos destaques */
+
+.datas-especiais + .destaques {
+    margin-top: 25px;
+}
+
+/* Tablets */
+
+@media (max-width: 1024px) {
+
+    .banner-sazonal {
+        flex-basis: calc((100% - 22px) / 2);
+        min-height: 420px;
+    }
+
+}
+
+/* Celulares */
+
+@media (max-width: 600px) {
+
+    .datas-especiais {
+        padding: 45px 5% 30px;
+    }
+
+    .datas-especiais-cabecalho {
+        margin-bottom: 24px;
+    }
+
+    .datas-especiais-cabecalho p {
+        font-size: 14px;
+    }
+
+    .banners-sazonais {
+        gap: 14px;
+    }
+
+    .banner-sazonal {
+        flex-basis: 85%;
+        min-height: 420px;
+    }
+
+    .banner-sazonal-conteudo {
+        padding: 22px;
+    }
+
+    .banner-preco {
+        font-size: 44px;
+    }
+
+    .banner-sazonal h3 {
+        font-size: 32px;
+    }
+
+}
+
+/* Acessibilidade */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .banner-sazonal,
+    .banner-cta {
+        transition: none;
+    }
+
+}
+
+/* =========================================================
+   CONTROLES DO CARROSSEL SAZONAL
+   Versão 2.1
+   ========================================================= */
+
+.carrossel-sazonal {
+    position: relative;
+    max-width: 1450px;
+    margin: 0 auto;
+    padding: 0 50px;
+}
+
+/* Setas de navegação */
+
+.carrossel-seta {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+    padding: 0;
+
+    border: 1px solid rgba(48, 69, 45, .15);
+    border-radius: 50%;
+
+    background: var(--branco);
+    color: var(--verde-900);
+
+    font-size: 19px;
+    cursor: pointer;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, .12);
+
+    transition:
+        background .25s ease,
+        color .25s ease,
+        box-shadow .25s ease;
+}
+
+.carrossel-anterior {
+    left: 0;
+}
+
+.carrossel-proximo {
+    right: 0;
+}
+
+.carrossel-seta:hover {
+    background: var(--verde-700);
+    color: var(--branco);
+    box-shadow: 0 5px 18px rgba(0, 0, 0, .2);
+}
+
+/* Controles inferiores */
+
+.carrossel-controles {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin: 8px auto 20px;
+}
+
+/* Indicadores de posição */
+
+.carrossel-indicadores {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.carrossel-indicador {
+    position: relative;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.carrossel-indicador::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: 9px;
+    height: 9px;
+    border-radius: 20px;
+    background: #c9c7bd;
+
+    transition:
+        width .25s ease,
+        background .25s ease;
+}
+
+.carrossel-indicador.ativo::before {
+    width: 24px;
+    background: var(--verde-700);
+}
+
+.carrossel-indicador:hover::before {
+    background: var(--verde-600);
+}
+
+/* Controle de reprodução automática */
+
+.carrossel-pausa {
+    padding: 7px 14px;
+    border: 1px solid rgba(48, 69, 45, .25);
+    border-radius: 20px;
+    background: transparent;
+    color: var(--verde-700);
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+
+    transition:
+        background .25s ease,
+        color .25s ease;
+}
+
+.carrossel-pausa:hover {
+    background: var(--verde-700);
+    color: var(--branco);
+}
+
+/* Navegação por teclado */
+
+.carrossel-seta:focus-visible,
+.carrossel-indicador:focus-visible,
+.carrossel-pausa:focus-visible {
+    outline: 3px solid var(--dourado-escuro);
+    outline-offset: 4px;
+}
+
+/* Tablets */
+
+@media (max-width: 1024px) {
+
+    .carrossel-sazonal {
+        padding: 0 44px;
+    }
+
+    .carrossel-seta {
+        width: 36px;
+        height: 36px;
+        font-size: 16px;
+    }
+
+}
+
+/* Celulares */
+
+@media (max-width: 600px) {
+
+    .carrossel-sazonal {
+        padding: 0;
+    }
+
+    .carrossel-seta {
+        display: none;
+    }
+
+    .carrossel-controles {
+        gap: 12px;
+        margin-top: 5px;
+    }
+
+}
+
+/* Acessibilidade */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .carrossel-seta,
+    .carrossel-indicador::before,
+    .carrossel-pausa {
+        transition: none;
+    }
+
+}
