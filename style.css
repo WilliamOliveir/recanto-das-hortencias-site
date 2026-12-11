@@ -3828,3 +3828,94 @@ body.lightbox-aberto {
         transform: translateY(-8px) rotate(-45deg);
     }
 }
+/* ========================================
+   BOTÃO FLUTUANTE DO WHATSAPP
+   ======================================== */
+
+.whatsapp-flutuante {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 900;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 14px 22px;
+    background: #168643;
+    color: #ffffff;
+    border-radius: 50px;
+    text-decoration: none;
+
+    box-shadow: 0 6px 24px rgba(0, 0, 0, .22);
+    transition: background .2s ease,
+                transform .2s ease,
+                box-shadow .2s ease;
+}
+
+.whatsapp-flutuante:hover {
+    background: #116e36;
+    color: #ffffff;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, .28);
+}
+
+.whatsapp-icone {
+    display: block;
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+}
+
+.whatsapp-flutuante-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.whatsapp-flutuante-texto strong {
+    font-size: 15px;
+    line-height: 1.2;
+}
+
+.whatsapp-flutuante-texto small {
+    font-size: 11px;
+    line-height: 1.2;
+}
+
+.whatsapp-flutuante:focus-visible {
+    outline: 3px solid #e7c985;
+    outline-offset: 4px;
+}
+
+/* Versão compacta para celulares */
+
+@media (max-width: 768px) {
+
+    .whatsapp-flutuante {
+        right: 16px;
+        bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+        width: 56px;
+        height: 56px;
+        padding: 0;
+        justify-content: center;
+        border-radius: 50%;
+    }
+
+    .whatsapp-flutuante-texto {
+        display: none;
+    }
+
+    .whatsapp-icone {
+        width: 29px;
+        height: 29px;
+    }
+}
+/* Evita sobreposição do WhatsApp na reserva mobile */
+
+@media (max-width: 768px) {
+    .pagina-reservas .whatsapp-flutuante {
+        display: none;
+    }
+}
