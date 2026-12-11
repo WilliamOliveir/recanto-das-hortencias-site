@@ -209,8 +209,7 @@
                     <li>A partir de 3 diárias há desconto, que cresce com o número de noites. O desconto vale para diárias convencionais e de final de semana.</li>
                     <li>Crianças até 5 anos são isentas da tarifa, mas contam na capacidade. A partir de 6 anos, entram normalmente.</li>
                     <li>A limpeza final está incluída no valor da hospedagem.</li>
-                    <li>Natal e Réveillon possuem pacotes com valores fixos, independentemente da quantidade de hóspedes.</li>
-                    <li>O pacote de Carnaval possui valor proporcional à quantidade de hóspedes pagantes, com cobrança mínima equivalente a 10 pessoas.</li>
+                    <li>Carnaval, Natal e Réveillon possuem pacotes com valores fixos, independentemente da quantidade de hóspedes, respeitando a capacidade máxima de 20 pessoas.</li>
                     <li>Os pacotes especiais exigem a contratação do período completo e não possuem descontos progressivos.</li>
                     <li>Feriados têm cobrança mínima equivalente a 10 hóspedes, mesmo para grupos menores. A contratação mínima é de 2 hóspedes pagantes. A casa acomoda até 20 pessoas, incluindo crianças isentas.</li>
                 </ul>
@@ -243,7 +242,7 @@
         <div>
             <h3>Direito de arrependimento</h3>
             <ul class="rsv-lista">
-                <li>Nas contratações à distância, o direito de arrependimento poderá ser exercido no prazo legal de 7 dias corridos, com devolução integral e imediata dos valores pagos, conforme a legislação aplicável.</li>
+                <li>Nas contratações à distância, o direito de desistência da compra poderá ser exercido no prazo legal de 7 dias corridos, com devolução integral e imediata dos valores pagos, conforme a legislação aplicável.</li>
             </ul>
 
             <h3>Hospedagens convencionais</h3>
@@ -563,68 +562,116 @@ var RSV_TOKEN = 'reserva-recanto-2027';
         });
     });
 
-    // Integração com o motor de busca da página inicial
-    function receberPesquisaInicial() {
-        const params = new URLSearchParams(window.location.search);
+   
+// Integração com a busca inicial e os banners promocionais
+function receberPesquisaInicial() {
 
-        const campos = {
-            entrada: entrada,
-            saida: saida,
-            adultos: $('rsvAdultos'),
-            criancas: $('rsvCriancas'),
-            isentas: $('rsvCriancasIsentas')
-        };
+    const params = new URLSearchParams(window.location.search);
 
-        // Mantém o funcionamento normal quando não há pesquisa
-        if (!Object.keys(campos).some(chave => params.has(chave))) {
-            return;
-        }
+    const campos = {
+        entrada: entrada,
+        saida: saida,
+        adultos: $('rsvAdultos'),
+        criancas: $('rsvCriancas'),
+        isentas: $('rsvCriancasIsentas')
+    };
 
-        // Valida os parâmetros recebidos
-        const dadosValidos = Object.entries(campos).every(
-            ([chave, campo]) => {
-                const valor = params.get(chave);
+    // Acesso normal à página de reservas
+    if (!Object.keys(campos).some(chave => params.has(chave))) {
+        return;
+    }
 
-                if (valor === null) return false;
+    // Validação das datas recebidas
+    const dataEntrada = params.get('entrada');
+    const dataSaida = params.get('saida');
 
-                if (campo.type === 'date') {
-                    return valido(valor);
-                }
+    if (
+        !valido(dataEntrada) ||
+        !valido(dataSaida) ||
+        dataEntrada < inicio ||
+        dataEntrada > config.vigenciaFim ||
+        dataSaida > fim ||
+        dataSaida < adicionar(
+            dataEntrada,
+            config.hospedagem.minimoDiarias
+        )
+    ) {
+        aviso(
+            'Revise sua consulta',
+            'Confira as datas selecionadas.'
+        );
+        return;
+    }
 
-                return Array.from(campo.options).some(
-                    opcao => opcao.value === valor
-                );
-            }
+    const chavesHospedes = [
+        'adultos',
+        'criancas',
+        'isentas'
+    ];
+
+    const possuiHospedes = chavesHospedes.some(
+        chave => params.has(chave)
+    );
+
+    // Validação da composição do grupo, quando informada
+    if (possuiHospedes) {
+
+        const hospedesValidos = chavesHospedes.every(
+            chave => Array.from(campos[chave].options).some(
+                opcao => opcao.value === params.get(chave)
+            )
         );
 
-        if (!dadosValidos) {
+        if (!hospedesValidos) {
             aviso(
                 'Revise sua consulta',
-                'Confira as datas e a quantidade de hóspedes.'
+                'Confira a quantidade de hóspedes.'
             );
             return;
         }
-
-        // Preenche o formulário existente
-        Object.entries(campos).forEach(([chave, campo]) => {
-            campo.value = params.get(chave);
-        });
-
-        // Atualiza a data mínima de saída sem alterar a pesquisa
-        saida.min = adicionar(
-            entrada.value,
-            config.hospedagem.minimoDiarias
-        );
-
-        // Executa a consulta automaticamente
-        form.requestSubmit();
-
-        // Posiciona a página na área do resultado
-        $('rsvResultado').scrollIntoView({
-            behavior: 'smooth',
-            block: 'start'
-        });
     }
+
+    // Preenchimento das datas
+    entrada.value = dataEntrada;
+    saida.value = dataSaida;
+
+    atualizarDatas();
+
+    // Identificação automática de uma data especial
+    const indiceEspecial = especiais.findIndex(
+        periodo =>
+            periodo.entrada === dataEntrada &&
+            periodo.saida === dataSaida
+    );
+
+    if (indiceEspecial !== -1) {
+
+        campoData.value = String(indiceEspecial);
+
+        campoData.dispatchEvent(
+            new Event('change')
+        );
+    }
+
+    // Acesso pelo banner promocional:
+    // aguarda o cliente informar os hóspedes.
+    if (!possuiHospedes) {
+        return;
+    }
+
+    // Acesso pelo motor de busca da página inicial
+    chavesHospedes.forEach(chave => {
+        campos[chave].value = params.get(chave);
+    });
+
+    form.requestSubmit();
+
+    $('rsvResultado').scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+    });
+}
+
 
     window.addEventListener(
         'DOMContentLoaded',
